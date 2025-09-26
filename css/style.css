@@ -1,0 +1,157 @@
+body {
+    background-color: #dedede;
+    font-family: -apple-system, system-ui, "Segoe UI", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+    font-size: 12px;
+    color: grey;
+    margin: 0;
+    padding: 0;
+}
+
+.content-body {
+    padding: 15px;
+}
+
+#fileloaded {
+    color: grey;
+}
+
+#current-db-name {
+  font-weight: bold;
+}
+
+table {
+  border: 1px solid grey;
+  width: 100%;
+}
+
+td {
+  padding: 4px;
+  margin: 3px;
+  border: 1px solid #dedede;
+  color: grey;
+}
+
+th {
+  border: 1px solid #dedede;
+  background-color: #ffffff;
+  color: grey;
+  font-weight: bold;
+}
+
+
+tbody tr:nth-child(odd) {
+  background-color: #dedede;
+}
+
+#div-issue {
+    margin-top: 50px;
+    overflow: auto;
+    height: 550px; /* Imposta un'altezza fissa per il contenitore della tabella */
+}
+
+.table-detail {
+  border: none;
+}
+
+.table-detail tbody td {
+  border: none;
+  background-color: #ffffff;
+  width: 350px;
+}
+
+
+
+#cruscotto-div {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px;
+  margin-top: 20px; 
+  background-color: white; 
+  display: flex;
+  gap: 10px; /* Spazio tra i div */
+}
+
+#cruscotto-div > div {
+  flex: 1; /* Tutti i div hanno la stessa larghezza */
+  padding: 10px;
+  border: 1px solid #ccc;
+  text-align: center;
+  background: #f9f9f9;
+  border-radius: 4px;
+  color: grey;
+  box-shadow: 5px 5px 5px #dedede;
+}
+
+#view-div {
+    padding: 10px;
+    margin-top: 20px;
+    background-color: white;
+    display: none;
+}
+
+.total {
+    margin-top: 5px;
+    background-color: #104E8B;
+    border-radius: 10px;
+    color: white;
+    font-weight: bold;
+    padding: 2px;
+}   
+.cruscotto {
+    margin-top: 5px;
+    border-radius: 10px;
+    color: white;
+    font-weight: bold;
+    padding: 2px;
+}
+
+.critical {
+    background-color: #f44336;
+}
+
+.high {
+    background-color: #ff9800;
+}  
+
+.medium {
+    background-color: #fccf05;
+} 
+
+.low {
+    background-color: #04AA6D;
+} 
+
+.information {
+    background-color: #2196F3;
+} 
+
+
+#search-input {
+  color:grey;
+}
+
+#total-reports  {
+  font-weight: bold;
+}
+
+.hide {
+  display: none;
+}
+
+
+#file-div {
+  border: 1px solid #ccc;
+}
+
+#file-div label {
+  cursor: pointer;
+}
+
+#file-div input[type=file] {
+  display: none
+}
+
+.showDBPanel {
+    display: block !important;
+    z-index: 1000;
+}

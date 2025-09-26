@@ -1,0 +1,799 @@
+let arrayIssue = [];     // Array di tutte le segnalazioni caricate dei diversi files
+let arrayFiles = [];     // Array dei files caricati in fase di creazione nuovo DB
+let arrayHeader = ["File","ID Vulnerabilità","Titolo","Severity","Stato","Release di rientro","GitLab","Branch","Note"];
+let arrayState = ["Aperta","Da fare","Falso positivo", "Chiusa"]
+let databaseJsonString = "";
+let databaseName = "";
+let checkedAll = false;
+
+let excludeStatus = "Not An Issue"; // Stato della segnalazione da escludere dalla visualizzazione
+let critical = 0;
+let high = 0;
+let medium = 0;
+let low = 0;
+let information = 0;
+
+
+function load() { 
+    if (localStorage.getItem('arrayIssue')) {
+        arrayIssue = JSON.parse(localStorage.getItem('arrayIssue'));
+    }
+
+    if (localStorage.getItem('critical')) {
+        critical = parseInt(localStorage.getItem('critical'));
+    }
+
+    if (localStorage.getItem('high')) {     
+        high = parseInt(localStorage.getItem('high'));
+    }
+
+    if (localStorage.getItem('medium')) {
+        medium = parseInt(localStorage.getItem('medium'));
+    }   
+
+    if (localStorage.getItem('low')) {      
+        low = parseInt(localStorage.getItem('low'));
+    }
+
+    if (localStorage.getItem('information')) {
+        information = parseInt(localStorage.getItem('information'));
+    }
+
+    setCruscotto();
+
+    if (localStorage.getItem('databaseName')) {
+        databaseName = localStorage.getItem('databaseName');
+        setDBName(databaseName);
+    }
+
+    if (arrayIssue.length > 0) {
+        renderTable(arrayIssue);
+    }
+
+}
+
+
+function mergeExcel(file) {
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        const data = new Uint8Array(e.target.result);
+        const workbook = XLSX.read(data, { type: 'array' });
+        // Legge la prima pagina
+        const firstSheetName = workbook.SheetNames[0];
+        const worksheet = workbook.Sheets[firstSheetName];
+        
+        // Converte in JSON
+        const arrayIssueTemp = XLSX.utils.sheet_to_json(worksheet, { defval: "", header: 0 });
+
+        // verifica che ci siano le colonne obbligatorie
+        const requiredColumns = ["@VulnID", "Rule Description", "Severity", "Path", "Class.Method", "#Line", "Hash","Status", "Note"];
+        const missingColumns = requiredColumns.filter(col => !arrayIssueTemp[0].hasOwnProperty(col));
+        if (missingColumns.length > 0) {
+            showAlert("Il file " + file.name + " non e' nel formato corretto");
+            return;
+        }
+
+        // Effettua il merge con arrayIssue
+        for (let i = 0; i < arrayIssueTemp.length; i++) {
+            
+            // Prende solo le issue confirmed
+            if (arrayIssueTemp[i].Status == excludeStatus) {
+                arrayIssueTemp.splice(i, 1);
+                i--;
+                continue;
+            };
+            // trova l'elemento in arrayIssue che ha lo stesso ID
+            const index = arrayIssue.findIndex(obj => obj["ID"] === generateID(arrayIssueTemp[i]));
+
+            if (index !== -1) {
+                // Se trovato, unisci i dati: Note, branch, stato, gitlab 
+                arrayIssue[index].Note = arrayIssueTemp[i].Note;
+                arrayIssue[index].branch = arrayIssueTemp[i].branch;
+                arrayIssue[index].gitlab = arrayIssueTemp[i].gitlab;
+
+                // Verifica se lo stato è tra i valori consentiti
+                if (arrayState.includes(arrayIssueTemp[i].stato)) {
+                    arrayIssue[index].stato = arrayIssueTemp[i].stato;
+                } else {
+                    showAlert("Stato non valido per VulnID " + arrayIssueTemp[i]["@VulnID"]);
+                    return; 
+                }
+
+            } else {
+                // Se non trovato, restituisci errore
+                showAlert("VulnID " + arrayIssueTemp[i]["@VulnID"] + " non trovato");
+                return; 
+            }
+
+        }
+ 
+        // Render la tabella
+        renderTable(arrayIssue);
+
+        saveInLocalStorage();   
+
+        showSuccess("File " + file.name + " caricato con successo.");
+    };
+
+    reader.readAsArrayBuffer(file);
+}
+
+function parseExcel(file) {
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        const data = new Uint8Array(e.target.result);
+        const workbook = XLSX.read(data, { type: 'array' });
+        // Legge la prima pagina
+        const firstSheetName = workbook.SheetNames[0];
+        const worksheet = workbook.Sheets[firstSheetName];
+        
+        // Converte in JSON
+        const arrayIssueTemp = XLSX.utils.sheet_to_json(worksheet, { defval: "", header: 0 });
+
+        // verifica che ci siano le colonne obbligatorie
+        const requiredColumns = ["@VulnID", "Rule Description", "Severity", "Path", "Class.Method", "#Line", "Hash","Status", "Note"];
+        const missingColumns = requiredColumns.filter(col => !arrayIssueTemp[0].hasOwnProperty(col));
+        if (missingColumns.length > 0) {
+            showAlert("Il file " + file.name + " non e' nel formato corretto");
+            return;
+        }
+
+        // Aggiunge nuove segnalazioni   
+        for (let i = 0; i < arrayIssueTemp.length; i++) {
+            
+            // Prende solo le issue confirmed
+            if (arrayIssueTemp[i].Status == excludeStatus) {
+                arrayIssueTemp.splice(i, 1);
+                i--;
+                continue;
+            };
+
+            arrayIssueTemp[i].file = file.name;
+
+            // Imposta il testo della severity
+            if (arrayIssueTemp[i].Severity == 1) {
+               arrayIssueTemp[i].SeverityLabel = "Critical";
+            } else if (arrayIssueTemp[i].Severity == 2) {
+               arrayIssueTemp[i].SeverityLabel = "High";
+            } else if (arrayIssueTemp[i].Severity == 3) {
+               arrayIssueTemp[i].SeverityLabel = "Medium";
+            } else if (arrayIssueTemp[i].Severity == 4) {
+               arrayIssueTemp[i].SeverityLabel = "Low";
+            } else if (arrayIssueTemp[i].Severity == 5) {
+               arrayIssueTemp[i].SeverityLabel = "Information";
+            }
+
+            if (!arrayIssueTemp[i].hasOwnProperty("release")) arrayIssueTemp[i].release = "";
+
+            if (!arrayIssueTemp[i].hasOwnProperty("stato")) arrayIssueTemp[i].stato = "Aperta";
+
+            if (!arrayIssueTemp[i].hasOwnProperty("gitlab")) arrayIssueTemp[i].gitlab = "";
+            
+            if (!arrayIssueTemp[i].hasOwnProperty("branch")) arrayIssueTemp[i].branch = "";
+
+            if (!arrayIssueTemp[i].hasOwnProperty("ID")) arrayIssueTemp[i].ID = generateID(arrayIssueTemp[i]);
+            
+            arrayIssueTemp[i].checked = false;
+        }
+
+        arrayIssue = arrayIssue.concat(arrayIssueTemp);
+
+        // Conta le segnalazioni in base alla severity
+        countIssue(arrayIssueTemp);
+
+        saveInLocalStorage(); 
+
+
+        // Render la tabella
+        renderTable(arrayIssue);
+    };
+
+    reader.readAsArrayBuffer(file);
+
+}
+
+function renderTable(array) {
+
+    const container = document.getElementById('div-issue');
+    container.innerHTML = "";
+
+    if (!array || array.length === 0) {
+        container.innerHTML = '<p>Nessun dato da visualizzare.</p>';
+        return;
+    }
+    let count = 0;
+    let html = '<table>';
+    html += '<thead>';
+    html += '<tr>';
+    html += `<th><input type="checkbox" id="ALL" name="ALL" value="true" onclick="checkAllIssues(this.checked)" ${checkedAll === true ? "checked" : ""}></th>`;
+    for (let i=0; i<arrayHeader.length; i++) {
+        html += `<th>${arrayHeader[i]}</th>`;
+    }
+    html += '</tr>';
+    html += '</thead>';
+    html += '<tbody>';
+    // tbody
+    array.forEach(obj => {
+
+        count++;
+        let htmlTemp = `<tr ondblclick="showDetailModal('${generateID(obj)}')">`;
+
+        htmlTemp += `<td><input type="checkbox" onclick="checkIssueById('${generateID(obj)}', this.checked)" id="${generateID(obj)}" name="${generateID(obj)}" value="true" ${obj.checked === true ? "checked" : ""}></td>`;
+        htmlTemp += `<td>${obj.file}</td>`;
+        htmlTemp += `<td>${obj["@VulnID"]}</td>`;
+        htmlTemp += `<td>${obj["Rule Description"]}</td>`;
+  
+        if (obj.Severity == 1) {
+            htmlTemp += `<td style="color: #FF0000;font-weight: bold">${obj.SeverityLabel}</td>`;
+        } else if (obj.Severity == 2) {
+            htmlTemp += `<td style="color: #ffA500;font-weight: bold">${obj.SeverityLabel}</td>`;
+        } else if (obj.Severity == 3) {
+            htmlTemp += `<td style="color: #fccf05;font-weight: bold">${obj.SeverityLabel}</td>`;
+        } else if (obj.Severity == 4) {
+            htmlTemp += `<td style="color: #36af1d;font-weight: bold">${obj.SeverityLabel}</td>`;
+        } else if (obj.Severity == 5) {
+            htmlTemp += `<td style="color: #1addeb;font-weight: bold">${obj.SeverityLabel}</td>`;
+        }
+        
+        htmlTemp += `<td>${obj.stato}</td>`;
+        htmlTemp += `<td>${obj.release}</td>`;
+        htmlTemp += `<td>${obj.gitlab}</td>`;
+        htmlTemp += `<td>${obj.branch}</td>`;
+        htmlTemp += `<td>${obj.Note}</td>`;
+  
+        htmlTemp += '</tr>'
+        html += htmlTemp;
+    });   
+
+    html += '</tbody></table>';
+    container.innerHTML = html;
+
+    document.getElementById("view-div").style.display = "block";
+    document.getElementById("total-reports").innerText = count;
+
+}
+
+function countIssue(array) {
+   
+    // conta la severity
+    for (let i = 0; i < array.length; i++) {
+        const obj = array[i];
+        if (obj.Status == 'Not An Issue') continue;
+
+        if (obj.Severity == 1) {
+            critical++;
+        } else if (obj.Severity == 2) {
+            high++;
+        } else if (obj.Severity == 3) {
+            medium++;
+        } else if (obj.Severity == 4) {
+            low++;
+        } else if (obj.Severity == 5) {
+            information++;
+        }
+    }
+    
+    saveInLocalStorage(); 
+
+    // Visualizza il numero di severity nel cruscotto
+    setCruscotto();
+}
+
+function setCruscotto() {
+    document.getElementById("critical-count").innerText = critical;
+    document.getElementById("high-count").innerText = high;
+    document.getElementById("medium-count").innerText = medium;
+    document.getElementById("low-count").innerText = low;
+    document.getElementById("information-count").innerText = information;
+    document.getElementById("total-count").innerText = critical + high + medium + low + information;
+}
+
+function resetCruscotto() {
+    critical = 0;
+    high = 0;
+    medium = 0;
+    low = 0;
+    information = 0;
+
+    saveInLocalStorage(); 
+}
+
+function fireSearchButton() {
+    searchIssue(true);
+}
+
+function searchIssue(render) {
+    let key = document.getElementById('search-input').value.toLowerCase();
+    let wholeword = document.getElementById('whole_word').checked;
+
+    arrayIssue.forEach(obj => {
+        obj.checked = false;
+    });
+    checkedAll = false;
+
+    if (key == "") {
+        if (render) {
+            renderTable(arrayIssue);
+            return;
+        } else {
+            return arrayIssue;
+        }
+    }
+
+    let Arrayfiltered = [];
+    if (wholeword) {
+        // Filtra solo le corrispondenze esatte
+        Arrayfiltered = arrayIssue.filter(elemento => elemento.file.toLowerCase() === key ||
+                                            elemento.Path.toLowerCase() === key ||
+                                            elemento.stato.toLowerCase() === key ||
+                                            elemento.release.toLowerCase() === key ||
+                                            elemento["Class.Method"].toLowerCase() === key ||
+                                            elemento["Rule Description"].toLowerCase() === key ||
+                                            elemento.Note.toLowerCase() === key ||
+                                            elemento.SeverityLabel.toLowerCase() === key ||
+                                            elemento["@VulnID"].toLowerCase() === key
+                                        );
+    } else {
+        key = key.trim();
+        Arrayfiltered = arrayIssue.filter(elemento => elemento.file.toLowerCase().includes(key) ||
+                                        elemento.Path.toLowerCase().includes(key) ||
+                                        elemento.stato.toLowerCase().includes(key) ||
+                                        elemento.release.toLowerCase().includes(key) ||
+                                        elemento["Class.Method"].toLowerCase().includes(key) ||
+                                        elemento["Rule Description"].toLowerCase().includes(key) ||
+                                        elemento.Note.toLowerCase().includes(key) ||
+                                        elemento.SeverityLabel.toLowerCase().includes(key) ||
+                                        elemento["@VulnID"].toLowerCase().includes(key)
+                                    );
+    }
+
+    if (render) {
+        renderTable(Arrayfiltered);
+    } else {
+        return Arrayfiltered;
+    }
+}
+
+function fireNewDBButton() {
+
+    if (arrayIssue.length > 0) {
+        if (!confirm("C'è un archivio già aperto. Continuando verrà chiuso il precedente. Vuoi continuare? ")) {
+            return;
+        }
+    }
+
+    arrayIssue = [];
+    arrayFiles = [];
+    document.getElementById("div-issue").innerHTML = "";
+    document.getElementById("total-reports").innerHTML = "0";
+
+    resetCruscotto();  
+    setCruscotto();
+
+    databaseName = "";
+    setDBName(databaseName);
+    
+    checkedAll = false; 
+    saveInLocalStorage(); 
+
+    document.getElementById("newdb-modal").classList.add("newdb-modal");
+    document.getElementById("newdb-modal").classList.remove("hide");
+    document.getElementById("namedb-input").value = "";
+    document.getElementById("namedb-input").focus();   
+    document.getElementById("search-input").value = "";
+    document.getElementById("whole_word").checked = false;
+}
+
+function fireHideNewDBButton() {
+    document.getElementById("newdb-modal").classList.remove("newdb-modal");
+    document.getElementById("newdb-modal").classList.add("hide");
+    document.getElementById("file-list").innerHTML = "";
+    fileInput = null;
+    arrayFiles = [];
+}
+
+function addFile() {
+
+    const fileInput = document.getElementById('file-input');
+    const file = fileInput.files[0];
+    if (!file) return;
+
+    // Verifica se il file e' gia' stato aggiunto
+    if (arrayFiles.some(f => f.name === file.name)) {
+        showWarn("Il file " + file.name + " e' gia' stato aggiunto.");
+        return;
+    }
+
+    document.getElementById("file-list").innerHTML += `<li>${file.name}</li>`;
+    arrayFiles.push(file);
+}
+
+function fireSaveDBButton() {
+    const dbName = document.getElementById("namedb-input").value;
+    if (!dbName) {
+        showWarn("Inserire il nome dell'archivio.");
+        document.getElementById("namedb-input").focus();
+        return;
+    }
+
+    if (arrayFiles == null || arrayFiles.length == 0) {
+        showWarn("Inserire almeno un file da importare.");
+        return;
+    }
+
+    // Creazione del files.
+    for (let i = 0; i < arrayFiles.length; i++) {
+        parseExcel(arrayFiles[i]);
+    }
+
+    arrayFiles = [];
+    databaseName = dbName;
+
+
+    // Chiude il pannello
+    fireHideNewDBButton();
+
+    // Visualizza il nome del DB
+    setDBName(databaseName);
+    document.getElementById('file-input').value = ""; // Reset del file input
+
+    showSuccess("Archivio " + databaseName + " creato con successo.");
+}
+
+
+function fireExportExcelButton() {
+    // Esporta l'arrayIssue in excel delle issue selezionate
+    const selectedIssues = arrayIssue.filter(issue => issue.checked)
+                                 .map(issue => JSON.parse(JSON.stringify(issue))); // deep copy
+
+    if (selectedIssues.length === 0) {
+        showWarn("Nessuna segnalazione selezionata");
+        return;
+    }
+
+    // Scorre l'array e rimuove le proprieta' non volute
+    selectedIssues.forEach(issue => {
+        delete issue.checked;
+        delete issue.release;
+        delete issue.file;
+        delete issue.SeverityLabel;
+        delete issue.ID;
+    });
+    
+    const worksheet = XLSX.utils.json_to_sheet(selectedIssues);
+    const workbook = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(workbook, worksheet, "Issue");
+    XLSX.writeFile(workbook, databaseName + ".xlsx");
+
+
+}
+
+function fireDownloadDBButton() {
+    if (arrayIssue.length == 0 ) {
+        showWarn("Nessun archivio da salvare.");
+        return;        
+    }
+    databaseJsonString = JSON.stringify(arrayIssue);
+    const blob = new Blob([databaseJsonString], { type: 'application/json' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = databaseName + ".sast";
+    link.click();
+    URL.revokeObjectURL(link.href);
+}
+
+function fireOpenDBButton() {
+    if (arrayIssue.length > 0 ) {
+        if (!confirm("C'è un archivio già aperto. Continuando verrà chiuso il precedente. Vuoi continuare? ")) {
+            return;
+        }
+    }
+
+    arrayIssue = [];
+    arrayFiles = [];
+    document.getElementById("div-issue").innerHTML = "";
+    document.getElementById("total-reports").innerHTML = "0";
+
+    resetCruscotto();  
+    setCruscotto();
+    databaseName = "";
+    setDBName(databaseName);
+    checkedAll = false
+    saveInLocalStorage(); 
+
+    document.getElementById('opendb-input').click();
+
+}
+
+function loadFileDB() {
+    const fileInput = document.getElementById('opendb-input');
+    const file = fileInput.files[0];
+    if (!file) return;
+
+    // Visualizza il nome del DB
+    databaseName = file.name.split('.').slice(0, -1).join('.');
+    setDBName(databaseName);
+
+    const reader = new FileReader();
+    reader.onload = function(event) {
+        const contents = event.target.result;
+        try {
+            arrayIssue = JSON.parse(contents);
+            databaseJsonString = contents;
+            
+            // Conta le segnalazioni in base alla severity
+            countIssue(arrayIssue);
+
+            // Render la tabella
+            renderTable(arrayIssue);
+
+            saveInLocalStorage(); 
+            showSuccess("Archivio " + file.name + " caricato con successo.");
+
+        } catch (e) {
+            showAlert("Errore nel caricamento dell'archivio");
+            setDBName("");
+        }
+    };
+    reader.readAsText(file);
+    document.getElementById('opendb-input').value = ""; // Reset del file input 
+
+}
+
+function setDBName(name) {
+    document.getElementById("current-db-name").innerText = name;
+    saveInLocalStorage(); 
+}
+
+
+function fireEditButton(){
+    // modifica la segnalazione selezionata 
+    let arrayChecked = arrayIssue.filter(elemento => elemento.checked === true);
+    if (arrayChecked.length == 0) {
+        showWarn("Nessuna segnalazione selezionata");
+        return;
+    }
+
+    if (arrayChecked.length > 1) {
+        showWarn("Selezionare una sola segnalazione alla volta.");
+        return;
+    }
+
+    showDetailModal(generateID(arrayChecked[0]));
+}
+
+function fireDeleteButton() {
+
+    let arrayChecked = arrayIssue.filter(elemento => elemento.checked === true);
+
+    if (arrayChecked.length == 0) {
+        showWarn("Nessuna segnalazione selezionata");
+        return;
+    }
+
+    // conferma eliminazione
+    if (!confirm("Sei sicuro di voler eliminare le " + arrayChecked.length + " segnalazioni selezionate?")) {
+        return;
+    }
+
+    // Elimina le segnalazioni selezionate
+    arrayChecked.forEach(checked => {
+        const index = arrayIssue.findIndex(obj => obj["ID"] === generateID(checked));
+        if (index !== -1) {
+            arrayIssue.splice(index, 1);
+        }
+    });
+
+    // reset cruscotto
+    resetCruscotto();
+
+    // Conta le segnalazioni in base alla severity
+    countIssue(arrayIssue);
+
+    checkedAll = false;
+
+    // Render la tabella
+    renderTable(arrayIssue);
+    saveInLocalStorage(); 
+
+    showSuccess("Segnalazioni eliminate con successo.");
+}
+
+
+function showDetailModal(ID) {
+    const detailPanel = document.getElementById("detail-panel");
+    
+    arrayIssue.forEach(obj => {
+        if (obj["ID"] === ID) {
+            document.getElementById("detail-vulnId").value = obj["@VulnID"];
+            document.getElementById("detail-title").value = obj["Rule Description"];   
+            document.getElementById("detail-stato").value = obj["stato"];
+            document.getElementById("detail-release").value = obj["release"];
+            document.getElementById("detail-note").value = obj["Note"];
+            document.getElementById("detail-path").value = obj["Path"];
+            document.getElementById("detail-method").value = obj["Class.Method"];
+            document.getElementById("detail-line").value = obj["#Line"];
+            document.getElementById("detail-gitlab").value = obj["gitlab"];
+            document.getElementById("detail-branch").value = obj["branch"];
+            document.getElementById("detail-id").value = obj["ID"];
+            return;
+        }
+    });
+    
+    detailPanel.classList.remove("hide");
+    detailPanel.classList.add("detail-panel");
+
+}
+
+
+function fireHideDetailButton() {
+    const detailPanel = document.getElementById("detail-panel");
+    detailPanel.classList.remove("detail-panel");
+    detailPanel.classList.add("hide");
+}
+
+
+function fireSaveDetailButton() {
+    const detailPanel = document.getElementById("detail-panel");
+    const updatedIssue = {
+        "ID": document.getElementById("detail-id").value,
+        "@VulnID": document.getElementById("detail-vulnId").value,
+        "stato": document.getElementById("detail-stato").value,
+        "release": document.getElementById("detail-release").value,
+        "Note": document.getElementById("detail-note").value,
+        "gitlab": document.getElementById("detail-gitlab").value,
+        "branch": document.getElementById("detail-branch").value
+    };
+
+    const index = arrayIssue.findIndex(obj => obj["ID"] === updatedIssue["ID"]);
+    if (index !== -1) {
+        arrayIssue[index].stato = updatedIssue.stato;
+        arrayIssue[index].release = updatedIssue.release;
+        arrayIssue[index].Note = updatedIssue.Note;
+        arrayIssue[index].gitlab = updatedIssue.gitlab;
+        arrayIssue[index].branch = updatedIssue.branch;
+        showSuccess("Dettagli segnalazione aggiornati con successo.");
+        saveInLocalStorage();
+    } else {
+        showWarn("Segnalazione non trovata.");
+    }
+
+    detailPanel.classList.remove("detail-panel");
+    detailPanel.classList.add("hide");
+
+    let arraySearchResults = searchIssue(false);
+
+    renderTable(arraySearchResults);
+}
+
+function fireMergeExcelButton() {
+    const fileInput = document.getElementById('merge-input');
+    const file = fileInput.files[0];
+    if (!file) return;
+    
+    checkedAll = false;
+    mergeExcel(file);
+
+    document.getElementById('merge-input').value = ""; // Reset del file input
+
+    
+}
+
+
+
+function fireImportNewExcelButton() {
+
+    const fileInput = document.getElementById('importexcel-input');
+    const file = fileInput.files[0];
+    if (!file) return;
+
+    // Verifica se il file e' gia' stato caricato
+    if (arrayIssue.some(f => f.file === file.name)) {
+        showWarn("Il file " + file.name + " e' gia' stato caricato.");
+        return;
+    }
+
+    checkedAll = false;
+
+    parseExcel(file);
+
+    document.getElementById('importexcel-input').value = ""; // Reset del file input
+
+    showSuccess("File " + file.name + " caricato con successo.");
+
+}
+
+
+function checkIssueById(id, checked) {
+    const index = arrayIssue.findIndex(obj => obj["ID"] === id);
+    if (index !== -1) {
+        arrayIssue[index].checked = checked;
+    }
+
+}
+
+function checkAllIssues(checked) { 
+    let arrayIssueTemp = searchIssue(false);
+    arrayIssueTemp.forEach(obj => {
+        obj.checked = checked;
+    });
+    checkedAll = checked;
+    renderTable(arrayIssueTemp);
+}
+
+
+function showAlert(message) {
+    const alertDiv = document.getElementById("alert");
+    alertDiv.classList.remove("success");
+    alertDiv.classList.remove("info");
+    alertDiv.classList.remove("warn");
+
+    alertDiv.innerHTML = `<span class="closebtn" onclick="this.parentElement.classList.add('hide')">&times;</span> <span><strong>Danger! </strong>${message}</span>`;
+    alertDiv.classList.remove("hide");
+
+    setTimeout(function () {
+        alertDiv.classList.add("hide");
+    }, 5000);
+}
+
+function showSuccess(message) {
+    const alertDiv = document.getElementById("alert");
+    alertDiv.classList.remove("info");
+    alertDiv.classList.remove("warn");
+    alertDiv.classList.add("success");
+    
+    alertDiv.innerHTML = `<span class="closebtn" onclick="this.parentElement.classList.add('hide')">&times;</span> <span><strong>Success! </strong>${message}</span>`;
+    alertDiv.classList.remove("hide");
+
+    setTimeout(function () {
+        alertDiv.classList.add("hide");
+    }, 5000);
+}
+
+function showWarn(message) {
+    const alertDiv = document.getElementById("alert");
+    alertDiv.classList.remove("info");
+    alertDiv.classList.remove("success");
+    alertDiv.classList.add("warn");
+
+    alertDiv.innerHTML = `<span class="closebtn" onclick="this.parentElement.classList.add('hide')">&times;</span> <span><strong>Warning! </strong>${message}</span>`;
+    alertDiv.classList.remove("hide");
+
+    setTimeout(function () {
+        alertDiv.classList.add("hide");
+    }, 5000);
+}
+
+function showInfo(message) {
+    const alertDiv = document.getElementById("alert");
+    alertDiv.classList.remove("warn");
+    alertDiv.classList.remove("success");
+    alertDiv.classList.add("info");
+
+    alertDiv.innerHTML = `<span class="closebtn" onclick="this.parentElement.classList.add('hide')">&times;</span> <span><strong>Info! </strong>${message}</span>`;
+    alertDiv.classList.remove("hide");
+
+    setTimeout(function () {
+        alertDiv.classList.add("hide");
+    }, 5000);
+}
+
+
+function generateID(obj) {
+    return obj["@VulnID"] + "_" + obj["#Line"];
+}
+
+function saveInLocalStorage() {
+    localStorage.setItem('arrayIssue', JSON.stringify(arrayIssue));
+    localStorage.setItem('databaseName', databaseName);
+
+    localStorage.setItem('critical', critical);
+    localStorage.setItem('high', high);     
+    localStorage.setItem('medium', medium);
+    localStorage.setItem('low', low);
+    localStorage.setItem('information', information);
+}
