@@ -59,7 +59,9 @@ tbody tr:nth-child(odd) {
   width: 350px;
 }
 
-
+.issue-table td:first-child {
+  text-align: center;
+}
 
 #cruscotto-div {
   width: 100%;
