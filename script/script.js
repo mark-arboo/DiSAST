@@ -1,7 +1,7 @@
 let arrayIssue = [];     // Array di tutte le segnalazioni caricate dei diversi files
 let arrayFiles = [];     // Array dei files caricati in fase di creazione nuovo DB
 let arrayHeader = ["File","ID Vulnerabilità","Titolo","Severity","Stato","Release di rientro","GitLab","Branch","Note"];
-let arrayState = ["Aperta","Da fare","Falso positivo", "Chiusa"]
+let arrayState = ["Nuova","In Assegnazione","Falso positivo", "Risolta", "Chiusa"];
 let databaseJsonString = "";
 let databaseName = "";
 let checkedAll = false;
@@ -49,6 +49,8 @@ function load() {
     if (arrayIssue.length > 0) {
         renderTable(arrayIssue);
     }
+
+    checkedAll = false
 
 }
 
@@ -169,7 +171,7 @@ function parseExcel(file) {
 
             if (!arrayIssueTemp[i].hasOwnProperty("release")) arrayIssueTemp[i].release = "";
 
-            if (!arrayIssueTemp[i].hasOwnProperty("stato")) arrayIssueTemp[i].stato = "Aperta";
+            if (!arrayIssueTemp[i].hasOwnProperty("stato")) arrayIssueTemp[i].stato = "Nuova";
 
             if (!arrayIssueTemp[i].hasOwnProperty("gitlab")) arrayIssueTemp[i].gitlab = "";
             
@@ -206,7 +208,7 @@ function renderTable(array) {
         return;
     }
     let count = 0;
-    let html = '<table>';
+    let html = '<table class="issue-table">';
     html += '<thead>';
     html += '<tr>';
     html += `<th><input type="checkbox" id="ALL" name="ALL" value="true" onclick="checkAllIssues(this.checked)" ${checkedAll === true ? "checked" : ""}></th>`;
