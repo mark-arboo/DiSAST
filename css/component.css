@@ -86,7 +86,7 @@ select {
 }
 
 
-.newdb-modal, .detail-panel {
+.newdb-modal, .detail-panel, .multiedit-panel {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -99,7 +99,7 @@ select {
   z-index: 1000; /* Assicurati che sia sopra gli altri elementi */
 }
 
-.newdb-modal-content, .detail-content {
+.newdb-modal-content, .detail-content, .multiedit-content {
   background-color: white;
   padding: 15px;
   border-radius: 5px;
@@ -135,4 +135,27 @@ ul.menu li a {
 
 ul.menu li a:hover {
   background-color: #3e8ed0;
+}
+
+
+
+#loading-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    background: rgba(255,255,255,0.7);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#loading-overlay.hide {
+    display: none;
+}
+
+.loading-spinner {
+    text-align: center;
+    color: #104E8B;
+    font-size: 18px;
 }

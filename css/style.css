@@ -44,7 +44,7 @@ tbody tr:nth-child(odd) {
 }
 
 #div-issue {
-    margin-top: 50px;
+    margin-top: 110px;
     overflow: auto;
     height: 550px; /* Imposta un'altezza fissa per il contenitore della tabella */
 }
@@ -120,7 +120,7 @@ tbody tr:nth-child(odd) {
 } 
 
 .low {
-    background-color: #04AA6D;
+    background-color: #36af1d;
 } 
 
 .information {
@@ -130,6 +130,9 @@ tbody tr:nth-child(odd) {
 
 #search-input {
   color:grey;
+  box-sizing: border-box;
+  padding-right: 30px; /* spazio per l'icona */
+
 }
 
 #total-reports  {
@@ -157,3 +160,5 @@ tbody tr:nth-child(odd) {
     display: block !important;
     z-index: 1000;
 }
+
+
