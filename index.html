@@ -16,137 +16,201 @@
     <!-- Menu -->
     <ul class="menu">
         <li><a href="#"><i class="fa fa-bug" aria-hidden="true"> DiSAST</i></a></li>
-        <li><a href="#" onclick="fireNewDBButton()" title="Crea un nuovo archivio">Nuovo</a></li>
-        <li><a href="#" onclick="fireOpenDBButton()" title="Apri un archivio esistente">Apri</a></li>
-        <li><a href="#" onclick="fireDownloadDBButton()" title="Salva l'archivio corrente">Salva</a></li>
+        <li><a href="#" onclick="fireNewDBButton()" title="Nuovo archivio">Nuovo</a></li>
+        <li><a href="#" onclick="fireOpenDBButton()" title="Apri archivio">Apri</a></li>
+        <li><a href="#" onclick="fireDownloadDBButton()" title="Download archivio">Salva</a></li>
     </ul>
     <input id="opendb-input" type="file" accept=".sast" style="display:none" onchange="loadFileDB()" />
 
     <div class="content-body">
         
-    DiSAST > <span id="current-db-name"></span>
+        DiSAST > <span id="current-db-name"></span>
 
-    <!-- Cruscotto -->
-    <div id="cruscotto-div">
-        <div><span>Somma delle vulnerabilità</span><div class="cruscotto total" id="total-count">0</div></div>
-        <div><span>Critical</span><div class="cruscotto critical" id="critical-count">0</div></div>
-        <div><span>High</span><div class="cruscotto high" id="high-count">0</div></div>
-        <div><span>Medium</span><div class="cruscotto medium" id="medium-count">0</div></div>
-        <div><span>Low</span><div class="cruscotto low" id="low-count">0</div></div>
-        <div><span>Information</span><div class="cruscotto information" id="information-count">0</div></div>
-    </div>
-
-    <!-- Table Issue-->
-    <div id="view-div">
-        <div style="width: 50%;float:left;">
-            <input class="input" style="width: 40%;" type="text" placeholder="Search.." name="search" id="search-input" onkeydown="if (event.key === 'Enter') fireSearchButton()">
-            <button class="button-4" type="button" onclick="fireSearchButton()" title="Search"><i class="fa fa-search"></i></button>
-            <input type="checkbox" id="whole_word" name="whole_word" value="true">
-            <label for="whole_word">Cerca solo parole intere</label> <br />
-
-            <div style="margin-top: 7px;">Numero segnalazioni: <span id="total-reports">0</span></div>
-            
+        <!-- Cruscotto -->
+        <div id="cruscotto-div">
+            <div><span>Somma delle vulnerabilità</span><div class="cruscotto total" id="total-count">0</div></div>
+            <div><span>Critical</span><div class="cruscotto critical" id="critical-count">0</div></div>
+            <div><span>High</span><div class="cruscotto high" id="high-count">0</div></div>
+            <div><span>Medium</span><div class="cruscotto medium" id="medium-count">0</div></div>
+            <div><span>Low</span><div class="cruscotto low" id="low-count">0</div></div>
+            <div><span>Information</span><div class="cruscotto information" id="information-count">0</div></div>
         </div>
-        <div style="float:right;">
-            <button class="button-4" onclick="fireEditButton();" title="Modifica segnalazione"><i class="fa fa-pencil-square-o" aria-hidden="true"></i></button>
-            <button class="button-4" onclick="fireDeleteButton();" title="Elimina segnalazione"><i class="fa fa-trash-o" aria-hidden="true"></i></button>
-            <button class="button-4" onclick="document.getElementById('importexcel-input').click();" title="Aggiungi excel SAST all'archivio"><i class="fa fa-plus" aria-hidden="true"></i></button>
-            <!-- Nascondi l'input file -->
-            <input id="importexcel-input" type="file" accept=".xlsx" style="display:none" onchange="fireImportNewExcelButton()" />
-            <button class="button-4" onclick="fireExportExcelButton();" title="Download excel"><i class="fa fa-download" aria-hidden="true"></i></button>
-            <button class="button-4" onclick="document.getElementById('merge-input').click();" title="Merge segnalazioni"><i class="fa fa-window-restore" aria-hidden="true"></i></button>
-            <input id="merge-input" type="file" accept=".xlsx" style="display:none" onchange="fireMergeExcelButton()" />
-            
-           
-        </div>
-        <br />
-        <div id="div-issue"></div>
-        <br />
-    </div>
 
-    <!-- Detail Panel-->
-    <div id="detail-panel" class="hide">
-        <div class="detail-content">
-            <h2>Dettaglio Segnalazione</h2>
-            <form action="javascript:void(0);">
-                <input type="hidden" name="detail-id" id="detail-id" value="" />
-                <table class="table-detail">
-                    <tr>
-                        <td>
-                            ID Vulnerabilità: 
-                            <input type="text" name="detail-vulnId" id="detail-vulnId" value="" disabled />
-                            Titolo:
-                            <input type="text" name="detail-title" id="detail-title" value="" disabled />
-                            Path:
-                            <input type="text" name="detail-path" id="detail-path" value="" disabled />
-                            Metodo:
-                            <input type="text" name="detail-method" id="detail-method" value="" disabled />
-                            Linea:
-                            <input type="text" name="detail-line" id="detail-line" value="" disabled />
-                        </td>
-                        <td>
-                            GitLab:
-                            <input type="text" name="detail-gitlab" id="detail-gitlab" value="" />
-                            Branch:
-                            <input type="text" name="detail-branch" id="detail-branch" value="" />
-                            Stato: <br />
-                            <select name="detail-stato" id="detail-stato">
-                                <option value="Nuova">Nuova</option>
-                                <option value="In Assegnazione">In Assegnazione</option>
-                                <option value="Falso positivo">Falso positivo</option>
-                                <option value="Risolta">Risolta</option>
-                                <option value="Chiusa">Chiusa</option>
-                            </select>
-                            Release di rientro:
-                            <input type="text" name="detail-release" id="detail-release" value="" />
-                            Note:
-                            <input type="text" name="detail-note" id="detail-note" value="" />
-                        </td>
-                    </tr>
-                </table>
+        <!-- Table Issue-->
+        <div id="view-div">
+            <div style="width: 50%;float:left;">
+                <div style="display: inline-block;position: relative; width: 40%;">
+                    <input class="input" style="width: 100%" type="text" title="Cerca.." placeholder="Cerca.." name="search" id="search-input" onkeydown="if (event.key === 'Enter') fireSearchButton()">
+                    <i class="fa fa-search" style="position: absolute; right: 8px; top: 50%; transform: translateY(-50%); color: #888; pointer-events: none;"></i>
+                </div>
+                
+                <input type="checkbox" id="whole_word" name="whole_word" value="true">
+                <label for="whole_word">Cerca solo parole esatte</label>
+                <br />
+
+                <b>Severity:</b>
+                <div id="severity-filter-group" style="margin-bottom:10px;display:inline-block;">
+                    <label><input type="checkbox" class="severity-filter" onchange="fireSearchButton();" value="Critical" checked> Critical</label>
+                    <label><input type="checkbox" class="severity-filter" onchange="fireSearchButton();" value="High" checked> High</label>
+                    <label><input type="checkbox" class="severity-filter" onchange="fireSearchButton();" value="Medium" checked> Medium</label>
+                    <label><input type="checkbox" class="severity-filter" onchange="fireSearchButton();" value="Low" checked> Low</label>
+                    <label><input type="checkbox" class="severity-filter" onchange="fireSearchButton();" value="Information" checked> Information</label>
+                </div>
+                <br /><b>File:</b>
+                <div id="files-filter-group" style="margin-bottom:10px;display:inline-block;">
+                    <label><input type="checkbox" class="files-filter" onchange="fireSearchButton();" value="SDPCLIENT" checked> SDPCLIENT</label>
+                    <label><input type="checkbox" class="files-filter" onchange="fireSearchButton();" value="SDPSERVER" checked> SDPSERVER</label>
+                    <label><input type="checkbox" class="files-filter" onchange="fireSearchButton();" value="OCP" checked> OCP</label>
+                </div>
                 
                 <br />
-                <div style="text-align: center">
-                    <button id="savedetail-button" class="button-4" onclick="fireSaveDetailButton()" title="Salva le modifiche"><i class="fa fa-floppy-o" aria-hidden="true"></i> Salva</button> 
-                    <button id="canceldetail-button" class="button-4" onclick="fireHideDetailButton()" title="Chiude modale"><i class="fa fa-times" aria-hidden="true"></i> Annulla</button>
-                </div>
-            </form>
+                <div style="margin-top: 7px;">Numero di segnalazioni: <span id="total-reports">0</span></div>
+                
+            </div>
+            <div style="float:right;">
+                <button class="button-4" onclick="fireEditButton();" title="Modifica segnalazione"><i class="fa fa-pencil-square-o" aria-hidden="true"></i></button>
+                <button class="button-4" onclick="fireDeleteButton();" title="Elimina segnalazione"><i class="fa fa-trash-o" aria-hidden="true"></i></button>
+                <button class="button-4" onclick="document.getElementById('importexcel-input').click();" title="Aggiungi excel SAST all'archivio"><i class="fa fa-plus" aria-hidden="true"></i></button>
+                <!-- Nascondi l'input file -->
+                <input id="importexcel-input" type="file" accept=".xlsx" style="display:none" onchange="fireImportNewExcelButton()" />
+                <button class="button-4" onclick="fireExportExcelButton();" title="Download excel SAST"><i class="fa fa-download" aria-hidden="true"></i></button>
+                <button class="button-4" onclick="document.getElementById('merge-input').click();" title="Merge segnalazioni"><i class="fa fa-window-restore" aria-hidden="true"></i></button>
+                <input id="merge-input" type="file" accept=".xlsx" style="display:none" onchange="fireMergeExcelButton()" />
+                
+            
+            </div>
+            <br />
+            <div id="div-issue"></div>
+            <br />
+        </div>
+
+        <!-- Detail Panel-->
+        <div id="detail-panel" class="hide">
+            <div class="detail-content">
+                <h2>Dettaglio Segnalazione</h2>
+                <form action="javascript:void(0);">
+                    <input type="hidden" name="detail-id" id="detail-id" value="" />
+                    <table class="table-detail">
+                        <tr>
+                            <td>
+                                ID Vulnerabilità: 
+                                <input type="text" name="detail-vulnId" id="detail-vulnId" value="" disabled />
+                                Titolo:
+                                <input type="text" name="detail-title" id="detail-title" value="" disabled />
+                                Path:
+                                <input type="text" name="detail-path" id="detail-path" value="" disabled />
+                                Metodo:
+                                <input type="text" name="detail-method" id="detail-method" value="" disabled />
+                                Linea:
+                                <input type="text" name="detail-line" id="detail-line" value="" disabled />
+                            </td>
+                            <td>
+                                GitLab:
+                                <input type="text" name="detail-gitlab" id="detail-gitlab" value="" />
+                                Branch:
+                                <input type="text" name="detail-branch" id="detail-branch" value="" />
+                                Stato: <br />
+                                <select name="detail-stato" id="detail-stato">
+                                    <option value="Nuova">Nuova</option>
+                                    <option value="Da fixare">Da fixare</option>
+                                    <option value="Falso positivo">Falso positivo</option>
+                                    <option value="Non in carico a SDP">Non in carico a SDP</option>
+                                    <option value="Risolta">Risolta</option>
+                                </select>
+                                Release di rientro:
+                                <input type="text" name="detail-release" id="detail-release" value="" />
+                                Note:
+                                <input type="text" name="detail-note" id="detail-note" value="" />
+                            </td>
+                        </tr>
+                    </table>
+                    
+                    <br />
+                    <div style="text-align: center">
+                        <button id="savedetail-button" class="button-4" onclick="fireSaveDetailButton()" title="Salva le modifiche"><i class="fa fa-floppy-o" aria-hidden="true"></i> Salva</button> 
+                        <button id="canceldetail-button" class="button-4" onclick="fireHideDetailButton()" title="Chiude modale"><i class="fa fa-times" aria-hidden="true"></i> Annulla</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- New DB Panel-->
+        <div id="newdb-modal" class="hide">
+            <div class="newdb-modal-content">
+                <h2>Nuovo Archivio</h2>
+                <form action="javascript:void(0);">
+                    Nome Archivio:
+                    <input type="text" name="namedb-input" id="namedb-input" value="" />
+                    Importa files excel delle segnalazioni SAST:
+                    <div id="file-div" class="input">
+                        <label for="file-input">Browse...</label>
+                        <input id="file-input" type="file"  accept=".xlsx" onchange="addFile()" />
+                    </div>
+                    Files importati:
+                    <ul id="file-list"></ul>    
+                    <br />
+                    <div style="text-align: center">
+                        <button id="savedb-button" class="button-4" onclick="fireSaveDBButton()" title="Crea nuovo archivio"><i class="fa fa-floppy-o" aria-hidden="true"></i> Crea</button> 
+                        <button id="cancel-button" class="button-4" onclick="fireHideNewDBButton()" title="Chiude modale"><i class="fa fa-times" aria-hidden="true"></i> Annulla</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+
+
+        <!-- Modifica multipla Panel-->
+        <div id="multiedit-panel" class="hide">
+            <div class="multiedit-content">
+                <h2>Modifica multipla</h2>
+                <form action="javascript:void(0);">
+                    <input type="hidden" name="multiedit-id" id="multiedit-id" value="" />
+                    <table class="table-detail">
+                        <tr>
+                            <td>
+                                Stato: <br />
+                                <select name="multiedit-stato" id="multiedit-stato">
+                                    <option value="Nuova">Nuova</option>
+                                    <option value="Da fixare">Da fixare</option>
+                                    <option value="Falso positivo">Falso positivo</option>
+                                    <option value="Non in carico a SDP">Non in carico a SDP</option>
+                                    <option value="Risolta">Risolta</option>
+                                </select>
+                                Release di rientro:
+                                <input type="text" name="multiedit-release" id="multiedit-release" value="" />
+                                Note:
+                                <input type="text" name="multiedit-note" id="multiedit-note" value="" />
+                            </td>
+                        </tr>
+                    </table>
+                    
+                    <br />
+                    <div style="text-align: center">
+                        <button id="savemultiedit-button" class="button-4" onclick="fireSaveMultieditButton()" title="Salva le modifiche"><i class="fa fa-floppy-o" aria-hidden="true"></i> Salva</button> 
+                        <button id="cancelmultiedit-button" class="button-4" onclick="fireHideMultieditButton()" title="Chiude modale"><i class="fa fa-times" aria-hidden="true"></i> Annulla</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+
+    <!-- Alert -->
+    <div id="alert" class="alert hide">
+    <span class="closebtn" onclick="this.parentElement.classList.add('hide')">&times;</span> 
+    <span><strong>Danger!</strong>XXX</span>
+    </div>
+
+    <!-- Loading -->
+    <div id="loading-overlay" class="hide">
+        <div class="loading-spinner">
+            <i class="fa fa-spinner fa-spin fa-3x"></i>
+            <div style="margin-top:10px;">Caricamento in corso...</div>
         </div>
     </div>
 
-    <!-- New DB Panel-->
-    <div id="newdb-modal" class="hide">
-        <div class="newdb-modal-content">
-            <h2>Nuovo Archivio</h2>
-            <form action="javascript:void(0);">
-                Nome Archivio:
-                <input type="text" name="namedb-input" id="namedb-input" value="" />
-                Importa files excel delle segnalazioni SAST:
-                <div id="file-div" class="input">
-                    <label for="file-input">Browse...</label>
-                    <input id="file-input" type="file"  accept=".xlsx" onchange="addFile()" />
-                </div>
-                Files importati:
-                <ul id="file-list"></ul>    
-                <br />
-                <div style="text-align: center">
-                    <button id="savedb-button" class="button-4" onclick="fireSaveDBButton()" title="Crea nuovo archivio"><i class="fa fa-floppy-o" aria-hidden="true"></i> Crea</button> 
-                    <button id="cancel-button" class="button-4" onclick="fireHideNewDBButton()" title="Chiude modale"><i class="fa fa-times" aria-hidden="true"></i> Annulla</button>
-                </div>
-            </form>
-        </div>
-    </div>
 
 
-<!-- Alert -->
-<div id="alert" class="alert hide">
-  <span class="closebtn" onclick="this.parentElement.classList.add('hide')">&times;</span> 
-  <span><strong>Danger!</strong> Indicates a dangerous or potentially negative action.</span>
-</div>
-
-
-
-</div>
+</div><!-- content-body -->
 
 </body>
 </html>
