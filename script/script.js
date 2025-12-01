@@ -1,7 +1,7 @@
 let arrayIssue = [];     // Array di tutte le segnalazioni caricate dei diversi files
 let arrayFiles = [];     // Array dei files caricati in fase di creazione nuovo DB
-let arrayHeader = ["File","ID Vulnerabilità","Titolo","Severity","Stato","Release di rientro","GitLab","Branch","Note"];
-let arrayState = ["Nuova","In Assegnazione","Falso positivo", "Risolta", "Chiusa"];
+let arrayHeader = ["File","ID Vulnerabilità","Titolo","Path","Severity","Stato","Release di rientro","GitLab","Branch","Note"];
+let arrayState = ["Nuova","Da fixare","Falso positivo","Non in carico a SDP", "Risolta"];
 let databaseJsonString = "";
 let databaseName = "";
 let checkedAll = false;
@@ -46,11 +46,17 @@ function load() {
         setDBName(databaseName);
     }
 
+    // uncheck all issues
+    arrayIssue.forEach(obj => {
+        obj.checked = false;
+    });
+    checkedAll = false
+
     if (arrayIssue.length > 0) {
         renderTable(arrayIssue);
     }
 
-    checkedAll = false
+   
 
 }
 
@@ -90,10 +96,11 @@ function mergeExcel(file) {
             const index = arrayIssue.findIndex(obj => obj["ID"] === generateID(arrayIssueTemp[i]));
 
             if (index !== -1) {
-                // Se trovato, unisci i dati: Note, branch, stato, gitlab 
+                // Se trovato, unisci i campi: Note, branch, stato, gitlab, release 
                 arrayIssue[index].Note = arrayIssueTemp[i].Note;
                 arrayIssue[index].branch = arrayIssueTemp[i].branch;
                 arrayIssue[index].gitlab = arrayIssueTemp[i].gitlab;
+                if (arrayIssueTemp[i].hasOwnProperty("release")) arrayIssue[index].release = arrayIssueTemp[i].release;
 
                 // Verifica se lo stato è tra i valori consentiti
                 if (arrayState.includes(arrayIssueTemp[i].stato)) {
@@ -103,11 +110,7 @@ function mergeExcel(file) {
                     return; 
                 }
 
-            } else {
-                // Se non trovato, restituisci errore
-                showAlert("VulnID " + arrayIssueTemp[i]["@VulnID"] + " non trovato");
-                return; 
-            }
+            } 
 
         }
  
@@ -200,13 +203,17 @@ function parseExcel(file) {
 
 function renderTable(array) {
 
+    showLoading();
+
     const container = document.getElementById('div-issue');
     container.innerHTML = "";
-
+    
     if (!array || array.length === 0) {
         container.innerHTML = '<p>Nessun dato da visualizzare.</p>';
+        hideLoading();
         return;
     }
+
     let count = 0;
     let html = '<table class="issue-table">';
     html += '<thead>';
@@ -227,25 +234,31 @@ function renderTable(array) {
         htmlTemp += `<td><input type="checkbox" onclick="checkIssueById('${generateID(obj)}', this.checked)" id="${generateID(obj)}" name="${generateID(obj)}" value="true" ${obj.checked === true ? "checked" : ""}></td>`;
         htmlTemp += `<td>${obj.file}</td>`;
         htmlTemp += `<td>${obj["@VulnID"]}</td>`;
-        htmlTemp += `<td>${obj["Rule Description"]}</td>`;
-  
+        htmlTemp += `<td title="${obj["Rule Description"]}">${obj["Rule Description"].length > 50 ? obj["Rule Description"].substring(0, 47).replace(/</g, "&lt;").replace(/>/g, "&gt;")+"..." : obj["Rule Description"].replace(/</g, "&lt;").replace(/>/g, "&gt;")}</code></td>`;
+        htmlTemp += `<td title="${obj["Path"]}">${obj.Path.length > 80 ? obj.Path.substring(0, 77)+"..." : obj.Path}</td>`;
+
         if (obj.Severity == 1) {
-            htmlTemp += `<td style="color: #FF0000;font-weight: bold">${obj.SeverityLabel}</td>`;
+            //htmlTemp += `<td style="color: #f44336;font-weight: bold">${obj.SeverityLabel}</td>`;
+            htmlTemp += `<td style="font-size: 16px;color: #f44336;font-weight: bold"><i class="fa fa-bug" aria-hidden="true" title="${obj.SeverityLabel}"></i></td>`;
         } else if (obj.Severity == 2) {
-            htmlTemp += `<td style="color: #ffA500;font-weight: bold">${obj.SeverityLabel}</td>`;
+            //htmlTemp += `<td style="color: #ff9800;font-weight: bold">${obj.SeverityLabel}</td>`;
+            htmlTemp += `<td style="font-size: 16px;color: #ff9800;font-weight: bold"><i class="fa fa-bug" aria-hidden="true" title="${obj.SeverityLabel}"></i></td>`;
         } else if (obj.Severity == 3) {
-            htmlTemp += `<td style="color: #fccf05;font-weight: bold">${obj.SeverityLabel}</td>`;
+            //htmlTemp += `<td style="color: #fccf05;font-weight: bold">${obj.SeverityLabel}</td>`;
+            htmlTemp += `<td style="font-size: 16px;color: #fccf05;font-weight: bold"><i class="fa fa-bug" aria-hidden="true" title="${obj.SeverityLabel}"></i></td>`;
         } else if (obj.Severity == 4) {
-            htmlTemp += `<td style="color: #36af1d;font-weight: bold">${obj.SeverityLabel}</td>`;
+            //htmlTemp += `<td style="color: #36af1d;font-weight: bold">${obj.SeverityLabel}</td>`;
+            htmlTemp += `<td style="font-size: 16px;color: #36af1d;font-weight: bold"><i class="fa fa-bug" aria-hidden="true" title="${obj.SeverityLabel}"></i></td>`;
         } else if (obj.Severity == 5) {
-            htmlTemp += `<td style="color: #1addeb;font-weight: bold">${obj.SeverityLabel}</td>`;
+            //htmlTemp += `<td style="color: #2196F3;font-weight: bold">${obj.SeverityLabel}</td>`;
+            htmlTemp += `<td style="font-size: 16px;color: #2196F3;font-weight: bold"><i class="fa fa-bug" aria-hidden="true" title="${obj.SeverityLabel}"></i></td>`;
         }
         
         htmlTemp += `<td>${obj.stato}</td>`;
         htmlTemp += `<td>${obj.release}</td>`;
-        htmlTemp += `<td>${obj.gitlab}</td>`;
+        htmlTemp += `<td title="${obj["gitlab"]}">${obj.gitlab.length > 80 ? obj.gitlab.substring(0, 77)+"..." : obj.gitlab}</td>`;
         htmlTemp += `<td>${obj.branch}</td>`;
-        htmlTemp += `<td>${obj.Note}</td>`;
+        htmlTemp += `<td title="${obj["Note"]}">${obj.Note.length > 80 ? obj.Note.substring(0, 77)+"..." : obj.Note}</td>`;
   
         htmlTemp += '</tr>'
         html += htmlTemp;
@@ -256,6 +269,11 @@ function renderTable(array) {
 
     document.getElementById("view-div").style.display = "block";
     document.getElementById("total-reports").innerText = count;
+
+    hideLoading();
+}
+
+function createSeverityFilterPanel() {
 
 }
 
@@ -309,6 +327,7 @@ function fireSearchButton() {
 }
 
 function searchIssue(render) {
+
     let key = document.getElementById('search-input').value.toLowerCase();
     let wholeword = document.getElementById('whole_word').checked;
 
@@ -317,19 +336,43 @@ function searchIssue(render) {
     });
     checkedAll = false;
 
+    let filtered = arrayIssue;
+
+    // Ottiene i files selezionati
+    const checkedFiles = Array.from(document.querySelectorAll('.files-filter:checked')).map(cb => cb.value);
+    // Applica il filtro sui files
+    if (checkedFiles.length > 0 && checkedFiles.length <= 5) {
+        filtered = filtered.filter(issue =>
+            checkedFiles.some(partialName =>
+                issue.file.toLowerCase().startsWith(partialName.trim().toLowerCase())
+                // oppure, se vuoi trovare anche all'interno:
+                // issue.file.toLowerCase().includes(partialName.trim().toLowerCase())
+            )
+        );
+    }
+
+    // Ottieni le severità selezionate
+    const checkedSeverities = Array.from(document.querySelectorAll('.severity-filter:checked')).map(cb => cb.value);
+    // Applica il filtro severity
+    if (checkedSeverities.length > 0 && checkedSeverities.length <= 3) {
+        filtered = filtered.filter(issue => checkedSeverities.includes(issue.SeverityLabel));
+    } 
+
     if (key == "") {
         if (render) {
-            renderTable(arrayIssue);
+            renderTable(filtered);
             return;
         } else {
-            return arrayIssue;
+            return filtered;
         }
     }
 
     let Arrayfiltered = [];
     if (wholeword) {
         // Filtra solo le corrispondenze esatte
-        Arrayfiltered = arrayIssue.filter(elemento => elemento.file.toLowerCase() === key ||
+        Arrayfiltered = filtered.filter(elemento => elemento.file.toLowerCase() === key ||
+                                            elemento.branch.toLowerCase() === key ||
+                                            elemento.gitlab.toLowerCase() === key ||
                                             elemento.Path.toLowerCase() === key ||
                                             elemento.stato.toLowerCase() === key ||
                                             elemento.release.toLowerCase() === key ||
@@ -341,7 +384,9 @@ function searchIssue(render) {
                                         );
     } else {
         key = key.trim();
-        Arrayfiltered = arrayIssue.filter(elemento => elemento.file.toLowerCase().includes(key) ||
+        Arrayfiltered = filtered.filter(elemento => elemento.file.toLowerCase().includes(key) ||
+                                        elemento.branch.toLowerCase().includes(key) ||
+                                        elemento.gitlab.toLowerCase().includes(key) ||
                                         elemento.Path.toLowerCase().includes(key) ||
                                         elemento.stato.toLowerCase().includes(key) ||
                                         elemento.release.toLowerCase().includes(key) ||
@@ -387,6 +432,15 @@ function fireNewDBButton() {
     document.getElementById("namedb-input").value = "";
     document.getElementById("namedb-input").focus();   
     document.getElementById("search-input").value = "";
+    
+    // Reset severity filters
+    const severityCheckboxes = document.querySelectorAll('.severity-filter');
+    severityCheckboxes.forEach(checkbox => checkbox.checked = true);
+
+    // Reset files filters
+    const filesCheckboxes = document.querySelectorAll('.files-filter');
+    filesCheckboxes.forEach(checkbox => checkbox.checked = true);
+
     document.getElementById("whole_word").checked = false;
 }
 
@@ -460,8 +514,6 @@ function fireExportExcelButton() {
     // Scorre l'array e rimuove le proprieta' non volute
     selectedIssues.forEach(issue => {
         delete issue.checked;
-        delete issue.release;
-        delete issue.file;
         delete issue.SeverityLabel;
         delete issue.ID;
     });
@@ -561,12 +613,18 @@ function fireEditButton(){
     }
 
     if (arrayChecked.length > 1) {
-        showWarn("Selezionare una sola segnalazione alla volta.");
-        return;
+       // Crea una string con l'elenco degli ID separati dal carattere pipe |
+       let IDS = arrayChecked.map(item => generateID(item)).join("|");
+
+       showMultiEditModal(IDS);
+       return;
     }
 
     showDetailModal(generateID(arrayChecked[0]));
 }
+
+
+
 
 function fireDeleteButton() {
 
@@ -596,6 +654,9 @@ function fireDeleteButton() {
     // Conta le segnalazioni in base alla severity
     countIssue(arrayIssue);
 
+    arrayIssue.forEach(obj => {
+        obj.checked = false;
+    });
     checkedAll = false;
 
     // Render la tabella
@@ -605,6 +666,14 @@ function fireDeleteButton() {
     showSuccess("Segnalazioni eliminate con successo.");
 }
 
+function showMultiEditModal(IDS) {
+    const detailPanel = document.getElementById("multiedit-panel");
+    
+    document.getElementById("multiedit-id").value = IDS;
+
+    detailPanel.classList.remove("hide");
+    detailPanel.classList.add("multiedit-panel");
+}
 
 function showDetailModal(ID) {
     const detailPanel = document.getElementById("detail-panel");
@@ -638,9 +707,40 @@ function fireHideDetailButton() {
     detailPanel.classList.add("hide");
 }
 
+function fireHideMultieditButton() {
+    const detailPanel = document.getElementById("multiedit-panel");
+    detailPanel.classList.remove("multiedit-panel");
+    detailPanel.classList.add("hide");
+}
+
+function fireSaveMultieditButton() {
+
+    const arrayIds = document.getElementById("multiedit-id").value;
+    const newStato = document.getElementById("multiedit-stato").value;
+    const newRelease = document.getElementById("multiedit-release").value;
+    const newNote = document.getElementById("multiedit-note").value;
+
+    // Cerca e aggiorna gli oggetti corrispondenti
+    const toEdit = arrayIssue.filter(obj => arrayIds.includes(obj.ID));
+    toEdit.forEach(obj => {
+        obj.stato = newStato;
+        obj.release = newRelease;
+        obj.Note = newNote;
+    });
+
+    showSuccess("Dettagli segnalazioni aggiornati con successo.");
+    saveInLocalStorage();
+
+    fireHideMultieditButton();
+    
+    let arraySearchResults = searchIssue(false);
+
+    renderTable(arraySearchResults);
+}
+
 
 function fireSaveDetailButton() {
-    const detailPanel = document.getElementById("detail-panel");
+   
     const updatedIssue = {
         "ID": document.getElementById("detail-id").value,
         "@VulnID": document.getElementById("detail-vulnId").value,
@@ -664,8 +764,7 @@ function fireSaveDetailButton() {
         showWarn("Segnalazione non trovata.");
     }
 
-    detailPanel.classList.remove("detail-panel");
-    detailPanel.classList.add("hide");
+    fireHideDetailButton();
 
     let arraySearchResults = searchIssue(false);
 
@@ -677,12 +776,14 @@ function fireMergeExcelButton() {
     const file = fileInput.files[0];
     if (!file) return;
     
+    arrayIssue.forEach(obj => {
+        obj.checked = false;
+    });
     checkedAll = false;
     mergeExcel(file);
 
     document.getElementById('merge-input').value = ""; // Reset del file input
 
-    
 }
 
 
@@ -699,6 +800,9 @@ function fireImportNewExcelButton() {
         return;
     }
 
+    arrayIssue.forEach(obj => {
+        obj.checked = false;
+    });
     checkedAll = false;
 
     parseExcel(file);
@@ -798,4 +902,12 @@ function saveInLocalStorage() {
     localStorage.setItem('medium', medium);
     localStorage.setItem('low', low);
     localStorage.setItem('information', information);
+}
+
+function showLoading() {
+    document.getElementById('loading-overlay').classList.remove('hide');
+}
+
+function hideLoading() {
+    document.getElementById('loading-overlay').classList.add('hide');
 }
