@@ -44,7 +44,7 @@ tbody tr:nth-child(odd) {
 }
 
 #div-issue {
-    margin-top: 110px;
+    margin-top: 65px;
     overflow: auto;
     height: 550px; /* Imposta un'altezza fissa per il contenitore della tabella */
 }
@@ -58,6 +58,11 @@ tbody tr:nth-child(odd) {
   background-color: #ffffff;
   width: 350px;
 }
+
+.table-detail tbody tr {
+  vertical-align: top;
+}
+
 
 .issue-table td:first-child {
   text-align: center;
@@ -162,3 +167,24 @@ tbody tr:nth-child(odd) {
 }
 
 
+#advanced-search-panel {
+    position: absolute;
+    top: 100%; /* subito sotto l'anchor */
+    left: 0;
+    min-width: 460px;
+    max-width: 90vw;
+    background: #fff;
+    border: 1px solid #ccc;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.15);
+    padding: 24px 18px 18px 18px;
+    z-index: 9999;
+    display: block;
+}
+#advanced-search-panel.hide {
+    display: none;
+}
+
+.advanced-search-label {
+  cursor: pointer;
+  color: #2196F3;
+}

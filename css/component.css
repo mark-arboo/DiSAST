@@ -12,13 +12,38 @@ select {
     border: 2px solid #000;
 }
 
-.button-4 {
+.primary {
     appearance: none;
-    background-color: #3e8ed0;
+    background-color: #2196F3;
     border: 1px solid rgba(27, 31, 35, 0.15);
     border-radius: 6px;
     box-sizing: border-box;
     color: #fff;
+    cursor: pointer;
+    display: inline-block;
+    font-size: 14px;
+    font-weight: bold;
+    line-height: 20px;
+    list-style: none;
+    padding: 6px 16px;
+    position: relative;
+    transition: background-color 0.2s cubic-bezier(0.3, 0, 0.5, 1);
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+    vertical-align: middle;
+    white-space: nowrap;
+    margin-right: 10px;
+    
+}
+
+.secondary {
+    appearance: none;
+    background-color: #fff;
+    border: 1px solid #2196F3;
+    border-radius: 6px;
+    box-sizing: border-box;
+    color: #2196F3;
     cursor: pointer;
     display: inline-block;
     font-size: 14px;
