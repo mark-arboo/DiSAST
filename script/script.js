@@ -1,6 +1,6 @@
 let arrayIssue = [];     // Array di tutte le segnalazioni caricate dei diversi files
 let arrayFiles = [];     // Array dei files caricati in fase di creazione nuovo DB
-let arrayHeader = ["File","ID Vulnerabilità","Titolo","Path","Severity","Stato","Release di rientro","GitLab","Branch","Note"];
+let arrayHeader = ["File","ID Vulnerabilità","Titolo","Path","Severity","Stato","Release di rientro","Note"];
 let arrayState = ["Nuova","Da fixare","Falso positivo","Non in carico a SDP", "Risolta"];
 let databaseJsonString = "";
 let databaseName = "";
@@ -96,10 +96,8 @@ function mergeExcel(file) {
             const index = arrayIssue.findIndex(obj => obj["ID"] === generateID(arrayIssueTemp[i]));
 
             if (index !== -1) {
-                // Se trovato, unisci i campi: Note, branch, stato, gitlab, release 
+                // Se trovato, unisci i campi: Note, stato, release 
                 arrayIssue[index].Note = arrayIssueTemp[i].Note;
-                arrayIssue[index].branch = arrayIssueTemp[i].branch;
-                arrayIssue[index].gitlab = arrayIssueTemp[i].gitlab;
                 if (arrayIssueTemp[i].hasOwnProperty("release")) arrayIssue[index].release = arrayIssueTemp[i].release;
 
                 // Verifica se lo stato è tra i valori consentiti
@@ -175,10 +173,6 @@ function parseExcel(file) {
             if (!arrayIssueTemp[i].hasOwnProperty("release")) arrayIssueTemp[i].release = "";
 
             if (!arrayIssueTemp[i].hasOwnProperty("stato")) arrayIssueTemp[i].stato = "Nuova";
-
-            if (!arrayIssueTemp[i].hasOwnProperty("gitlab")) arrayIssueTemp[i].gitlab = "";
-            
-            if (!arrayIssueTemp[i].hasOwnProperty("branch")) arrayIssueTemp[i].branch = "";
 
             if (!arrayIssueTemp[i].hasOwnProperty("ID")) arrayIssueTemp[i].ID = generateID(arrayIssueTemp[i]);
             
@@ -256,8 +250,6 @@ function renderTable(array) {
         
         htmlTemp += `<td>${obj.stato}</td>`;
         htmlTemp += `<td>${obj.release}</td>`;
-        htmlTemp += `<td title="${obj["gitlab"]}">${obj.gitlab.length > 80 ? obj.gitlab.substring(0, 77)+"..." : obj.gitlab}</td>`;
-        htmlTemp += `<td>${obj.branch}</td>`;
         htmlTemp += `<td title="${obj["Note"]}">${obj.Note.length > 80 ? obj.Note.substring(0, 77)+"..." : obj.Note}</td>`;
   
         htmlTemp += '</tr>'
@@ -351,6 +343,13 @@ function searchIssue(render) {
         );
     }
 
+    // Ottieni gli stati selezionati
+    const checkedStates = Array.from(document.querySelectorAll('.stato-filter:checked')).map(cb => cb.value);
+    // Applica il filtro stati
+    if (checkedStates.length > 0 && checkedStates.length <= 5) {
+        filtered = filtered.filter(issue => checkedStates.includes(issue.stato));
+    }
+
     // Ottieni le severità selezionate
     const checkedSeverities = Array.from(document.querySelectorAll('.severity-filter:checked')).map(cb => cb.value);
     // Applica il filtro severity
@@ -371,8 +370,6 @@ function searchIssue(render) {
     if (wholeword) {
         // Filtra solo le corrispondenze esatte
         Arrayfiltered = filtered.filter(elemento => elemento.file.toLowerCase() === key ||
-                                            elemento.branch.toLowerCase() === key ||
-                                            elemento.gitlab.toLowerCase() === key ||
                                             elemento.Path.toLowerCase() === key ||
                                             elemento.stato.toLowerCase() === key ||
                                             elemento.release.toLowerCase() === key ||
@@ -385,8 +382,6 @@ function searchIssue(render) {
     } else {
         key = key.trim();
         Arrayfiltered = filtered.filter(elemento => elemento.file.toLowerCase().includes(key) ||
-                                        elemento.branch.toLowerCase().includes(key) ||
-                                        elemento.gitlab.toLowerCase().includes(key) ||
                                         elemento.Path.toLowerCase().includes(key) ||
                                         elemento.stato.toLowerCase().includes(key) ||
                                         elemento.release.toLowerCase().includes(key) ||
@@ -688,8 +683,6 @@ function showDetailModal(ID) {
             document.getElementById("detail-path").value = obj["Path"];
             document.getElementById("detail-method").value = obj["Class.Method"];
             document.getElementById("detail-line").value = obj["#Line"];
-            document.getElementById("detail-gitlab").value = obj["gitlab"];
-            document.getElementById("detail-branch").value = obj["branch"];
             document.getElementById("detail-id").value = obj["ID"];
             return;
         }
@@ -746,9 +739,7 @@ function fireSaveDetailButton() {
         "@VulnID": document.getElementById("detail-vulnId").value,
         "stato": document.getElementById("detail-stato").value,
         "release": document.getElementById("detail-release").value,
-        "Note": document.getElementById("detail-note").value,
-        "gitlab": document.getElementById("detail-gitlab").value,
-        "branch": document.getElementById("detail-branch").value
+        "Note": document.getElementById("detail-note").value
     };
 
     const index = arrayIssue.findIndex(obj => obj["ID"] === updatedIssue["ID"]);
@@ -756,8 +747,6 @@ function fireSaveDetailButton() {
         arrayIssue[index].stato = updatedIssue.stato;
         arrayIssue[index].release = updatedIssue.release;
         arrayIssue[index].Note = updatedIssue.Note;
-        arrayIssue[index].gitlab = updatedIssue.gitlab;
-        arrayIssue[index].branch = updatedIssue.branch;
         showSuccess("Dettagli segnalazione aggiornati con successo.");
         saveInLocalStorage();
     } else {
