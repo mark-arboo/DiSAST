@@ -3,18 +3,20 @@ form input[type=text], form input[type=password], form input[type=number], .inpu
     margin: 5px 0;
     border-radius: 5px;
     width: 95%;
-    color:grey;
+    color: var(--text-color);
+    background-color: var(--background-component);
 }
 
 select {
-    color: grey;
+    color: var(--text-color);
+    background-color: var(--background-component);
     border-radius: 5px;
     border: 2px solid #000;
 }
 
 .primary {
     appearance: none;
-    background-color: #2196F3;
+    background-color: var(--primary-color);
     border: 1px solid rgba(27, 31, 35, 0.15);
     border-radius: 6px;
     box-sizing: border-box;
@@ -40,10 +42,10 @@ select {
 .secondary {
     appearance: none;
     background-color: #fff;
-    border: 1px solid #2196F3;
+    border: 1px solid var(--primary-color);
     border-radius: 6px;
     box-sizing: border-box;
-    color: #2196F3;
+    color: var(--primary-color);
     cursor: pointer;
     display: inline-block;
     font-size: 14px;
@@ -88,7 +90,7 @@ select {
 
 .info {
   padding: 20px;
-  background-color: #2196F3; /* Blue */
+  background-color: var(--primary-color); /* Blue */
   color: white;
   margin-bottom: 15px;
 }
@@ -125,7 +127,7 @@ select {
 }
 
 .newdb-modal-content, .detail-content, .multiedit-content {
-  background-color: white;
+  background: var(--background-panel);
   padding: 15px;
   border-radius: 5px;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
@@ -143,6 +145,7 @@ ul.menu {
   padding: 0;
   overflow: hidden;
   background-color: #333333;
+  border-bottom: 3px solid #121212; /* Bordo inferiore giallo oro */
 }
 
 ul.menu li {
@@ -183,4 +186,9 @@ ul.menu li a:hover {
     text-align: center;
     color: #104E8B;
     font-size: 18px;
+}
+
+input::placeholder {
+  color: var(--text-color);
+  font-style: italic;
 }

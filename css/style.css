@@ -1,8 +1,28 @@
+:root {
+  --background-color: #dedede;
+  --text-color: grey;
+  --background-panel: white;
+  --background-cruscotto: #f9f9f9;
+  --background-component: white;
+  --background-odd: #dedede;
+  --primary-color: #2196F3;
+}
+
+body.theme-dark {
+  --background-color: #333333;
+  --text-color: #e0e0e0;
+  --background-panel: #444444;
+  --background-cruscotto: grey;
+  --background-component: grey;
+  --background-odd: grey;
+  --primary-color: #1D63ED;
+}
+
 body {
-    background-color: #dedede;
+    background-color: var(--background-color);
     font-family: -apple-system, system-ui, "Segoe UI", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
     font-size: 12px;
-    color: grey;
+    color: var(--text-color);
     margin: 0;
     padding: 0;
 }
@@ -17,6 +37,7 @@ body {
 
 #current-db-name {
   font-weight: bold;
+  color: var(--text-color);
 }
 
 table {
@@ -28,19 +49,19 @@ td {
   padding: 4px;
   margin: 3px;
   border: 1px solid #dedede;
-  color: grey;
+  color: var(--text-color);
 }
 
 th {
   border: 1px solid #dedede;
-  background-color: #ffffff;
-  color: grey;
+  color: var(--text-color);
+  background: var(--background-panel);
   font-weight: bold;
 }
 
 
 tbody tr:nth-child(odd) {
-  background-color: #dedede;
+  background-color: var(--background-odd);
 }
 
 #div-issue {
@@ -55,7 +76,7 @@ tbody tr:nth-child(odd) {
 
 .table-detail tbody td {
   border: none;
-  background-color: #ffffff;
+  background-color: var(--background-panel);
   width: 350px;
 }
 
@@ -68,12 +89,13 @@ tbody tr:nth-child(odd) {
   text-align: center;
 }
 
+
 #cruscotto-div {
   width: 100%;
   box-sizing: border-box;
   padding: 10px;
   margin-top: 20px; 
-  background-color: white; 
+  background-color: var(--background-panel);
   display: flex;
   gap: 10px; /* Spazio tra i div */
 }
@@ -83,16 +105,15 @@ tbody tr:nth-child(odd) {
   padding: 10px;
   border: 1px solid #ccc;
   text-align: center;
-  background: #f9f9f9;
+  background: var(--background-cruscotto);
   border-radius: 4px;
-  color: grey;
-  box-shadow: 5px 5px 5px #dedede;
+  color: var(--text-color);
 }
 
 #view-div {
     padding: 10px;
     margin-top: 20px;
-    background-color: white;
+    background-color: var(--background-panel);
     display: none;
 }
 
@@ -129,12 +150,12 @@ tbody tr:nth-child(odd) {
 } 
 
 .information {
-    background-color: #2196F3;
+    background-color: var(--primary-color);
 } 
 
 
 #search-input {
-  color:grey;
+  color:var('--text-color');
   box-sizing: border-box;
   padding-right: 30px; /* spazio per l'icona */
 
@@ -173,7 +194,8 @@ tbody tr:nth-child(odd) {
     left: 0;
     min-width: 460px;
     max-width: 90vw;
-    background: #fff;
+    background: var(--background-panel);
+    color: var(--text-color);
     border: 1px solid #ccc;
     box-shadow: 0 4px 24px rgba(0,0,0,0.15);
     padding: 24px 18px 18px 18px;
@@ -186,5 +208,18 @@ tbody tr:nth-child(odd) {
 
 .advanced-search-label {
   cursor: pointer;
-  color: #2196F3;
+  color: var(--primary-color);
+}
+
+.cwe {
+    text-decoration: underline;
+    color: var(--text-color);
+}
+
+.theme-panel {
+  position:absolute;
+  top: 12px;
+  right: 50px;
+  color: #FFF;
+  font-size: 18px;
 }
