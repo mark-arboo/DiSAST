@@ -226,9 +226,10 @@ function renderTable(array) {
         let htmlTemp = `<tr ondblclick="showDetailModal('${generateID(obj)}')">`;
 
         htmlTemp += `<td><input type="checkbox" onclick="checkIssueById('${generateID(obj)}', this.checked)" id="${generateID(obj)}" name="${generateID(obj)}" value="true" ${obj.checked === true ? "checked" : ""}></td>`;
-        htmlTemp += `<td>${obj.file}</td>`;
-        htmlTemp += `<td>${obj["@VulnID"]}</td>`;
-        htmlTemp += `<td title="${obj["Rule Description"]}">${obj["Rule Description"].length > 50 ? obj["Rule Description"].substring(0, 47).replace(/</g, "&lt;").replace(/>/g, "&gt;")+"..." : obj["Rule Description"].replace(/</g, "&lt;").replace(/>/g, "&gt;")}</code></td>`;
+        htmlTemp += `<td title="${obj.file}">${obj.file}</td>`;
+        htmlTemp += `<td title="${obj["@VulnID"]}">${obj["@VulnID"]}</td>`;
+        let title = `${obj["Rule Description"].length > 50 ? obj["Rule Description"].substring(0, 47).replace(/</g, "&lt;").replace(/>/g, "&gt;")+"..." : obj["Rule Description"].replace(/</g, "&lt;").replace(/>/g, "&gt;")}`;
+        htmlTemp += `<td title="${obj["Rule Description"]}"><a target="_blank" class="cwe" href='https://cwe.mitre.org/data/definitions/${obj["CWE ID"]}.html'>${title} </a></td>`;
         htmlTemp += `<td title="${obj["Path"]}">${obj.Path.length > 80 ? obj.Path.substring(0, 77)+"..." : obj.Path}</td>`;
 
         if (obj.Severity == 1) {
@@ -248,8 +249,8 @@ function renderTable(array) {
             htmlTemp += `<td style="font-size: 16px;color: #2196F3;font-weight: bold"><i class="fa fa-bug" aria-hidden="true" title="${obj.SeverityLabel}"></i></td>`;
         }
         
-        htmlTemp += `<td>${obj.stato}</td>`;
-        htmlTemp += `<td>${obj.release}</td>`;
+        htmlTemp += `<td title="${obj.stato}">${obj.stato}</td>`;
+        htmlTemp += `<td title="${obj.release}">${obj.release}</td>`;
         htmlTemp += `<td title="${obj["Note"]}">${obj.Note.length > 80 ? obj.Note.substring(0, 77)+"..." : obj.Note}</td>`;
   
         htmlTemp += '</tr>'
