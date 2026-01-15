@@ -52,6 +52,7 @@
                 <input type="checkbox" id="whole_word" name="whole_word" value="true">
                 <label for="whole_word">Cerca solo parole esatte</label>
                 <br />
+                <!-- Advanced Search Panel -->
                 <div style="position: relative; display: inline-block;">
                     <label class="advanced-search-label" onclick="document.getElementById('advanced-search-panel').classList.toggle('hide'); return false;">Ricerca avanzata</label>    
                     <div id="advanced-search-panel" class="hide">  
@@ -78,6 +79,9 @@
                             <label><input type="checkbox" class="files-filter" value="SDPSERVER" checked> SDPSERVER</label>
                             <label><input type="checkbox" class="files-filter" value="OCP" checked> OCP</label>
                         </div>
+                        <br />
+                        <label class="advanced-search-label" onclick="fireSelectAllCheckboxesAdvancedSearch()">Seleziona tutto</label> |    
+                        <label class="advanced-search-label" onclick="fireDeselectAllCheckboxesAdvancedSearch()">Deseleziona tutto</label> 
                         <br /><br />
                         <div style="text-align: center">
                             <button class="primary" onclick="fireSearchButton();" title="Search"><i class="fa fa-search" aria-hidden="true"></i> Search</button>        
@@ -98,10 +102,31 @@
                 <button class="primary" onclick="fireExportExcelButton();" title="Download excel"><i class="fa fa-download" aria-hidden="true"></i></button>
                 <button class="primary" onclick="document.getElementById('merge-input').click();" title="Merge segnalazioni"><i class="fa fa-window-restore" aria-hidden="true"></i></button>
                 <input id="merge-input" type="file" accept=".xlsx" style="display:none" onchange="fireMergeExcelButton()" />
+                <button class="primary" onclick="fireGitLabButton();" title="Download sorgenti da GitLab"><i class="fa fa-gitlab" aria-hidden="true"></i></button>
+                
             </div>
             <br />
             <div id="div-issue"></div>
             <br />
+        </div>
+
+        <!-- filter panel-->
+        <div id="filter-panel" class="hide">
+            <div class="filter-content">
+                <h2>Seleziona i filtri</h2>
+                
+                    <label class="advanced-search-label" onclick="fireSelectAllHeaderfilters()">Seleziona tutto</label> |    
+                    <label class="advanced-search-label" onclick="fireDeselectAllHeaderfilters()">Deseleziona tutto</label> 
+                    <br />
+                    <ul id="filter-list"></ul>  
+                    <input type="hidden" name="filter-type" id="filter-type" value="" />
+                    <br /><br />
+                    <div style="text-align: center">
+                        <button id="filter-button" class="primary" onclick="fireFilterButton()" title="Filtra"><i class="fa fa-filter" aria-hidden="true"></i> Filtra</button> 
+                        <button id="cancelfilter-button" class="secondary" onclick="fireHideFilterButton()" title="Chiude modale"><i class="fa fa-times" aria-hidden="true"></i> Annulla</button>
+                    </div>
+                
+            </div>
         </div>
 
         <!-- Detail Panel-->
@@ -125,6 +150,10 @@
                                 <input type="text" name="detail-line" id="detail-line" value="" disabled />
                             </td>
                             <td>
+                                GitLab:
+                                <input type="text" name="detail-gitlab" id="detail-gitlab" value="" />
+                                Branch:
+                                <input type="text" name="detail-branch" id="detail-branch" value="" />
                                 Stato: <br />
                                 <select name="detail-stato" id="detail-stato">
                                     <option value="Nuova">Nuova</option>
@@ -184,8 +213,13 @@
                     <table class="table-detail">
                         <tr>
                             <td>
+                                GitLab:
+                                <input type="text" name="multiedit-gitlab" id="multiedit-gitlab" value="" />
+                                Branch:
+                                <input type="text" name="multiedit-branch" id="multiedit-branch" value="" />
                                 Stato: <br />
                                 <select name="multiedit-stato" id="multiedit-stato">
+                                    <option value="">Nessun valore</option>
                                     <option value="Nuova">Nuova</option>
                                     <option value="Da fixare">Da fixare</option>
                                     <option value="Falso positivo">Falso positivo</option>
@@ -199,8 +233,8 @@
                             </td>
                         </tr>
                     </table>
-                    
-                    <br />
+                    <em>Note: Per i campi lasciati vuoti non verrà effettuata alcuna modifica. Per i campi valorizzati col solo spazio verrà impostato il valore vuoto.</em>
+                    <br /><br />
                     <div style="text-align: center">
                         <button id="savemultiedit-button" class="primary" onclick="fireSaveMultieditButton()" title="Salva le modifiche"><i class="fa fa-floppy-o" aria-hidden="true"></i> Salva</button> 
                         <button id="cancelmultiedit-button" class="secondary" onclick="fireHideMultieditButton()" title="Chiude modale"><i class="fa fa-times" aria-hidden="true"></i> Annulla</button>
