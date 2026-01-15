@@ -187,7 +187,6 @@ tbody tr:nth-child(odd) {
     z-index: 1000;
 }
 
-
 #advanced-search-panel {
     position: absolute;
     top: 100%; /* subito sotto l'anchor */
@@ -202,6 +201,7 @@ tbody tr:nth-child(odd) {
     z-index: 9999;
     display: block;
 }
+
 #advanced-search-panel.hide {
     display: none;
 }
@@ -209,6 +209,10 @@ tbody tr:nth-child(odd) {
 .advanced-search-label {
   cursor: pointer;
   color: var(--primary-color);
+}
+
+.advanced-search-label:hover {  
+  text-decoration: underline;
 }
 
 .cwe {
@@ -222,4 +226,28 @@ tbody tr:nth-child(odd) {
   right: 50px;
   color: #FFF;
   font-size: 18px;
+}
+
+.header-filter {
+  margin-left: 5px;
+  cursor: pointer; 
+}
+
+.header-filter:hover {
+  color: var(--primary-color);
+}
+
+.header-filter-active {
+  color: var(--primary-color);
+}
+
+.header-filter-checkbox {
+  margin-right: 8px;
+  cursor: pointer;
+}
+
+#filter-list {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
 }

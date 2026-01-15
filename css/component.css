@@ -29,14 +29,19 @@ select {
     list-style: none;
     padding: 6px 16px;
     position: relative;
-    transition: background-color 0.2s cubic-bezier(0.3, 0, 0.5, 1);
     user-select: none;
     -webkit-user-select: none;
     touch-action: manipulation;
     vertical-align: middle;
     white-space: nowrap;
     margin-right: 10px;
-    
+}
+
+.primary:hover,
+.primary:focus {
+    background-color: #1769aa; /* tonalità più scura del primary */
+    color: #fff;
+    border-color: #1769aa;
 }
 
 .secondary {
@@ -60,8 +65,14 @@ select {
     touch-action: manipulation;
     vertical-align: middle;
     white-space: nowrap;
-    margin-right: 10px;
-    
+    margin-right: 10px;   
+}
+
+.secondary:hover,
+.secondary:focus {
+    background-color: #e3f2fd; /* azzurrino chiaro */
+    color: var(--primary-color);
+    border-color: #1769aa;
 }
 
 /* Alert component */
@@ -113,7 +124,7 @@ select {
 }
 
 
-.newdb-modal, .detail-panel, .multiedit-panel {
+.newdb-modal, .detail-panel, .multiedit-panel, .filter-panel {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -126,7 +137,7 @@ select {
   z-index: 1000; /* Assicurati che sia sopra gli altri elementi */
 }
 
-.newdb-modal-content, .detail-content, .multiedit-content {
+.newdb-modal-content, .detail-content, .multiedit-content, .filter-content {
   background: var(--background-panel);
   padding: 15px;
   border-radius: 5px;
@@ -137,6 +148,12 @@ select {
 .detail-content {
   max-width: 600px;
 }
+
+.filter-content {
+  max-height: 60%;
+  overflow-y: auto;
+  max-width: 600px;
+} 
 
 
 ul.menu {
