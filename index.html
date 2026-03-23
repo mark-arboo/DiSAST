@@ -9,6 +9,8 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
     <link rel="icon" type="image/x-icon" href="favicon.ico">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.17.0/xlsx.full.min.js"></script>
+    <script src="asset/fasiDB.js"></script>
+    <script src="asset/repoDB.js"></script>
     <script src="script/script.js"></script>
 </head>
 <body onload="load()">
@@ -23,7 +25,7 @@
     <input id="opendb-input" type="file" accept=".sast" style="display:none" onchange="loadFileDB()" />
     <div class="theme-panel">
         <i class="fa fa-moon-o" aria-hidden="true" title="Dark theme" style="cursor: pointer;" onclick="document.getElementsByTagName('body')[0].classList.add('theme-dark'); return false;"></i>
-        <i class="fa fa-sun-o" aria-hidden="true" title="Light theme" style="cursor: pointer;" onclick="document.getElementsByTagName('body')[0].classList.remove('theme-dark'); return false;"></i>
+        | <i class="fa fa-sun-o" aria-hidden="true" title="Light theme" style="cursor: pointer;" onclick="document.getElementsByTagName('body')[0].classList.remove('theme-dark'); return false;"></i>
     </div>
 
 
@@ -103,7 +105,7 @@
                 <button class="primary" onclick="document.getElementById('merge-input').click();" title="Merge segnalazioni"><i class="fa fa-window-restore" aria-hidden="true"></i></button>
                 <input id="merge-input" type="file" accept=".xlsx" style="display:none" onchange="fireMergeExcelButton()" />
                 <button class="primary" onclick="fireGitLabButton();" title="Download sorgenti da GitLab"><i class="fa fa-gitlab" aria-hidden="true"></i></button>
-                
+                <button class="primary" onclick="fireMDButton();" title="Calcola MD"><i class="fa fa-clock-o" aria-hidden="true"></i></button>
             </div>
             <br />
             <div id="div-issue"></div>
@@ -129,6 +131,94 @@
             </div>
         </div>
 
+        <!-- Calcola MD-->
+        <div id="md-panel" class="hide">
+            <div class="md-content">
+                <h2>Calcola MD</h2>
+                    <table class="table-detail">
+                        <tr>
+                            <td>Critical: </td>
+                            <td><label id="md-critical-count"></label></td>
+                        </tr>
+                        <tr>
+                            <td>High: </td>
+                            <td><label id="md-high-count"></label></td>
+                        </tr>
+                        <tr>
+                            <td>Medium: </td>
+                            <td><label id="md-medium-count"></label></td>
+                        </tr>
+                    </table>
+                    <table class="table-detail">
+                        <tr>
+                            <td>
+                                <b>Parametro</b>
+                            </td>
+                            <td>
+                              <b>Valore Suggerito</b>
+                            </td>
+                             <td>
+                             <b> Note</b>
+                            </td>
+                            <td>
+                              <b>Tempistiche (ore)</b>
+                            </td>
+                            <td>
+                              <b>Tempistiche (MD)</b>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Tempo Triage Totale (ore)</td>
+                            <td><input type="text" name="triage-total-time" id="triage-total-time" value="" /></td>
+                            <td>Analisi rapida per scartare i falsi positivi. </td>
+                            <td><label id="triage-total-time-hours"></label>   </td>
+                            <td><label id="triage-total-time-md"></label>   </td>
+                        </tr>
+                        <tr>
+                            <td>Fix Critical (ore)</td>
+                            <td><input type="text" name="fix-critical-time" id="fix-critical-time" value="" /></td>
+                            <td>Include test di regressione immediati. </td>
+                            <td><label id="fix-critical-time-hours"></label>   </td>
+                            <td><label id="fix-critical-time-md"></label>   </td>
+                        </tr>
+                        <tr>
+                            <td>Fix High (ore)</td>
+                            <td><input type="text" name="fix-high-time" id="fix-high-time" value="" /></td>
+                            <td>Spesso richiede modifiche a logiche correlate. </td>
+                            <td><label id="fix-high-time-hours"></label>   </td>
+                            <td><label id="fix-high-time-md"></label>   </td>
+                        </tr>
+                        <tr>
+                            <td>Fix Medium (ore)</td>
+                            <td><input type="text" name="fix-medium-time" id="fix-medium-time" value="" /></td>
+                            <td>Spesso richiede modifiche a logiche correlate. </td>
+                            <td><label id="fix-medium-time-hours"></label>   </td>
+                            <td><label id="fix-medium-time-md"></label>   </td>
+                        </tr>
+                        <tr>
+                            <td>Tasso Reale (%) </td>
+                            <td><input type="text" name="tasso-reale" id="tasso-reale" value="" /></td>
+                            <td>Il 40% viene solitamente scartato come falso positivo. </td>
+                            <td> </td>
+                            <td> </td>
+                        </tr>
+                        <tr style="border-top: 2px solid var(--text-color);">
+                            <td></td>
+                            <td></td>
+                            <td style="border-top: 2px solid var(--text-color);">Totale: </td>
+                            <td style="border-top: 2px solid var(--text-color);"><b><label id="total-time-hours"></label></b></td>
+                            <td style="border-top: 2px solid var(--text-color);"><b><label id="total-time-md"></label></b></td>
+                        </tr>
+                    </table>
+                    <br />
+                    <div style="text-align: center">
+                        <button id="calculate-md-button" class="primary" onclick="fireCalculateMDButton()" title="Calcola"><i class="fa fa-floppy-o" aria-hidden="true"></i> Calcola</button> 
+                        <button id="cancel-md-button" class="secondary" onclick="fireHideMDButton()" title="Chiude modale"><i class="fa fa-times" aria-hidden="true"></i> Annulla</button>
+                    </div>
+             </div>   
+
+        </div>  
+
         <!-- Detail Panel-->
         <div id="detail-panel" class="hide">
             <div class="detail-content">
@@ -148,6 +238,8 @@
                                 <input type="text" name="detail-method" id="detail-method" value="" disabled />
                                 Linea:
                                 <input type="text" name="detail-line" id="detail-line" value="" disabled />
+                                Componente:
+                                <input type="text" name="detail-component" id="detail-component" value="" disabled />
                             </td>
                             <td>
                                 GitLab:
@@ -164,13 +256,15 @@
                                 </select>
                                 Release di rientro:
                                 <input type="text" name="detail-release" id="detail-release" value="" />
+                                Fase:
+                                <input type="text" name="detail-fase" id="detail-fase" value="" />
                                 Note:
                                 <input type="text" name="detail-note" id="detail-note" value="" />
                             </td>
                         </tr>
                     </table>
                     
-                    <br />
+                    <br /><br />
                     <div style="text-align: center">
                         <button id="savedetail-button" class="primary" onclick="fireSaveDetailButton()" title="Salva le modifiche"><i class="fa fa-floppy-o" aria-hidden="true"></i> Salva</button> 
                         <button id="canceldetail-button" class="secondary" onclick="fireHideDetailButton()" title="Chiude modale"><i class="fa fa-times" aria-hidden="true"></i> Annulla</button>
@@ -228,6 +322,8 @@
                                 </select>
                                 Release di rientro:
                                 <input type="text" name="multiedit-release" id="multiedit-release" value="" />
+                                Fase:
+                                <input type="text" name="multiedit-fase" id="multiedit-fase" value="" />
                                 Note:
                                 <input type="text" name="multiedit-note" id="multiedit-note" value="" />
                             </td>
