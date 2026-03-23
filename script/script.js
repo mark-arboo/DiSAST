@@ -1,13 +1,12 @@
 let arrayIssue = [];     // Array di tutte le segnalazioni caricate dei diversi files
 let arrayFiles = [];     // Array dei files caricati in fase di creazione nuovo DB
-let arrayHeader = ["File","ID Vulnerabilità","Titolo","Path","Severity","Stato","Release di rientro","GitLab","Branch/Tag","Note"];
+let arrayHeader = ["File","ID Vulnerabilità","Titolo","Path","Severity","Stato","Release di rientro","GitLab","Branch/Tag","Fase","Note"];
 let arrayState = ["Nuova","Da fixare","Falso positivo","Non in carico a SDP", "Risolta"];
 let arrayFilterTitle = [];
 let arrayFilterBranch = [];
 let arrayFilterTitleSelected = [];
 let arrayFilterBranchSelected = [];
 
-let databaseJsonString = "";
 let databaseName = "";
 let checkedAll = false;
 
@@ -25,7 +24,8 @@ const requiredColumns = ["@VulnID", "Rule Description", "Severity", "Path", "Cla
 
 
 
-function load() { 
+function load() {
+    
     if (localStorage.getItem('arrayIssue')) {
         arrayIssue = JSON.parse(localStorage.getItem('arrayIssue'));
     }
@@ -68,8 +68,6 @@ function load() {
         renderTable(arrayIssue);
     }
 
-   
-
 }
 
 
@@ -107,17 +105,18 @@ function mergeExcel(file) {
             const index = arrayIssue.findIndex(obj => obj["ID"] === generateID(arrayIssueTemp[i]));
 
             if (index !== -1) {
-                // Se trovato, unisci i campi: Note, stato, release, gitlab, branch 
+                // Se trovato, unisci i campi: Note, stato, release, gitlab, branch, fase 
                 arrayIssue[index].Note = arrayIssueTemp[i].Note;
                 if (arrayIssueTemp[i].hasOwnProperty("release")) arrayIssue[index].release = arrayIssueTemp[i].release;
                 if (arrayIssueTemp[i].hasOwnProperty("gitlab")) arrayIssue[index].gitlab = arrayIssueTemp[i].gitlab;
                 if (arrayIssueTemp[i].hasOwnProperty("branch")) arrayIssue[index].branch = arrayIssueTemp[i].branch;
+                if (arrayIssueTemp[i].hasOwnProperty("fase")) arrayIssue[index].fase = arrayIssueTemp[i].fase;
 
                 // Verifica se lo stato è tra i valori consentiti
                 if (arrayState.includes(arrayIssueTemp[i].stato)) {
                     arrayIssue[index].stato = arrayIssueTemp[i].stato;
                 } else {
-                    showAlert("Stato non valido per VulnID " + arrayIssueTemp[i]["@VulnID"]);
+                    showAlert("Stato non valido per VulnID " + arrayIssueTemp[i]["@VulnID"] + ". Ripetere l'operazione di merge.");
                     return; 
                 }
 
@@ -183,11 +182,12 @@ function parseExcel(file) {
             }
 
             if (!arrayIssueTemp[i].hasOwnProperty("release")) arrayIssueTemp[i].release = "";
-            if (!arrayIssueTemp[i].hasOwnProperty("gitlab")) arrayIssueTemp[i].gitlab = "";         
             if (!arrayIssueTemp[i].hasOwnProperty("branch")) arrayIssueTemp[i].branch = "";
             if (!arrayIssueTemp[i].hasOwnProperty("stato")) arrayIssueTemp[i].stato = "Nuova";
             if (!arrayIssueTemp[i].hasOwnProperty("ID")) arrayIssueTemp[i].ID = generateID(arrayIssueTemp[i]);
-            
+            if (!arrayIssueTemp[i].hasOwnProperty("gitlab")) arrayIssueTemp[i].gitlab = getGitLabValue(arrayIssueTemp[i].Area, arrayIssueTemp[i].Componente);
+            if (!arrayIssueTemp[i].hasOwnProperty("fase")) arrayIssueTemp[i].fase = getFaseValue(arrayIssueTemp[i].Componente);
+
             arrayIssueTemp[i].checked = false;
         }
 
@@ -272,6 +272,7 @@ function renderTable(array) {
         htmlTemp += `<td title="${obj.release}">${obj.release}</td>`;
         htmlTemp += `<td title="${obj.gitlab}">${obj.gitlab}</td>`;
         htmlTemp += `<td title="${obj.branch}">${obj.branch}</td>`;
+        htmlTemp += `<td title="${obj.fase}">${obj.fase}</td>`;
         htmlTemp += `<td title="${obj["Note"]}">${obj.Note.length > 80 ? obj.Note.substring(0, 77)+"..." : obj.Note}</td>`;
   
         htmlTemp += '</tr>'
@@ -438,6 +439,7 @@ function searchIssue(render) {
                                             elemento["Rule Description"].toLowerCase() === key ||
                                             elemento.Note.toLowerCase() === key ||
                                             elemento.SeverityLabel.toLowerCase() === key ||
+                                            elemento.fase.toLowerCase() === key ||
                                             elemento["@VulnID"].toLowerCase() === key
                                         );
     } else {
@@ -450,6 +452,7 @@ function searchIssue(render) {
                                         elemento["Rule Description"].toLowerCase().includes(key) ||
                                         elemento.Note.toLowerCase().includes(key) ||
                                         elemento.SeverityLabel.toLowerCase().includes(key) ||
+                                        elemento.fase.toLowerCase().includes(key) ||
                                         elemento["@VulnID"].toLowerCase().includes(key)
                                     );
     }
@@ -604,7 +607,7 @@ function fireDownloadDBButton() {
         showWarn("Nessun archivio da salvare.");
         return;        
     }
-    databaseJsonString = JSON.stringify(arrayIssue);
+    const databaseJsonString = JSON.stringify(arrayIssue);
     const blob = new Blob([databaseJsonString], { type: 'application/json' });
     const link = document.createElement('a');
     link.href = URL.createObjectURL(blob);
@@ -650,7 +653,6 @@ function loadFileDB() {
         const contents = event.target.result;
         try {
             arrayIssue = JSON.parse(contents);
-            databaseJsonString = contents;
             
             // Conta le segnalazioni in base alla severity
             countIssue(arrayIssue);
@@ -753,6 +755,7 @@ function showMultiEditModal(IDS) {
     document.getElementById("multiedit-note").value = "";
     document.getElementById("multiedit-gitlab").value = "";
     document.getElementById("multiedit-branch").value = "";
+    document.getElementById("multiedit-fase").value = "";
 }
 
 function showFilterModal(arrayFilter, type) {
@@ -791,12 +794,14 @@ function showDetailModal(ID) {
             document.getElementById("detail-stato").value = obj["stato"] ==null ? "" : obj["stato"];
             document.getElementById("detail-release").value = obj["release"] == null ? "" : obj["release"];
             document.getElementById("detail-note").value = obj["Note"];
+            document.getElementById("detail-fase").value = obj["fase"] == null ? "" : obj["fase"];
             document.getElementById("detail-path").value = obj["Path"];
             document.getElementById("detail-method").value = obj["Class.Method"];
             document.getElementById("detail-line").value = obj["#Line"];
             document.getElementById("detail-id").value = obj["ID"];
             document.getElementById("detail-gitlab").value = obj["gitlab"] == null ? "" : obj["gitlab"];
             document.getElementById("detail-branch").value = obj["branch"] == null ? "" : obj["branch"];
+            document.getElementById("detail-component").value = obj["Componente"] == null ? "" : obj["Componente"];
             return;
         }
     });
@@ -832,7 +837,8 @@ function fireSaveMultieditButton() {
     const newNote = document.getElementById("multiedit-note").value;
     const newGitlab = document.getElementById("multiedit-gitlab").value;
     const newBranch = document.getElementById("multiedit-branch").value;
-
+    const newFase = document.getElementById("multiedit-fase").value;
+    
     // Cerca e aggiorna gli oggetti corrispondenti solo se i nuovi valori non sono vuoti
     const toEdit = arrayIssue.filter(obj => arrayIds.includes(obj.ID));
     toEdit.forEach(obj => {
@@ -841,6 +847,7 @@ function fireSaveMultieditButton() {
         if (newBranch !== "") obj.branch = newBranch.trim();
         if (newRelease !== "") obj.release = newRelease.trim();   
         if (newNote !== "") obj.Note = newNote.trim();
+        if (newFase !== "") obj.fase = newFase.trim();
     });
 
     showSuccess("Dettagli segnalazioni aggiornati con successo.");
@@ -863,7 +870,8 @@ function fireSaveDetailButton() {
         "release": document.getElementById("detail-release").value,
         "Note": document.getElementById("detail-note").value,
         "gitlab": document.getElementById("detail-gitlab").value,
-        "branch": document.getElementById("detail-branch").value
+        "branch": document.getElementById("detail-branch").value,
+        "fase": document.getElementById("detail-fase").value
     };
 
     const index = arrayIssue.findIndex(obj => obj["ID"] === updatedIssue["ID"]);
@@ -873,6 +881,8 @@ function fireSaveDetailButton() {
         arrayIssue[index].Note = updatedIssue.Note;
         arrayIssue[index].gitlab = updatedIssue.gitlab;
         arrayIssue[index].branch = updatedIssue.branch;
+        arrayIssue[index].fase = updatedIssue.fase;
+
         showSuccess("Dettagli segnalazione aggiornati con successo.");
         saveInLocalStorage();
     } else {
@@ -1084,8 +1094,146 @@ function fireGitLabButton() {
 
     // Download diretto del file VBS
     const vbsLink = document.createElement('a');
-    vbsLink.href = 'script/downloadProject.vbs';
+    vbsLink.href = 'asset/downloadProject.vbs';
     vbsLink.download = 'downloadProject.vbs';
+    vbsLink.target = '_blank';
     vbsLink.click();
     URL.revokeObjectURL(vbsLink.href);
+}
+
+
+function fireMDButton() {
+    let arrayChecked = arrayIssue.filter(elemento => elemento.checked === true);
+    if (arrayChecked.length === 0) {
+        showWarn("Nessuna segnalazione selezionata");
+        return;
+    }
+
+    // Delle segnalazioni selezionate calcola il numero di segnalazioni con severity critical, high e medium
+    let criticalCount = 0;
+    let highCount = 0;
+    let mediumCount = 0;
+    arrayChecked.forEach(issue => {
+        if (issue.Severity == 1) {
+            criticalCount++;
+        } else if (issue.Severity == 2) {
+            highCount++;
+        } else if (issue.Severity == 3) {
+            mediumCount++;
+        }    
+    }); 
+
+    // assegna il numero delle segnalazioni agli input della modale
+    document.getElementById("md-critical-count").innerHTML = criticalCount;
+    document.getElementById("md-high-count").innerHTML = highCount;
+    document.getElementById("md-medium-count").innerHTML = mediumCount;
+
+    // Imposta le configurazioni di base
+    document.getElementById("triage-total-time").value = "0.25";
+    document.getElementById("fix-critical-time").value = "6";
+    document.getElementById("fix-high-time").value = "12";
+    document.getElementById("fix-medium-time").value = "20";
+    document.getElementById("tasso-reale").value = "60";
+    
+    // esegue il calcolo iniziale
+    fireCalculateMDButton();
+
+    // Mostra la modale
+    document.getElementById("md-panel").classList.remove("hide");
+    document.getElementById("md-panel").classList.add("md-panel");
+
+}
+
+function fireHideMDButton() {
+    document.getElementById("md-panel").classList.add("hide");
+    document.getElementById("md-panel").classList.remove("md-panel");
+}
+
+function fireCalculateMDButton() {
+    // Legge il numero delle segnalazioni dalla modale
+    const criticalCount = parseInt(document.getElementById("md-critical-count").innerHTML);
+    const highCount = parseInt(document.getElementById("md-high-count").innerHTML);
+    const mediumCount = parseInt(document.getElementById("md-medium-count").innerHTML);
+
+    // calcola il tempo di triage dato dalla somma delle segnalazioni * tempo triage
+    const triageTotalTime = parseFloat(document.getElementById("triage-total-time").value);
+    const triageTotalTimeHours = (criticalCount + highCount + mediumCount) * triageTotalTime;
+    const triageTotalTimeMD = triageTotalTimeHours / 8;
+    document.getElementById("triage-total-time-hours").innerHTML = triageTotalTimeHours.toFixed(2);
+    document.getElementById("triage-total-time-md").innerHTML = triageTotalTimeMD.toFixed(2);
+
+    const tassoReale = parseFloat(document.getElementById("tasso-reale").value) / 100;
+
+    // calcola il tempo di fix per severity critical
+    const fixCriticalTime = parseFloat(document.getElementById("fix-critical-time").value); 
+    const fixCriticalTimeHours = criticalCount * tassoReale * fixCriticalTime;
+    const fixCriticalTimeMD = fixCriticalTimeHours / 8;
+    document.getElementById("fix-critical-time-hours").innerHTML = fixCriticalTimeHours.toFixed(2);
+    document.getElementById("fix-critical-time-md").innerHTML = fixCriticalTimeMD.toFixed(2);
+
+    // calcola il tempo di fix per severity high
+    const fixHighTime = parseFloat(document.getElementById("fix-high-time").value); 
+    const fixHighTimeHours = highCount * tassoReale * fixHighTime;
+    const fixHighTimeMD = fixHighTimeHours / 8;
+    document.getElementById("fix-high-time-hours").innerHTML = fixHighTimeHours.toFixed(2);
+    document.getElementById("fix-high-time-md").innerHTML = fixHighTimeMD.toFixed(2);
+
+    // calcola il tempo di fix per severity medium
+    const fixMediumTime = parseFloat(document.getElementById("fix-medium-time").value);
+    const fixMediumTimeHours = mediumCount * tassoReale * fixMediumTime;
+    const fixMediumTimeMD = fixMediumTimeHours / 8;
+    document.getElementById("fix-medium-time-hours").innerHTML = fixMediumTimeHours.toFixed(2);
+    document.getElementById("fix-medium-time-md").innerHTML = fixMediumTimeMD.toFixed(2);
+
+    // calcola il totale ore e md
+    const totalHours = triageTotalTimeHours + fixCriticalTimeHours + fixHighTimeHours + fixMediumTimeHours;
+    const totalMD = totalHours / 8;
+    document.getElementById("total-time-hours").innerHTML = totalHours.toFixed(2) + " ore";
+    document.getElementById("total-time-md").innerHTML = totalMD.toFixed(2) + " MD";
+
+}
+
+function getGitLabValue(area, component) {
+    // Legge il file gitlab.json presente nella cartella asset e restituisce il valore di gitlab corrispondente all'area e al component passati come parametro.
+    // I parametri area e componente possono essere null, in questo caso la funzione deve restituire una stringa vuota. Se non viene trovato nessun valore corrispondente, la funzione deve restituire una stringa vuota.  
+       
+    // valuta se area e component sono entrambi undefined, null o vuoti, in questo caso restituisce una stringa vuota
+    if (area === undefined || area === null) area = "";
+    if (component === undefined || component === null) component = "";
+
+    if (area.trim() === "" && component.trim() === "") {
+        return "";
+    }
+
+    try {
+        const entry = repoDB.find(item => 
+                (item.area && item.area.toLowerCase() === area.toLowerCase()) || 
+                (item.area && item.area.toLowerCase() === component.toLowerCase()) 
+                );
+
+        return entry ? entry.gitlab : "";
+
+    } catch (error) {
+        console.error("Area: " + area, " Component: " + component);
+        showAlert("Errore nella lettura del database GitLab:", error.message);
+        return "";
+    }
+    
+}
+
+function getFaseValue(component) {
+
+    // Il parametro componente può essere null, in questo caso la funzione deve restituire una stringa vuota. Se non viene trovato nessun valore corrispondente, la funzione deve restituire una stringa vuota.
+    // il campo componente ha questa struttura: it.poste.sdp.bbp.asse.asse008neyg. Occorre isolare l'ultima parte dopo l'ultimo punto e confrontarla con il campo CD_OPE dell'array fasiDB
+    
+    if (component === undefined || component === null) return "";
+    try {
+        const lastPart = component.split('.').pop();
+        const entry = fasiDB.find(item => lastPart.toLowerCase().includes(item.CD_OPE.toLowerCase()));
+        return entry ? entry.CD_OPE : "";
+    } catch (error) {
+        console.error("Component: " + component);
+        showAlert("Errore nella lettura di fasiDB:", error.message);
+        return "";
+    }
 }
