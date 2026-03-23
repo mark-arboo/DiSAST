@@ -6,6 +6,7 @@
   --background-component: white;
   --background-odd: #dedede;
   --primary-color: #2196F3;
+  --link-color: #2196F3;
 }
 
 body.theme-dark {
@@ -14,8 +15,9 @@ body.theme-dark {
   --background-panel: #444444;
   --background-cruscotto: grey;
   --background-component: grey;
-  --background-odd: grey;
+  --background-odd: #333333;
   --primary-color: #1D63ED;
+  --link-color: #fbff00;
 }
 
 body {
@@ -208,7 +210,7 @@ tbody tr:nth-child(odd) {
 
 .advanced-search-label {
   cursor: pointer;
-  color: var(--primary-color);
+  color: var(--link-color);
 }
 
 .advanced-search-label:hover {  
