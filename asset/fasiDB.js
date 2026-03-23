@@ -1,0 +1,15033 @@
+const fasiDB = 
+[
+  {
+    "DS_BREVE": "DICHIARAZIONE ANOMALIA (DISTR.)",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XDAD",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "DIRITTI DOGANALI ACCREDITO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "055Y",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "DIRITTI POSTE PACCHI DA ESTERO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "003Y",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CESSIONE VANO DAS",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SCRC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CHIUSURA SESSIONE PTB",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XCSP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CHIUSURA SPORTELLO COO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "CHSP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CHIUSURA UFFICIO COO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "CHUF",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CHIUSURA CONTABILE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "CHCB",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CHIUSURA CONTABILE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "CHCP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CHIUSURA DEFINITIVA UFFICIO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "CDUP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CHIUSURA EMERGENZA",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "CHEM",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CHIUSURA FISCALE PTSHOP",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "CHFI",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CHIUSURA PARTITE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "CHDC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CHIUSURA PARTITE CREDITO/USCITE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "CHDU",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CHIUSURA PARTITE DEBITO/ENTRATE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "CHDE",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CHIUSURA PARZIALE UFFICIO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "CPUP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CHIUSURA PDL",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "CPDL",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CHIUSURA SESSIONE OPERATORE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SLCH",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CHIUSURA UP POST CHIUSURA PARZIALE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "CPCP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CHIUSURA UTENTE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "CHIU",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CONSEGNA INVII",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XTCI",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "EUROGIRO CONSULTAZIONE TRANSAZIONI",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RTYT",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CONTROLLO GIACENZA AVVIAMENTO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XCGA",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CONTROLLO GIACENZA DISTRIBUZ.",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XVGD",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CORREZIONE MAZZETTI PORTALETTERE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XCMP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "COLLEZIONE STORICO POSTALE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "CSYP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "151",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "COLLEZIONE STORICO POSTALE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XSYP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "COMPLETAMENTO ACQUISTO SIM DA WEB",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IOCA",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "100",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "COMPONENTE GENERALIZZATO ANAGRAFE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ANCG",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "COMPONENTE TECNOLOGICA POS",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "CPOS",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CONFERMA ASSEGNI CIRCOLARI",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "COAC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CONFERMA ASSEGNI CIRCOLARI SPORTELLO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "CSAC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CONFERMA DENARO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "COBA",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CONFERMA DENARO SPORTELLO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "CSBA",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CONFERMA MOD. CASSA 51",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "CO51",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CONFERMA MOD. CASSA 51 SPORTELLO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "CS51",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CONFERMA RICEZIONE DENARO TITOLI",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "CONS",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CONFERMA TITOLI POSTALI E 121T",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "COTI",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CONFERMA TITOLI POSTALI E 121T SPORTELLO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "CSTI",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CONFIGURAZIONE DAS",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XNRC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "GESTIONE POS CHIUSURA GIORNATA",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BYCL",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "GESTIONE RIMBORSI/SCELTE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RIFI",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "GESTIONE RINNOVI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "GRIN",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "27/12/2009",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "GESTIONE SESSIONE LAVORO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SLAP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "DISATTIVAZIONE SESSIONE LAVORO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "USCI",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "DOCUMENTO DI REGISTRAZIONE PRELEVAMENTO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "LPPR",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "DOCUMENTO DI REGISTRAZIONE VERSAMENTO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "LPVE",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "DONA IL RESTO ACCREDITO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "HSYL",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "DONA IL RESTO INCASSO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PSYL",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ECCEDENZE DI CASSA VERSATE ACCREDITO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "083Y",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "EFFETTI S/R NON VERSATI ACCREDITO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "063Y",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "EFFETTI S/R NON VERSATI INCASSO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "028Y",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ELENCO OPERAZIONI INTERMEDIARI FINANZIARI",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "EOIF",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ELIMINAZIONE SCONTRINO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ELSC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "EMULATORE 3270",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "X272",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "EMULATORE 3270",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "X273",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "EMISS.POLIZZE PERSONA ADD C/C",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BDWP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "1180"
+  },
+  {
+    "DS_BREVE": "EMISS.POLIZZE PERSONA ADD LIBRETTO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BDWL",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "1180"
+  },
+  {
+    "DS_BREVE": "EMISS.POLIZZE PERSONA CONTANTI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BDWC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "1180"
+  },
+  {
+    "DS_BREVE": "EMISSIONE POLIZZE PERSONA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BDWS",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "1180"
+  },
+  {
+    "DS_BREVE": "EMISSIONE POLIZZE SU PATRIMONIO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PODA",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "EMISSIONE SCONTRINO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "EMSC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ENTRATA DENARO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "FOCA",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INQUIRY RICARICHE EFFETTUATE",
+    "DL_OGG": "CLI_NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IQPR",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "F24 VERS.CON ELEM.IDENTIFICATIVI ADD SU CCP",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "A24P",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "F24 VERS.CON ELEM.IDENTIFICATIVI CONTANTI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "A24I",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "FAX",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "FAXY",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "FAXSIMILE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "FACY",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "FINANZIAMENTI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "FINW",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "FORMAZIONE DISPACCI",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XTFD",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "205",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "FORMAZIONE DISPACCI PACCHI",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XFDP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "205",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "FORMAZIONE ETICHETTATO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XFOE",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "FORMAZIONE MAZZETTI",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XFMZ",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "FOLDER",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XPY5",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "FONDO INTANGIBILE SCARICO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "R00Y",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "FRANCOBOLLI",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "117Y",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "FRANCOBOLLI CONTENUTI IN PRODOTTI FILATELICI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XPYM",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "FRANCOBOLLI ESTERI EMISSIONE CONGIUNTA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XPY2",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "FRANCOBOLLI FILATELICI VENDUTI TABACCAI AGGIO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XPFR",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "FRANCOBOLLI FILATELICI VENDUTI TABACCAI INCASSO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XPFQ",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "FRANCOBOLLI PER EMS E QUICK PACK",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XVP1",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "FRANCOBOLLI PER PACCOCELERE J+3",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XVP5",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "FRANCOBOLLI PER POSTACELERE E PACCOCELERE J+1",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XVP0",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "GESTIONE CODE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "GECO",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "222",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "FRANCOBOLLI POSTA PRIORITARIA PUBBLICO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XPYW",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "FRANCOBOLLI POSTA PRIORITARIA TABACCAI AGGIO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XPYY",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "FRANCOBOLLI POSTA PRIORITARIA TABACCAI INCASSO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XPYX",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "FRANCOBOLLI PUBBLICO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XPYE",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "FRANCOBOLLI TABACCAI AGGIO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XPYR",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "FRANCOBOLLI TABACCAI INCASSO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XPYQ",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "FRANCOBOLLI VENDUTI IN SPORTELLI FILATELICI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XPYZ",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "FUNZIONI DI EMERGENZA",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "FZEM",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "GENERAZIONE PSW PER CONTROTRANSAZIONE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ACT1",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "GESTIONE CASSETTI",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "GCRC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "GESTIONE CONTABILITA",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "GESC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "GESTIONE CONTRATTI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "GCON",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "GESTIONE POS APERTURA GIORNATA",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BYOP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INVIO MOD CASSA 51 SPORTELLO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IS51",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INVIO TITOLI POSTALI E  121T",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "INTI",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "GESTIONE VAS",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IOVD",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "HELP ON LINE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "INFO",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "IDENTIFICAZIONE CLIENTE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IDCL",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "IMPOSTAZIONE CONFIGURAZIONE CASSA OPERATORE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IMCO",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INTERROGAZIONE DOMANDA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SEID",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INTERRUZIONE ATTIVITA",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "INAT",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "PRELAVORAZIONE POSTA COMMERCIALE-IMBUSTAMENTO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PPCO",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "389"
+  },
+  {
+    "DS_BREVE": "NOLO CASELLE POSTALI IVA INCLUSA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "NCPE",
+    "DT_INIZ_VALI": "24/08/2010",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "AFFRANCATURA-LAVORAZIONE POSTA REGISTRATA ESENTE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "HPSA",
+    "DT_INIZ_VALI": "24/08/2010",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "1500"
+  },
+  {
+    "DS_BREVE": "INCASSI DOMICILIATI",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ICAD",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INCASSI DOMICILIATI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "INCS",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INCASSI DOMICILIATI CON ADD IN CONTO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "INCC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INCASSI DOMICILIATI PER CASSA",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "INCA",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "MONEYGRAM LISTA AGENTI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "MGAG",
+    "DT_INIZ_VALI": "27/10/2010",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INGRESSO MUSEI ACCREDITO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "060Y",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INGRESSO MUSEI INCASSO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "025Y",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INQUIRY BONIFICI / POSTAGIRO PERMANENTI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BOQO",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INQUIRY CARTA PREPAGATA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IQCP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INQUIRY ELENCO PARTITE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IQEP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INQUIRY GENERALIZZATA LIBRETTI",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "LINQ",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INQUIRY MOVIMENTI PARTITE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IQMP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "LISTA CONTROTRANSAZIONI",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ECTX",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INQUIRY SPESE E RENDITE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IQSR",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INQUIRY STATO ASSEGNO",
+    "DL_OGG": "CLI_NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IQSA",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INQUIRY VAGLIA",
+    "DL_OGG": "CLI_NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IQVN",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INQUIRY VALORI IN BIANCO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IQVB",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INSERIMENTO NUOVO DEPOSITO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "GDEP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "27/12/2009",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INSERIMENTO ORDINE VENDITA SIM",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IOVS",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INSERIMENTO SOTTODEPOSITO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SDEP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "27/12/2009",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INTERROGAZIONE ANAGRAFE GENERALE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "AGIQ",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INTERROGAZIONE BACHECA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IBAC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "27/12/2009",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INTERROGAZIONE BLOCCO CONTO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IQBC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INTERROGAZIONE DEPOSITI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IDEP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "27/12/2009",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INTERROGAZIONE DOTAZIONE ASSEGNI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IQDA",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INTERROGAZIONE GDF",
+    "DL_OGG": "CLI_NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "GDFY",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INTERROGAZIONE GDF",
+    "DL_OGG": "CLI_NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "GGDF",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INTERROGAZIONE INDICI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IPRI",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "27/12/2009",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INTERROGAZIONE MOVIMENTI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IMOV",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "27/12/2009",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INTERROGAZIONE MOVIMENTI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IQCC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INTERROGAZIONE ORDINI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IORD",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "27/12/2009",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INTERROGAZIONE PARTITE IN MATURAZIONE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IQPM",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INTERROGAZIONE PREZZI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IPRZ",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "27/12/2009",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INTERROGAZIONE SALDI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ISAV",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "27/12/2009",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INTERROGAZIONE TITOLARE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IQRT",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INTERROGAZIONE TITOLI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ITIT",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "27/12/2009",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INVIO ASSEGNI CIRCOLARI",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "INAC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INVIO ASSEGNI CIRCOLARI SPORTELLO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ISAC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INVIO ASSEGNI VIDIMATI SPORTELLO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IAVS",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INVIO DENARO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "INBA",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INVIO DENARO IN CHIUSURA",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "INCH",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INVIO DENARO SPORTELLO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ISBA",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INVIO DENARO TITOLI A CASSA",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "INIS",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ANNULLO OPERAZIONE",
+    "DL_OGG": "CLI_NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ANNU",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "260",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INVIO MOD CASSA 51",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IN51",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INTERROGAZIONE PARTITE PRENOTATE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IQPP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INTERROGAZIONE POSIZIONE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IQRS",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "MODELLO F24 PREDETERMINATO ICI ADD C/C",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PICP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "MODELLO ICT",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "MICT",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "MODELLO IMA A",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IMAA",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "MODELLO IMA B",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IMAB",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "MODELLO IMA C",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IMAC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "MODELLO RIC",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "MRIC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "MODELLO RIC2 B",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RICB",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "MODELLO RIEPILOGO ENTRATE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "MREN",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "MODELLO RIEPILOGO USCITE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "MRUS",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "MODELLO XXXI",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "MXXI",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "MONEYGRAM ABILITA SEZIONE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "MGPA",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "MONEYGRAM INVIO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "MGSN",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "MONEYGRAM LISTA OPERAZIONI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "MGOL",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "MONEYGRAM RICEZIONE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "MGRC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "MONEYGRAM RIMBORSO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "MGRF",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INVIO TITOLI POSTALI E  121T SPORTELLO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ISTI",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "LETTURA COMUNICAZIONI",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XLET",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "LIBRETTI PRELEVAMENTO CON LIBRETTO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "LPRE",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "LIBRETTI  AGGIORNAMENTO MOVIMENTI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "LAGM",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "LIBRETTI  APERTURA CON CENSIMENTO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "LAPR",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "LIBRETTI  APERTURA SENZA CENSIMENTO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "LAPP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "LIBRETTI ASSOCIAZIONE NDG-RAPPORTO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "LCOL",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "LIBRETTI CONVERSIONE CON CENSIMENTO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "LCOR",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "LIBRETTI CONVERSIONE SENZA CENSIMENTO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "LCOP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "LIBRETTI INQUIRY MOVIMENTI/SALDO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "LMIQ",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "LIBRETTI OFF LINE DISLOCATI CONTROCODICE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "CCYD",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "LIBRETTI PRELEVAMENTO CON CARTA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "LMPR",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "LIBRETTI PRELEVAMENTO PER ESTINZIONE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "LPES",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "LIBRETTI SOSTITUZIONE/DUPLICAZIONE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "LSRI",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "LIBRETTI STAMPA APERTURA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "LSTD",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "LIBRETTI STAMPA CONVERSIONE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "LSTC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "LIBRETTI VERSAMENTO CON CARTA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "LMVE",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "LIBRETTI VERSAMENTO CON LIBRETTO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "LVER",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "LIBRO QUADERNI FRANCOBOLLI D'ITALIA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XPY3",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "LISTA ASSEGNI",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "STCA",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "LISTA ASSEGNI RECUPERATI DA ATM",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "LARA",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "150",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "PAGAMENTO PENSIONE INPS",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PPIN",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "LOGOFF HOST",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "LOOF",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "LOGON HOST",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "LOON",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "MACCHINE AFFRANCATRICI CONSUMO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "MA",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "151",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "MARCHE CHIUDILETTERA ACCREDITO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "056Y",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "MARCHE INSERIMENTO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "101Y",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "MARCHE RECAPITO AUTORIZZATO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "118Y",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "MARCHE RECAPITO AUTORIZZATO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XPYH",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "MARCHE SCARICO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "R01Y",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "MIGRAZIONE SESSIONE OPERATORE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SLMI",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "MOVIMENTO FONDI",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XMFS",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "MODELLO CV1 2",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "CV12",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "MODELLO F23",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "F2YV",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "MODELLO F23",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "MF23",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "MODELLO F23 ADD C/C",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "F23A",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "MODELLO F24",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "F24I",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "MODELLO F24 ADD C/C",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "F24C",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "MODELLO F24 VERSAMENTI CON ELEMENTI IDENTIFICATIVI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "M24I",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "MODELLO F24 ORDINARIO/ACCISE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "F24O",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "MODELLO F24 PREDETERMINATO CODELINE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "P24C",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "MODELLO F24 PREDETERMINATO ICI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "MICI",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "MODELLO F24 PREDETERMINATO ICI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PICI",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "POSTAGIRO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "POYP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "POSTAGIRO IN TEMPO REALE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PGYP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "POSTAGIRO PER PREVIDENZA COMPLEMENTARE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "POPI",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "POSTAGIRO PER RISTRUTTURAZIONE EDILIZIA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PORE",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "POSTAMAT PAGAMENTO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BYPN",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "POSTAMAT PRELIEVO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BYPT",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "PROROGA DOMANDA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SNPD",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "1220"
+  },
+  {
+    "DS_BREVE": "PREAUTORIZZAZIONE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PREA",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "PREDISPOSIZIONE APERTURA UFFICIO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "GTLA",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "PREDISPOSIZIONE VERIFICA DAS",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PRCT",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "PRELIEVO CARTA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PREL",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "PRELIEVO TOTALE DAS",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PTRC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "PRENOTAZIONE PRELIEVO DAS",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PREN",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "PRENOTAZIONE PRELIEVO TOTALE DAS",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PRPT",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "APERTURA UFFICIO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "APEU",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "260",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "NEGOZIAZIONE ASSEGNI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "NEYG",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "NEGOZIAZIONE BUONI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "NEBN",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "NEGOZIAZIONE FONDI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "NEYF",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "NEGOZIAZIONE LIBRETTI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "NEDR",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "1020"
+  },
+  {
+    "DS_BREVE": "NEGOZIAZIONE MODELLI F24",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "NEYD",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "NEGOZIAZIONE POLIZZE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "NEYP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "NOTIFICA DI RECAPITO PORTALETTERE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XNRP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "NOTIFICA MAZZETTI GU",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XNGU",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "NOLO CASELLE POSTALI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "NCPY",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "23/08/2010",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "NUMERO CONTO POSTAMAT",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "CCPT",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "OPA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "GOPA",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "27/12/2009",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "OPERATIVITA CARTE ANNULLO PREAUTORIZZAZIONE",
+    "DL_OGG": "CLI_NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "APRC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "OPUSCOLI ACCREDITO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "061Y",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "OPUSCOLI INCASSO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "026Y",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "OPV",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "GOPV",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "27/12/2009",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ORACOLO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ORSE",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "PAGAMENTO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PAGG",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "PAGAMENTO CASSETTO RISERVATO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PCRC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "PAGAMENTO CON CARTA",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PAGA",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "PAGAMENTO PENSIONE INAIL",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PPNP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "PAGAMENTO PENSIONE INPDAP",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PPED",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "REGOLARIZZAZIONE RILIEVI CONTABILI",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RRCO",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "PAGAMENTO PENSIONI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PESI",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "PAGAMENTO VAGLIA VELOCE CONTANTI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PUYN",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "PENSIONI WEB",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PWEB",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "PICK UP EMS QUICK PACK EUROPE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "017Y",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "PICK UP POSTACELERE PACCOCELERE J+1",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "016Y",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "POLIZZE DANNI RATE SUCC. ADD C/C",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BDRP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "289"
+  },
+  {
+    "DS_BREVE": "POLIZZE DANNI RATE SUCC. ADD LIBRETTO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BDRL",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "289"
+  },
+  {
+    "DS_BREVE": "POLIZZE DANNI RATE SUCC. CONTANTI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BDRC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "289"
+  },
+  {
+    "DS_BREVE": "POLIZZE DANNI RATE SUCCESSIVE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BDRS",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "POLIZZE DANNI VARIAZ. ASS/GAR ADD LIBR",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BDVL",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "POLIZZE DANNI VARIAZ. ASS/GAR CONTANTI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BDVC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "POLIZZE DANNI VARIAZIONE ASS/GAR",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BDVS",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "POLIZZE DANNIVARIAZIONE ASS/GAR ADD C/C",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BDVP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "POLIZZE VERSAMENTI AGG. ADD C/C",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "VEAP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "POLIZZE VERSAMENTI AGG. ADD LIBRETTO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "VEAL",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "POLIZZE VERSAMENTI AGGIUNTIVI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "VEAG",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "POLIZZE VERSAMENTI AGGIUNTIVI CONTANTI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "VEAC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "POLIZZE VITA EMISSIONE ADD C/C",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BAWP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "1180"
+  },
+  {
+    "DS_BREVE": "POLIZZE VITA EMISSIONE ADD LIBRETTO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BAWL",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "1180"
+  },
+  {
+    "DS_BREVE": "POLIZZE VITA  EMISSIONE CONTANTI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BAWC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "1180"
+  },
+  {
+    "DS_BREVE": "POLIZZE VITA EMISSIONE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BAWS",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "1180"
+  },
+  {
+    "DS_BREVE": "CALCOLATRICE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "CALC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "260",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "RIALLINEAMENTO AUTOMATICO CHIAVI POS",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BYRK",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "RICARICA SIM CON SCRATCH CARD",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IORS",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "RICARICARD TIM ACCREDITO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "074Y",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "RICARICHE TELEFONICHE CON CARTA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RITP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "RICARICHE WIND ACCREDITO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "075Y",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "RICHIESTA COPIA VAGLIA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "CVYN",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "RILIEVI CONTABILI REGOLARIZZATI CREDITO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RAYR",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "RILIEVI CONTABILI REGOLARIZZATI DEBITO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RDYR",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "RIMBORSI FISCALI ANNULLO SCELTA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RIFN",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "RIMBORSI FISCALI PAGAMENTO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RIYP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "RIMBORSI FISCALI SCELTA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RIFS",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "RIMBORSO BUONO DA AUTORIZZARE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BPRX",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "RIMBORSO VAGLIA VELOCE CONTANTI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RUYN",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "PREVENTIVI/POST VENDITA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IQPV",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "PRINT ON DEMAND",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "HPYD",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "PROCEDURA ACQUISIZIONE DATI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ARAB",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "PROVA CON MOCK PER RC",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "MKRC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "PROVENTI BENI PROPRI IVA 4%",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XPY1",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "PROVENTI SERVIZI ACCESSORI SPEDIZIONE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "HPSA",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "23/08/2010",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "PROVENTI SERVIZI IVA INCLUSA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XPYA",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "PROVENTI SERVIZIO POD PER CAMPAGNE ELETTORALI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "MCYE",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "PUBBLICAZIONI FILATELICHE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XPY0",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "PULIZIA CODE DI STAMPA",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XPOL",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "QUADRATURA SOTTOSISTEMI",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "QCIS",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "QUESTIONARIO ADEGUATEZZA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "QUAD",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "RAPINE E ALTRE DEFICIENZE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "HAYD",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "RAV PAGAMENTO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RAYV",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "RECESSO DOMANDA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SERD",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "RESTITUZIONE CORRISPONDENZE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XTRC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "RESTITUZIONE PACCHI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XRPC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "REGINA ELENA CARTOLINE ACCREDITO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "HCYC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "REGINA ELENA CARTOLINE INCASSO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "HCYE",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "151",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "REGINA ELENA FRANCOBOLLI ACCREDITO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "HFYC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "REGINA ELENA FRANCOBOLLI INCASSO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "HFYE",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "151",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "SCARICO MATERIALIT� SPORTELLO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SCAS",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "REINTEGRO GIACENZA ATM OFF LINE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SRAO",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "REINTEGRO GIACENZA AUTORIZZATA ATM",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RGAA",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "REINTEGRO GIACENZA AUTORIZZATA BANCONOTE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RGAB",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "REINTEGRO GIACENZA AUTORIZZATA MONETE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RGAM",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "REINTEGRO GIACENZA BANCONOTE OFF LINE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SRBO",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "REINTEGRO GIACENZA MONETE OFF LINE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SRMO",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "REPORTISTICA CONTABILE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RECO",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "REPORTISTICA CONTABILE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "REPO",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "RESO - AEROGRAMMI E BIGLIETTI POSTALI",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "R111",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "RESO - BOLLETTINI PACCHI",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "R113",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "RESO - CARTOLINE POSTALI",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "R114",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "RESO - CARTONCINI PER M/A",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "R115",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "RESO - COUPON",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "R116",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "RESO - FRANCOBOLLI",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "R117",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "RESO - MARCHE RECAPITO AUTORIZZATO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "R118",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "RESO - SEGNATASSE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "R120",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "RESTART PDL",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "REST",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "RESTITUZIONE  AL SERVICE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RAMF",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "RESTITUZIONE ASSEGNI CIRCOLARI",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RIAC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "RESTITUZIONE TITOLI A FILIALE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RAFI",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "REVOCA ORDINE SU MERCATO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "GRAO",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "27/12/2009",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "SOVVENZIONE FIGURATIVA OFF LINE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SFIO",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "SOVVENZIONE TITOLI POSTALI E MODELLO 121T OFF LINE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "STPO",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "SOVVENZIONE TITOLI POSTALI/MODELLI 121T",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SOTM",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "STAMPA REGISTRI CAS./INES.",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XSRE",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "STAMPA TELEGRAMMI",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XSTL",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "STAMPA CONTRATTO TELEPASS",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "TPSC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "STAMPA LISTINI CAMBI",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "CVIQ",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "RINEGOZIAZIONE ASSEGNI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RING",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "RINEGOZIAZIONE BUONI ASSEGNO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RAB2",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "1520"
+  },
+  {
+    "DS_BREVE": "RINEGOZIAZIONE BUONI CONTANTI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RAB1",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "1520"
+  },
+  {
+    "DS_BREVE": "RINEGOZIAZIONE CAMBIO ASSEGNO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RAC2",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "1520"
+  },
+  {
+    "DS_BREVE": "RINEGOZIAZIONE CAMBIO CONTANTI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RAC1",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "1520"
+  },
+  {
+    "DS_BREVE": "RINEGOZIAZIONE DELEGA ASSEGNO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RAD2",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "1520"
+  },
+  {
+    "DS_BREVE": "RINEGOZIAZIONE DELEGA CONTANTI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RAD1",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "1520"
+  },
+  {
+    "DS_BREVE": "RINEGOZIAZIONE FONDI ASSEGNO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RAF2",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "1520"
+  },
+  {
+    "DS_BREVE": "RINEGOZIAZIONE FONDI CONTANTI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RAF1",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "1520"
+  },
+  {
+    "DS_BREVE": "RINEGOZIAZIONE LIBRETTI ASSEGNO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RAL2",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "1520"
+  },
+  {
+    "DS_BREVE": "RINEGOZIAZIONE LIBRETTI CONTANTI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RAL1",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "1520"
+  },
+  {
+    "DS_BREVE": "RINEGOZIAZIONE POLIZZE ASSEGNO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RAP2",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "1520"
+  },
+  {
+    "DS_BREVE": "RINEGOZIAZIONE POLIZZE CONTANTI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RAP1",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "1520"
+  },
+  {
+    "DS_BREVE": "RIORDINO BANCONOTE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RIOB",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "RIORDINO BANCONOTE IN CHIUSURA",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RICH",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "RIPARTIZIONE GIACENZA CASSA RC",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "MORC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "RISTAMPA MEMORIALE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RISM",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "910"
+  },
+  {
+    "DS_BREVE": "RITIRO MOD. CASSA 51",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RI51",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "SBLOCCO POSTAZIONE LAVORO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SBPL",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "SBLOCCO SESSIONE LAVORO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SBSL",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "MONITORAGGIO CODE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "CODE",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "260",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "SCARICO MATERIALIT� ASSEGNI ESTERI",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SCAE",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "TITOLI COLLETTIVI SOSPENSIONE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SOTI",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "SCARICO MATERIALITA' SPORTELLO EMERGENZA",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SCSE",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "SCARICO MATERIALIT� UFFICIO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SCAU",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "SCARICO MONETE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RMYS",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "SCEGLI TITOLO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "STIT",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "SEGNALAZIONI ASSEGNI",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SEAS",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "SEGNATASSE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "120Y",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "SEGNATASSE INCASSATE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XPYG",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "SELEZIONE UFFICIO PER FILIALE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SEUF",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "SERVIZIO PASSAPORTI ESENTE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PAYE",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "SERVIZIO PASSAPORTI IVA INCLUSA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PAYI",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "SESSIONE ANTIRICICLAGGIO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SEAR",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "SITUAZIONE CASSA UFFICIO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SICU",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "SMISTATORE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SMIS",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "SOSPENSIONE SESSIONE OPERATORE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SLSO",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "SOSPESI AUTORIZZATI LOTTERIE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SALY",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "SOSPESI AUTORIZZATI LOTTERIE SCARICO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RALY",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "SOSTITUZIONE SIM",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IOSS",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "SOTTOSCRIZIONE TITOLI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SOTT",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "27/12/2009",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "SOVVENZIONE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SOVV",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "SOVVENZIONE ASSEGNI CIRCOLARI",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SOAC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "SOVVENZIONE ASSEGNI CIRCOLARI OFF LINE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SACO",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "SOVVENZIONE ASSEGNI VIDIMATI",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SOAV",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "SOVVENZIONE BANCON. CASSA NETTA OFF LINE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SCNF",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "SOVVENZIONE BANCONOTE PER CASSA NETTA",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SOCN",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "SOVVENZIONE CONTANTI",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SOCO",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "SOVVENZIONE CONTANTI OFF LINE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SCOO",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "SOVVENZIONE FIGURATIVA",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SOFI",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VAGLIA ORD/CIRC. PAGAM. ACCR. POSTEPAY",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PNPA",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VAGLIA ORD/CIRC. PAGAMENTO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PNYA",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VAGLIA ORD/CIRC. RIMB TIT.SMARR.",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PNYS",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VAGLIA ORD/CIRC. RIMBORSO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RNYA",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VAGLIA ORD/CIRC. RIMBORSO ACCR. POSTEPAY",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RNPA",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VAGLIA ORDINARIO EMISSIONE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "EVYN",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VAGLIA VELOCE EMISSIONE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "EUYN",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "STAMPA MEMORIALE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SMCO",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "STAMPA MODELLO CH910",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "STYC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "STAMPA MODELLO UP150",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "STYP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "STAMPE DI SPORTELLO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "STMP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "STARTUP",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SASS",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "STATO ORDINI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ISOR",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "TASSE AUTOMOBILISTICHE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BOLL",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "TELEGRAMMI ESTERI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XTES",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "TELEGRAMMI INTERNI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XTIN",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "TELEFAX INTERNI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "TFYN",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "TELEGRAMMI DI STATO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "TLYT",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "TELEGRAMMI ESTERI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "TLYS",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "TELEGRAMMI INTERNI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "TLYN",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "TESSERE FILATELICHE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XPY8",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "TESSERE TELECOM INTERNAZIONALI ACCREDITO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "066Y",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "TESSERE TELECOM INTERNE ACCREDITO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "065Y",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "TIM CARD ACCREDITO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "073Y",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "TISCALI ACCREDITO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "076Y",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "TITOLI COLLETTIVI ANNULLO TIMBRO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ATYC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "TITOLI COLLETTIVI BLOCCO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BLTI",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "TITOLI COLLETTIVI INSERIMENTO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "INYD",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "TITOLI COLLETTIVI SBLOCCO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SBTI",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VERSAMENTO  BANCONOTE PER CASSA NETTA",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "VECN",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "TITOLI COLLETTIVI VARIAZIONE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "VAYL",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "TITOLI DEL TESORO RITIMBRATURA",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RTYD",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "TITOLI DI GIUSTIZIA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "TSYI",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "TITOLI TESORO COLLETTIVI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "TTYP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "TITOLI TESORO COLLETTIVO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "TTYS",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "TITOLI TESORO INDIVIDUALI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "TTYI",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "TITOLI TESORO PAGAM.QUIETANZE INTERMEDIE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "TTYC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "TITOLI WEB",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "TWEB",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "27/12/2009",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "TRASF. INVII A DISTRIBUZIONE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XTID",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "TRASF. INVII AD AVVIAMENTO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XTIA",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "TRANSAZIONI BANCOMAT VIA POS",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BAPO",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "TRANSAZIONI BANCOMAT VIA POS",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BPOS",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "TRASFERIMENTO FONDI ALL'ESTERO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RTYI",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "UNICEF ACCREDITO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "257Y",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "UTILIZZO PSW PER CONTROTRANSAZIONE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ACT2",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VAGLIA CIRCOLARE EMISSIONE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "EVCC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VAGLIA CIRCOLARE EMISSIONE ADD C/C",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "EVYC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VAGLIA CIRCOLARE RIMBORSO ACCREDITO C/C",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RNCC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VAGLIA DI SERVIZIO EMISSIONE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ESYN",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VAGLIA DI SERVIZIO RIMBORSO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RSYN",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VAGLIA INTERNAZIONALE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RTYC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VAGLIA INTERNAZIONALI IN LISTA DEBITO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ILEY",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VAGLIA INTERNAZIONALI SCOPERTO EMISSIONE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ISEY",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VAGLIA INTERNAZIONALI SCOPERTO PAGAMENTO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ISPY",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VAGLIA INTERNAZIONALI TELEGRAFICI CREDITO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ITPY",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VAGLIA INTERNAZIONALI TELEGRAFICI DEBITO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ITEY",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VAGLIA ORD/CIRC RIMB TIT.SMARR. POSTEPAY",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PNPS",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VALORI BOLLATI DISTRIBUZIONE (NETTO) INCASSO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "033Y",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VALORI BOLLATI VENDITA ACCREDITO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "067Y",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VALORI BOLLATI VENDITA INCASSO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "032Y",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VARIAZIONE DEPOSITO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "VDEP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "27/12/2009",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VARIAZIONE SOTTODEPOSITO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "VSDP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "27/12/2009",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VENDITA PACCHI CELERI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XVPC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "29/09/2009",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VENDITA PRODOTTI POSTALI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XPYP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VENDITA BIGLIETTI LOTTERIA ITALIA ACCREDITO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "082Y",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VENDITA BIGLIETTI LOTTERIA ITALIA INCASSO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "047Y",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VENDITA FRANCOBOLLI PER SERVIZIO DATA CERTA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XPDC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VENDITA MODULI E STAMPATI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "VSMY",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VENDITA SCRATCH CARD",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IOVC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VENDITA TARGHE ACCREDITO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "058Y",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VENDITA TARGHE INCASSO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "023Y",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ACCETTAZIONE ORDINI DI VENDITA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "AODV",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VERIFICA NOTA",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RTYQ",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VERIFICA DAS",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RICT",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VERIFICA STATO RICARICA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "VEPR",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VERSAMENTO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "VERS",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VISUALIZZAZIONE CASSA OPERATORE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "VISC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "AAA",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "NUOV",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "AZZ",
+    "DL_OGG": "NULL",
+    "CD_LING": "EUR",
+    "CD_OPE": "COSS",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ACCETTAZ. CORRISP. IN DISTINTA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XDYD",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ACCETTAZ. CORRISPONDENZE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XAYC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ACCETTAZIONE CONFERMA DOMANDA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SNAD",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "1220"
+  },
+  {
+    "DS_BREVE": "ACCETTAZIONE PACCHI & CELERI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XAPC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ACQUISIZIONE CORRISPONDENZE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XTAQ",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ACQUISTO TITOLI SUL MERCATO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "GIOA",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "27/12/2009",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "AEROGRAMMI E BIGLIETTI POSTALI",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "111Y",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VERSAMENTO  BANCONOTE PER CASSA NETTA OFF LINE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "VCNF",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VERSAMENTO  CONTANTI OFF LINE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "VCOO",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VERSAMENTO  MONETE OFF LINE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "VMOO",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VERSAMENTO ASSEGNI ESTERI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "VCAE",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VERSAMENTO BANCHE VIRTUALI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "VEYV",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VERSAMENTO BANCOMAT",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BYBN",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VERSAMENTO C/C DI SERVIZIO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "VOYR",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VERSAMENTO CON DISTINTA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "VEYC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VERSAMENTO CONTANTI",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "VECO",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VERSAMENTO CONTANTI CORRIERE ESPRESSO OFF LINE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "VCCO",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VERSAMENTO CORRIERE ESPRESSO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "VECE",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VERSAMENTO FIGURATIVO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "VEFI",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VERSAMENTO FIGURATIVO OFF LINE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "VFIO",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VERSAMENTO INTERNAZIONALE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RTYA",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VERSAMENTO MODELLO 51 CASSA",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "VE51",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VERSAMENTO MODELLO 51 CASSA OFF LINE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "V51O",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VERSAMENTO MONETE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "VEMO",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "151",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VERS. POSTAMAT IMPRESA E PMI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "VEYI",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VERSAMENTO TITOLI POSTALI MOD.121T",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "VETM",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VISURE CATASTALI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "VICA",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "30/06/2019",
+    "VERS_SOFT_INIZ": "150",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VISURE CATASTALI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "VICB",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "150",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VISUALIZZAZIONE VANI DAS",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "VSCF",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "APERTURA PARTITE CREDITO/USCITE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "APDU",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VISUALIZZAZIONE CH7",
+    "DL_OGG": "CLI_NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "CH7W",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VISUALIZZAZIONE GIACENZE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "GICA",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VAGLIA VELOCE PAGATO CON ACCR. POSTEPAY",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PUPN",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VAGLIA VELOCE RIMBORSO ACCR. POSTEPAY",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RUPN",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VALORI BOLLATI DISTRIBUZIONE (NETTO) ACCREDITO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "068Y",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ASSEGNI SBF DEP RISPARMIO ACCREDITO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "VAPY",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ASSEGNI VIDIMATI  PAGATI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "AVYP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ASSEGNI VIDIMATI BLOCCO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BSAV",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ASSEGNI VIDIMATI EMISSIONE ADD C/C",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "AVEA",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "1690"
+  },
+  {
+    "DS_BREVE": "ASSEGNI VIDIMATI EMISSIONE MAX 49",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "AV49",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ASSEGNI VIDIMATI EMISSIONE MAX 5",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "AV05",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ASSEGNI VIDIMATI INQUIRY",
+    "DL_OGG": "CLI_NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "AVIQ",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ASSEGNI VIDIMATI INQUIRY MOVIMENTATI",
+    "DL_OGG": "CLI_NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "AVQM",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ASSEGNI VIDIMATI RIMBORSO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "VIYR",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ASTA BOT",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ASTA",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "27/12/2009",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "AUTORIZZAZIONE PER CONTROTRANSAZIONE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ACTX",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BFP EMISSIONE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BPEN",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BFP EMISSIONE CON ASSEGNO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BPAN",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BFP EMISSIONE CONTANTI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BPCN",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BFP INQUIRY VALORE RIMBORSO",
+    "DL_OGG": "CLI_NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BIQR",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BFP ORDINARI RIMBORSO EURO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RBOE",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "AEROGRAMMI E BIGLIETTI POSTALI CONTENUTI IN PRODOTTI FILATELICI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XPYN",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "AEROGRAMMI E BIGLIETTI POSTALI PUBBLICO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XPYF",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "AEROGRAMMI E BIGLIETTI POSTALI TABACCAI AGGIO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XPYT",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "AEROGRAMMI E BIGLIETTI POSTALI TABACCAI INCASSO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XPYS",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "AEROGRAMMI E BIGLIETTI POSTALI VENDUTI IN SPORTELLI FILATELICI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XPYC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "AGG. LISTA TIPOLOGIA BUONI",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BDAB",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ALLINEAMENTO PENSIONI",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ALUF",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ALTRI CREDITI VARI INSERIMENTO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "102Y",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ALTRI CREDITI VARI SCARICO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RCLY",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ALTRI INCASSI BANCOPOSTA ACCREDITO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "HAIC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ALTRI INCASSI BANCOPOSTA INCASSO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "HAIB",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ALTRI INCASSI DRT ACCREDITO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "HADC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ALTRI INCASSI DRT INCASSO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "HAID",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ANAGRAFE CENSIMENTO COINTESTAZIONE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "AGCO",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ANAGRAFE CENSIMENTO PERSONA FISICA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "AGPF",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ANAGRAFE GESTIONE PRIVACY",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "AGGP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ANNULLO ASSEGNI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ASAN",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ANNULLO TECNICO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ANTC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ANNULLO TITOLO COLLETTIVO NON PAGATO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RETI",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "APERTURA SESSIONE PTB",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XASP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "APERTURA UFFICIO COO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ACUS",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "APERTURA PARTITE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "APDC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "C/A NON VERSATI INCASSO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XTC4",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "DIRITTI DOGANALI INCASSO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XTC3",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "SERV. PERM. SOGGIORNO RICHIESTA DI RICONGIUNGIMENTI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XARI",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "SERV. PERM. SOGGIORNO RICHIESTA NULLA OSTA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XANO",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "SERV. PERMESSI SOGGIORNO ESENTE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XAEI",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "SERV. PERMESSI SOGGIORNO IVA INCLUSA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XA20",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VENDITA MODULI/STAMPATI IVA INCLUSA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "VSIY",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INTEGRAZIONE DEI LEDS",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ICRM",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ISTANZE PERMESSO DI SOGGIORNO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ELI2",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "150",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "SCARICO VENDUTO PTCOMMERCE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PTCS",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "APERTURA PARTITE DEBITO/ENTRATA",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "APDE",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "APERTURA UFFICIO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "GTRA",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ASSEGNAZIONE CARNET",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IQAC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ASSEGNAZIONE CARNET TRASFERIBILI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IQTA",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ASSEGNI BANCARI SCARICO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RAYB",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ASSEGNI CIRCOLARI SCARICO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RAYC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ASSEGNI POSTALI PAGAMENTO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "AOYI",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BIGLIETTI DI VIAGGIO ACCREDITO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "071Y",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BIGLIETTI DI VIAGGIO INCASSO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "036Y",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BIGLIETTI POSTALI E AEROGRAMMI FILATELICI VENDUTI AI TABACCAI AGGIO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XPFT",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BIGLIETTI POSTALI E AEROGRAMMI FILATELICI VENDUTI AI TABACCAI INCASSO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XPFS",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BLOCCO ASSEGNI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ASBL",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BOLLETTINI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "VCYL",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BOLLETTINI ILLUSTRATIVI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XPY7",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BOLLETTINI PACCHI",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "113Y",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BOLLETTINI PACCHI PUBBLICO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "161Y",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BOLLETTINI PACCHI TABACCAI INCASSO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "HBYI",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BON SEPA (IBAN IT) E POSTAGIRO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BOYP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BONIFICI DOMICILIATI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BOYA",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BONIFICI PER PREVIDENZA COMPLEMENTARE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BOPI",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BONIFICI PER RISTRUTTURAZIONE EDILIZIA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BORE",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BONIFICI TESORERIA CON ADD C/C",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BOTE",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BONIFICI TESORERIA IN CONTANTI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BOTC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BONIFICO / POSTAGIRO PERMANENTE INSERIM.",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BOIO",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BONIFICO / POSTAGIRO PERMANENTE REVOCA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BOCO",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BUONI DEMATERIALIZZATI EMISS.ADD LIBR",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BEYL",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BUONI DEMATERIALIZZATI EMISSIONE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BDEM",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BUONI DEMATERIALIZZATI EMISSIONE ADD C/C",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BEYP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BUONI DEMATERIALIZZATI INQUIRY",
+    "DL_OGG": "CLI_NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BDIQ",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BUONI DEMATERIALIZZATI RIMBORSO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BDRI",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BUONI DEMATERIALIZZATI RIMBORSO C/C",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BRYP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BUONI DEMATERIALIZZATI RIMBORSO LIBRETTO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BRYL",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BUONI ORDINARI DEMATERIALIZZAZIONE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SOYB",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BUONI POSTALI PRESCRITTI ACCREDITO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BPPY",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BUONI POSTALI PRESCRITTI INCASSO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BPEY",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BUONO INTESTATO A MINORI DUPLICAZIONE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BPMD",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BUONO INTESTATO A MINORI EMISSIONE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BPME",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CARTOLINE POSTALI TABACCAI AGGIO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XPYV",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CARTOLINE POSTALI TABACCAI INCASSO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XPYU",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CARTOLINE POSTALI VENDUTE IN SPORTELLI FILATELICI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XPYD",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CARTONCINI PER M/A",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "115Y",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CARTONCINI PER M/A",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XPYI",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CASH DISPENSER CARICAMENTO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "CDCY",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CASH DISPENSER CONFERMA ASSEGNI VERSATI",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "CASV",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CASH DISPENSER EMERGENZA SCARICO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RDCY",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CASH DISPENSER EROGATO ONLINE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "CDAY",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CASH DISPENSER VERSAMENTO BANCONOTE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "CVAY",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CASSA DEFICIENZA RATEIZZATA",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "AIRT",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CASSA DEFICIENZA RIPIANATA",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "AIRP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CASSA ECCEDENZA TRATTENUTA",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "AIET",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CASSA ECCEDENZA VERSATA",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "AIEV",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CASSA GESTIONE SBILANCIO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "AICO",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CASSA OPERATORE GESTIONE ASSOCIAZIONE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "GACO",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BFP ORDINARI RIMBORSO LIRE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RBOY",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BFP RIMBORSO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BPNR",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BFP RIMBORSO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BPRN",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BFP STAMPA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BPNS",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BFP STAMPA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BPSN",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BFP STAMPA PER DUPLICAZIONE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BPSC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BFP TERMINE RIMBORSO LIRE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RBTY",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BFP TERMINE/18 MESI RIMBORSO EURO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RBTE",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "FEU-FUSE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "_FUS",
+    "DT_INIZ_VALI": "01/09/2021",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1921",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CERCA OPERAZIONE PER AUTORIZZAZIONE CONTROTRANSAZIONE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ACT3",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BUONO INTESTATO A MINORI RIMBORSO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BPMR",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BUREAUFAX",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BRYT",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BUSTE PRIMO GIORNO EMISSIONE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XPY6",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CAI GESTIONE PAGAMENTO TARDIVO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "CAYB",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CAMBIA VALUTE ACQUISTO VALUTA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "CVAC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CAMBIA VALUTE VENDITA VALUTA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "CVVE",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CAMBIO ASSEGNI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "CAYA",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CAMBIO OPERATIVITA",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SLCO",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CARICO MONETE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "HMYS",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CARNET PREPAGATI PACCOCELERE J+1",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XVP7",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CARNET PREPAGATI PACCOCELERE J+3",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "HPPJ",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CARNET PREPAGATI PACCOCELERE J+3",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XVP8",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CARNET PREPAGATI POSTACELERE J+1",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XVP6",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CARTA PENSIONI PAGAMENTO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PGPE",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CONTROLLO DISPACCIO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XCDI",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CARTA PENSIONI PRELIEVO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PRPE",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CARTE PREPAGATE CONSEGNA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "COCP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CARTE PREPAGATE PAGAMENTO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PGCP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CARTE PREPAGATE PRELIEVO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PRCP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CARTE PREPAGATE RICARICA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RICP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CARTE PREPAGATE RIMBORSO PER ESTINZIONE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RECP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CARTE PREPAGATE SOSTITUZIONE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SOCP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CARTE TELEFONICHE INTERNAZ. ACCREDITO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "CTYA",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CARTOLINE FILATELICHE TEMATICHE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XPY4",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CARTOLINE POSTALI",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "114Y",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CARTOLINE POSTALI CONTENUTE IN PRODOTTI FILATELICI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XPYO",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CARTOLINE POSTALI FILATELICHE VENDUTE AI TABACCAI AGGIO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XPFV",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CARTOLINE POSTALI FILATELICHE VENDUTE AI TABACCAI INCASSO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XPFU",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CARTOLINE POSTALI PUBBLICO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XPYL",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CONSEGNA A DOMICILIO INESITATE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "CDYI",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CONSEGNA ASSEGNO CIRCOLARE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RACI",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CONSEGNA RITIRO VALORI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RIOC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CONSEGNA TITOLI POSTALI E 121T",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RATI",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CONSEGNA TITOLI POSTALI E 121T",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RTPO",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CONSUMO MACCHINE AFFRANCATRICI",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "CSMA",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CONTRASSEGNI NON VERSATI ACCREDITO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "062Y",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CONTROLLO ATM",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ATMC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "COUPON",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "116Y",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "COUPON ACCREDITO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "059Y",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "COUPON VENDITA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "COVY",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "DEFICIENZE DI CASSA EVENTI CRIMINOSI INSERIMENTO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "HDYC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "DEFICIENZE DI CASSA EVENTI CRIMINOSI SCARICO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RDYC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "DEFICIENZE DI CASSA RATEIZZATE SCARICO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "HRYD",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "DEFICIENZE DI CASSA RIPIANATE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "DCRS",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "DEMATERIALIZZAZIONE BUONI ORD. LIRE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SOEB",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CASSA OPERATORE GESTIONE CONFIGURAZIONE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "GCCO",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CASSAFORTE ANNULLO PRENOTAZIONE PRELIEVO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "APRE",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CASSAFORTE REGOLARIZZAZIONE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RGCF",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CERTIFICATI ANAGRAFICI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PCPC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "100",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CERTIFICATI ANAGRAFICI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PCSI",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CERTIFICATI CONTRIBUTIVI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PAIN",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "100",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CERTIFICATI CONTRIBUTIVI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SPVI",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CENSIMENTO MACCHINE AFFRANCATRICI",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ANMA",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "DICHIARAZIONE ANOMALIA (AVV.)",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XDAA",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "SERVIZI TEMPORANEI FILATELICI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "STFY",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "RETRO � STAMPA RAPPORTI POSTALETTERE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XTGR",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "RISTAMPA DISTINTE DI SPORTELLO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XTRD",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CONTEGGI DI LAVORAZIONE (AVV.)",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XCLA",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CONTEGGI DISTRIBUZIONE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XCLD",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ELENCO DISPACCI ATTESI",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XEDA",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "RETRO � CONFIGURAZIONE PARAMETRI POSTALI",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XTCF",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "DATI CONTABILI DI PRODUZIONE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XTCP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CONTROLLO PERIFERICHE POSTALI",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XTGP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CONSUMO MACCHINE AFFRANCATRICI",
+    "DL_OGG": "CLI_NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "CSMB",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INTERROGAZIONE DEPOSITI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IDEP",
+    "DT_INIZ_VALI": "28/12/2009",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ASTA BOT",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ASTA",
+    "DT_INIZ_VALI": "28/12/2009",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INSERIMENTO NUOVO DEPOSITO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "GDEP",
+    "DT_INIZ_VALI": "28/12/2009",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ACQUISTO TITOLI SUL MERCATO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "GIOA",
+    "DT_INIZ_VALI": "28/12/2009",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VENDITA TITOLI SUL MERCATO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "GIOV",
+    "DT_INIZ_VALI": "28/12/2009",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "OPA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "GOPA",
+    "DT_INIZ_VALI": "28/12/2009",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "OPV",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "GOPV",
+    "DT_INIZ_VALI": "28/12/2009",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "GESTIONE RISPOSTE AUMENTI DI CAPITALE A PAGAMENTO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "GRAC",
+    "DT_INIZ_VALI": "28/12/2009",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "REVOCA ORDINE SU MERCATO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "GRAO",
+    "DT_INIZ_VALI": "28/12/2009",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "GESTIONE RINNOVI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "GRIN",
+    "DT_INIZ_VALI": "28/12/2009",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INTERROGAZIONE BACHECA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IBAC",
+    "DT_INIZ_VALI": "28/12/2009",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INTERROGAZIONE MOVIMENTI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IMOV",
+    "DT_INIZ_VALI": "28/12/2009",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INTERROGAZIONE ORDINI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IORD",
+    "DT_INIZ_VALI": "28/12/2009",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INTERROGAZIONE INDICI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IPRI",
+    "DT_INIZ_VALI": "28/12/2009",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INTERROGAZIONE PREZZI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IPRZ",
+    "DT_INIZ_VALI": "28/12/2009",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INTERROGAZIONE SALDI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ISAV",
+    "DT_INIZ_VALI": "28/12/2009",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INTERROGAZIONE TITOLI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ITIT",
+    "DT_INIZ_VALI": "28/12/2009",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INSERIMENTO SOTTODEPOSITO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SDEP",
+    "DT_INIZ_VALI": "28/12/2009",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "SOTTOSCRIZIONE TITOLI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SOTT",
+    "DT_INIZ_VALI": "28/12/2009",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "NUOVA PROCEDURA TITOLI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "TITN",
+    "DT_INIZ_VALI": "28/12/2009",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "TITOLI WEB",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "TWEB",
+    "DT_INIZ_VALI": "28/12/2009",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VARIAZIONE DEPOSITO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "VDEP",
+    "DT_INIZ_VALI": "28/12/2009",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "OMNIBUS",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "OMNI",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "204",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "APERTURA PARTITE ENTRATA PI",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "APPE",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "APERTURA PARTITE ENTRATA BP",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "APBE",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "APERTURA PARTITE ENTRATA RILIEVI PI",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "AREP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "APERTURA PARTITE ENTRATA RILIEVI BP",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "AREB",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "APERTURA PARTITE USCITA PI",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "APPU",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "APERTURA PARTITE USCITA BP",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "APBU",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "APERTURA PARTITE USCITA SOSPESI CASSA",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "APSC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "APERTURA PARTITE USCITA RILIEVI PI",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ARUP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "APERTURA PARTITE USCITA RILIEVI BP",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ARUB",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CHIUSURA PARTITE ENTRATA PI",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "CPPE",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CHIUSURA PARTITE ENTRATA BP",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "CPBE",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CHIUSURA PARTITE ENTRATA SOSPESI CASSA",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "CPSC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CHIUSURA PARTITE ENTRATA RILIEVI PI",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "CREP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CHIUSURA PARTITE ENTRATA RILIEVI BP",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "CREB",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CHIUSURA PARTITE USCITA PI",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "CPPU",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CHIUSURA PARTITE USCITA BP",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "CPBU",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CHIUSURA PARTITE USCITA RILIEVI PI",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "CRUP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CHIUSURA PARTITE USCITA RILIEVI BP",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "CRUB",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "SOSTITUZIONE CODICE PREPAGATO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XSCP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "210",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "APERTURA GESTORE CODE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "CO01",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "222",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CHIUSURA GESTORE CODE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "CO02",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "222",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ACQUISIZIONE UP E FILIALI",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "1AUP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ABILITAZIONE PASSWORD",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "DCTX",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "260",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CONFIGURAZIONE UP E FILIALI",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "2CUP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CONFIGURAZIONE LU HATS SDP",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "3CLU",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INVIA RICHIESTE LU HATS",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "4ILU",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "REINVIA RICHIESTE LU HATS",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "5RLU",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CONF. LAVORAZ. LU HATS VTAM",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "6LLU",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INVIA RICHIESTE LU HATS CS",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "7ICS",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "REINVIA RICHIESTE LU HATS CS",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "8RCS",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CONFIGURAZIONE PDL LU TERMID",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "9CPL",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "RAPINE EX EVENTI CRIMINOSI INSERIMENTO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ECYE",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "RAPINE EX EVENTI CRIMINOSI SCARICO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ECYU",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "RIMANENZA RAPINE EX EVENTI CRIMINOSI",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "KCYE",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "POSTACERTIFICATA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "POEC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "28 CONGR.SALUTE OCCUPAZIONALE CARTOLINE ACCREDITO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "H28C",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "240",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "28 CONGR.SALUTE OCCUPAZIONALE FRANCOBOLLI ACCREDITO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "H28F",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "240",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INC. EFFETTI DA CLIENTI CONTANTI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "CECE",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "240",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INC. EFFETTI DA BANCHE CONTANTI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "CEBE",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "240",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INC. EFFETTI DA CLIENTI ADD C/C",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "CECC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "240",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INC. EFFETTI DA BANCHE ADD C/C",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "CEBC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "240",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "PRESENTAZIONE EFFETTI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PREE",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "240",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INVIO EFFETTI AL PROTESTO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IEPR",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "240",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INCASSO EFFETTI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "INCE",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "240",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "SCARICO EFFETTI",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SCCE",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "240",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "RETTIFICA OPERAZIONE",
+    "DL_OGG": "CLI_NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RETT",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "260",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "REVOCA OPERAZIONE",
+    "DL_OGG": "CLI_NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "REVO",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "260",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "SOVVENZIONI OFFLINE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SOOF",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "260",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CONSULTAZIONE TARIFFE PACCHI",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XCTP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "260",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BACK OFFICE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XPBO",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "260",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CASSA PTSHOP",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XPTS",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "260",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "RICERCA CAP",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XTCR",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "260",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CONSULTAZIONE TARIFFE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XTCT",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "260",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "FONDI COMUNI DI INVESTIMENTO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "FOND",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "260",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "APERTURA GESTORE CODE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "COO1",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "260",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CHIUSURA GESTORE CODE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "COO2",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "260",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VERSAMENTI MOVIMENTO FONDI OFF LINE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "VEOF",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "260",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "RECUPERA ARTICOLI",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ARTIBO",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "260",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VISUALIZZA SCONTI",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BOSC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "260",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "GESTIONE DOCUMENTI",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "DOCU",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "260",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "GESTIONE DOCUMENTI ELETTRONICI",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ELDO",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "260",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "PAGAM/RECUPERO RATE CON ADD SU C/C",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BDRP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "290",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INDICI CONTABILITA",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "INCO",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "260",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VISUALIZZAZIONE STATO CASSE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "LOGA",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "260",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "MONITORAGGIO CASSE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "MONI",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "260",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "SCHEDA CLIENTI",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PTSH_SCAD",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "260",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "SCHEDA ARTICOLI MOVIMENTATI",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PTSH_SCAR",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "260",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "STAMPA ESISTENZE DI MAGAZZINO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PTSH_STEM",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "260",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "STAMPA E RISTAMPA SCONTRINI",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RIST",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "260",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "SITUAZIONE FINANZIARIA CASSE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SIFI",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "260",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ARTICOLI MAGAZZINO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XPBL_ARMA",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "260",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VISUALIZZAZIONE SCONTRINI ED EMISSIONE FATTURE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XPBL_CSSC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "260",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INVENTARIO DI MAGAZZINO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XPBL_INVE",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "260",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "KIT VENDITA",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XPBL_KIVE",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "260",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VISUALIZZAZIONE MERCIOLOGIE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XPBL_MERC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "260",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "EMISSIONE SCONTRINI MANUALE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XPBL_REMA",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "260",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "GESTIONE SCHEDE TELEFONICHE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XPBL_SCTE",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "260",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "STAMPA ANAGRAFICA ARTICOLI",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XPBL_STAN",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "260",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "STAMPA REPORT CONTABILI",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XPBL_STCO",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "260",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "SCARICO VENDUTO EPT",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "EPTS",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BACK-OFFICE PTSH",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XPBL",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "PAGAM/RECUPERO RATE CON ADD SU LIBRETTO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BDRL",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "290",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "PAGAM/RECUPERO RATE IN CONTANTI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BDRC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "290",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "REPORT STORICI",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RPST",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "PR. INFERMIERISTICA ACCREDITO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "HINF",
+    "DT_INIZ_VALI": "27/09/2010",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "285",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "LAVORATORI DOMESTICI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "LADO",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VISUALIZZAZIONE CONTO DI GIOCO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PGVS",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "280",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "PRE-ATTIVAZIONE CONTO DI GIOCO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PGPR",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "280",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "GESTIONE CONTO DI GIOCO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PGPO",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "287",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "RICARICA CONTO DI GIOCO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PGRV",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "287",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ALERTING ORDINI DI VENDITA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "AOAA",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "290",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ACT - PAGAMENTO ANTICIPATO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "AOPA",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "290",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ACT - PAGAMENTO POSTICIPATO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "AOPP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "290",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ACT - PAGAMENTO ANTICIPATO CON FATTURA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "AOPF",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "290",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INT - PAGAMENTO ANTICIPATO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IOPA",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "290",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INT - PAGAMENTO ANTICIPATO CON FATTURA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IOPF",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "290",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CAMBIO STATO ORDINE DI VENDITA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "AOCS",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "290",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CERTIFICATO DIMORA ABITUALE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "DIAB",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "287",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "STAMPA TICKET SANITARI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "STTS",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "287",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "PAGAMENTO TICKET SANITARIO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PATS",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "287",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "QUESTIONARIO ADEGUATA VERIFICA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "QUAV",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VEND.MODULI E STAMPATI CONSEGNA DOMICILIO IVA INCLUSA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "CD20",
+    "DT_INIZ_VALI": "20/07/2011",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VEND.MODULI E STAMPATI CONSEGNA DOMICILIO IVA ES.",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "CDES",
+    "DT_INIZ_VALI": "20/07/2011",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "TELEGRAMMA PIU'",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "TLGB",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "290",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INQUIRY PAGAMENTO ASSEGNO",
+    "DL_OGG": "CLI_NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IQPA",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "PIN DISPOSITIVO INPS",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IPIN",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "320",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INPS CERTIFICATI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ICRT",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "320",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ARTICOLI NON VENDIBILI",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "NOVE",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "260",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "PERSONALIZZAZIONE MENU",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PMEN",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "260",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "SCARICAMENTO COMPRESSO TABELLE  TIPOLOGICHE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "LTGC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "260",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INTEGRAZIONE ORDINI DI VENDITA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IODV",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INFOSCIOPERO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "INFS",
+    "DT_INIZ_VALI": "24/01/2012",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CONTRATTO POSTEMAILBOX",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PMBO",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "325",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Apertura Riconoscimento Cliente",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "APCL",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Chiusura Riconoscimento Cliente",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "CHCL",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INCASSI DOMICILIATI PER CONTRASSEGNO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "INCF",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BLOCCO DEPOSITO PER SUCCESSIONE",
+    "DL_OGG": "CLI_NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BDEP",
+    "DT_INIZ_VALI": "15/06/2011",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CHIUSURA PARTITE MAAF BO PI",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "CPMU",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "340",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ACCETTAZ. CORRISP. IN DISTINTA OMOGENEA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XAMC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "340",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Richiesta Prestaz. Straordin.",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RIPS",
+    "DT_INIZ_VALI": "24/01/2012",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Ripro.NET",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RNET",
+    "DT_INIZ_VALI": "24/01/2012",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Valutazione Prestazioni",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "VAPR",
+    "DT_INIZ_VALI": "24/01/2012",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "iPost",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IPOS",
+    "DT_INIZ_VALI": "24/01/2012",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Vendita libri scolastici",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "POSC",
+    "DT_INIZ_VALI": "24/01/2012",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Stato Pratiche inviate al TSC",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SIPR",
+    "DT_INIZ_VALI": "24/01/2012",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Report di Vendita",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "REVE",
+    "DT_INIZ_VALI": "24/01/2012",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Cerca UP per Servizio",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "CEUP",
+    "DT_INIZ_VALI": "24/01/2012",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Portale Reportistica",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "EDWA",
+    "DT_INIZ_VALI": "24/01/2012",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "QUESTIONARIO PER DUP",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "CODU",
+    "DT_INIZ_VALI": "24/01/2012",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Qualit� e igiene ambientale V2",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IGN2",
+    "DT_INIZ_VALI": "24/01/2012",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Ril. Fornit. Consumi Elettrici",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RFCE",
+    "DT_INIZ_VALI": "24/01/2012",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Riordino UP 626",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "R626",
+    "DT_INIZ_VALI": "24/01/2012",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Interviste on Line",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "INTE",
+    "DT_INIZ_VALI": "24/01/2012",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Sondaggi Mercato Privatie",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SOMP",
+    "DT_INIZ_VALI": "24/01/2012",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Rilev. e Interviste Territorio",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RIIT",
+    "DT_INIZ_VALI": "24/01/2012",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Cambia Valute Vaglia Internaz.",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "CVVI",
+    "DT_INIZ_VALI": "24/01/2012",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Cruscotto Commerciale",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "CRCO",
+    "DT_INIZ_VALI": "24/01/2012",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Rilevaz. Eventi Criminosi UP",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RECU",
+    "DT_INIZ_VALI": "24/01/2012",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Falsificazioni Valute UP",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "FAVA",
+    "DT_INIZ_VALI": "24/01/2012",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Eventi Criminosi e Fals.Valute",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "VULC",
+    "DT_INIZ_VALI": "15/10/2012",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Movimento Fondi UP Modulari",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "MFMO",
+    "DT_INIZ_VALI": "24/01/2012",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Qui Enel",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "QUEN",
+    "DT_INIZ_VALI": "24/01/2012",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Gest. magazzino mod.22A ELI2",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ELI3",
+    "DT_INIZ_VALI": "24/01/2012",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Tracc. Pacchi inesit./cons.UFI",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "TPIC",
+    "DT_INIZ_VALI": "24/01/2012",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Servizio PICKUP prod.",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PKUJ",
+    "DT_INIZ_VALI": "24/01/2012",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Bonifici Domiciliati",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BODO",
+    "DT_INIZ_VALI": "24/01/2012",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Verifica Libretti Dormienti",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "VELI",
+    "DT_INIZ_VALI": "24/01/2012",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ANNULLO TRANSAZIONE CON CARTA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ANUT",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "350",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "FISCALITA' LOCALE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "FILO",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "355",
+    "VERS_SOFT_FINE": "369"
+  },
+  {
+    "DS_BREVE": "POSTAFREE BUSTA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XVPB",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "370",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "POSTAFREE PACK-S",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XVPP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "370",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "POSTAFREE PACK-M",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XVPM",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "370",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "PAGAMENTO G&V VINCITA FASCIA BASSA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PVGV",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "370",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "PRENOTAZIONE G&V VINCITA FASCIA MEDIA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PRGV",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "370",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INTERROGAZIONE BIGLIETTI G&V",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IQBL",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "370",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "RETTIFICA PRENOTAZIONE G&V FASCIA MEDIA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RPGV",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "370",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "FISCALITA' LOCALE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "FILO",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "370",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "DOMANDE DI CITTADINANZA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "DOCI",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "380",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "PRENOTAZIONE VISITE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PREV",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "380",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "RITIRO REFERTI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RIRE",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "976",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Gestione Accettazione",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XOAC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1101",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Formazione Dispacci",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XOFD",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1101",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Generazione 33aut",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XO33",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1101",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Formazione Registri",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XOFR",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1101",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Notifica Invii",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XONI",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1101",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Elenco Dispacci Attesi",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XODA",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1101",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Bilancio di Lavorazione",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XOBL",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1101",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Bilancio a Valore",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XOBV",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1101",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "RIFIUTO RICEZIONE DENARO TITOLI",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RICO",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "911",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Ristampa Distinte Distribuzione",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XORD",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1101",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Configurazione Registri",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XOCF",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1101",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Cerca Traccia",
+    "DL_OGG": "CLI_NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XOCR",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1101",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "APERTURA UFFICIO COO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "APUF",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1101",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "POSTEMAILBOX PROFESSIONAL",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PMBP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "390",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "AFFRANCATURA-PRELAV. POSTACOMM.LE-IMBUSTAM",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PPCO",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "390",
+    "VERS_SOFT_FINE": "1500"
+  },
+  {
+    "DS_BREVE": "NEGOZIAZIONE ASSEGNO POSTALE SU LIBRETTO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "NEAP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "1020"
+  },
+  {
+    "DS_BREVE": "Notifica invii in emergenza",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XONE",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1101",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "RIFIUTO DENARO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RIFB",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "911",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "RIFIUTO MOD. CASSA 51",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RIF5",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "911",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "RIFIUTO ASSEGNI CIRCOLARI",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RIFA",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "911",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "RIFIUTO TITOLI POSTALI E 121T",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RIFT",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "911",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "RIPRESA IN CARICO INVII NON CONFERMATI",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RIPR",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "911",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "RIPRESA IN CARICO DENARO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ROBA",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "911",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "RIPRESA IN CARICO MOD. CASSA 51",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RO51",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "911",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "RIPRESA IN CARICO ASSEGNI CIRCOLARI",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ROAC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "911",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "RIPRESA IN CARICO TITOLI POSTALI E 121T",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ROTI",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "911",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "RIPRESA IN CARICO DENARO SPORTELLO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RSBA",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "911",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "RIPRESA IN CARICO MOD. CASSA 51 SPORTELLO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RS51",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "911",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "RIPRESA IN CARICO ASSEGNI CIRCOLARI",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RSAC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "911",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "RIPRESA IN CARICO TITOLI POSTALI E 121T SPORTELLO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RSTI",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "911",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VISUALIZZAZIONE MEMORIALE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RISM",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "911",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BOLLETTINI IMU",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "VCYM",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "921",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "LIBRETTI ON LINE PAGAMENTO CON CARTA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PGCL",
+    "DT_INIZ_VALI": "27/07/2012",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "921",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "MODELLO F24 SEMPLIFICATO ADD C/C",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "S24C",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "MODELLO F24 SEMPLIFICATO CONTANTI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "S24I",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "MODELLO F24 SEMPLIFICATO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "S24O",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INQUIRY GENERALIZZATA RICERCA ENTI",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ENTE",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "931",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INCASSO REVERSALE PER CASSA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "INRE",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "931",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INCASSO REVERSALE CON ASSEGNI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "INRA",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "931",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INCASSO REVERSALE CON ADDEBITO SU CC",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "INRC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "931",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INCASSO SPONTANEO PER CASSA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "INSP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "931",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INCASSO SPONTANEO CON ASSEGNI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "INSA",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "931",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INCASSO SPONTANEO CON ADDEBITO SU CC",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "INSC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "931",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "PAGAMENTO MANDATO PER CASSA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PACA",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "931",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "PAGAMENTO MANDATO CON EMISSIONE VAGLIA CIRCOLARE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PAVC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "931",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "PAGAMENTO STIPENDI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PAST",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "931",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CARICO DOCUMENTI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "CADO",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "931",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "SCARICO DOCUMENTI UFFICIO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SCDU",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "931",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "SCARICO DOCUMENTI SPORTELLO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SCDS",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "931",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "SCARICO DOCUMENTI UFFICIO OFF-HOST",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SCUO",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "931",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "SCARICO DOCUMENTI SPORTELLO OFF-HOST",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SCSO",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "931",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VENDITA BIGLIETTI LOTTERIA DA SPORTELLO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "VSGV",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "941",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VENDITA BIGLIETTI LOTTERIA DAL DISTRIBUTORE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "VIGV",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "941",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ALLINEAMENTO INVENTARIALE BIGLIETTI LOTTERIA PER DANNEGGIAMENTO/DETERIORAMENTO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ALDL",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "941",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ALLINEAMENTO INVENTARIALE BIGLIETTI LOTTERIA PER FURTO/RAPINA",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ALFL",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "941",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ALLINEAMENTO INVENTARIALE BIGLIETTI LOTTERIA",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "AIBL",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "941",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ANNULLO SOSPENSIONE BIGLIETTI LOTTERIA PER FURTO/RAPINA",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SOAF",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "941",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "SOSPENSIONE BIGLIETTI",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SOBL",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "941",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ANNULLO SOSPENSIONE BIGLIETTI LOTTERIA PER DANNEGGIAMENTO/DETERIORAMENTO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SOAD",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "941",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "SOSPENSIONE BIGLIETTI LOTTERIA PER FURTO/RAPINA",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SOSF",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "941",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "SOSPENSIONE BIGLIETTI LOTTERIA PER DANNEGGIAMENTO/DETERIORAMENTO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SOSD",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "941",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INVIO BIGLIETTI LOTTERIE IN CHIUSURA",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IBCH",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "941",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INVIO BIGLIETTI LOTTERIA G&V A CASSA DA OPERATORE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ISGV",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "941",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CARICO BIGLIETTI ITVM",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "CIBL",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "941",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CARICAMENTO BIGLIETTI LOTTERIE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "CIGV",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "941",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VENDITA BIGLIETTI LOTTERIA PER SMARRIMENTO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ALSM",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "941",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "AGGIORNAMENTO SALDO BIGLIETTI LOTTERIE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "AGSL",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "941",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "MOVIMENTAZIONE MATERIALITA BIGLIETTI LOTTERIE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "MOBL",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "941",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "RIORDINO BIGLIETTI LOTTERIE IN CHIUSURA",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RIBH",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "941",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "RIORDINO BIGLIETTI GV",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RIBL",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "941",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "LIMITI GIACENZA BIGLIETTI LOTTERIE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "VLBL",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "941",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CONFERMA RICEZIONE DI BIGLIETTI LOTTERIA DA DIRETTORE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "COGV",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "941",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CONFERMA RICEZIONE DI BIGLIETTI LOTTERIA DA OPERATORE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "CSGV",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "941",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INVIO BIGLIETTI LOTTERIA G&V A CASSA DA DIRETTORE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "INGV",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "941",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "MODELLO RIEPILOGO GIOCHI LOTTERIE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RIGL",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "941",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "AGGIORNAMENTO SALDO BIGLIETTI LOTTERIE - STORNO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "AGSS",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "941",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "PACCOFREE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XVPF",
+    "DT_INIZ_VALI": "01/11/2012",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "941",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "PACCOFREE EXPRESS",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XVPX",
+    "DT_INIZ_VALI": "01/11/2012",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "941",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ECCEDENZE DA ATM INSERIMENTO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "EAIN",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "951",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ECCEDENZE DA ATM ACCREDITO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "EAAC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "951",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CONTROTRANSAZ. NOTIFICA INVII",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "CONI",
+    "DT_INIZ_VALI": "01/01/1900",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1101",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "REGOLAMENTO CONTRASSEGNO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RCCI",
+    "DT_INIZ_VALI": "01/01/1900",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1101",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Resoconto Lavorazione",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XORL",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1101",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Gestione Registro Temporaneo",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XORT",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1101",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Gestione Atti Giudiziari",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XOAG",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1101",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Generazione Password",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XOPW",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1101",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ASSEGNO P/B",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RCAB",
+    "DT_INIZ_VALI": "01/01/1900",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1101",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INQUIRY RICEVUTE DEMATERIALIZ.",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IQRD",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "976",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "REPORT OPERAZIONI CON CARTACEO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RPOC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "976",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "IDENTIFICAZIONE PRESENTATORE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IDPR",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BOLLETTINI TARES",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "VCYT",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "981",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ACC. PRATICHE AMA TA.RI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "AMAT",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "981",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "SPORTELLO UNICO ATT.PROD.",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SUAP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "981",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "TRASFERIMENTO DENARO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "TRAD",
+    "DT_INIZ_VALI": "01/04/2013",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "991",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VENDITA SIM DA SALETTA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IOVX",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "991",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "NUOVO FRONT END",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "NFEC",
+    "DT_INIZ_VALI": "12/07/2013",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "976",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "GIROFONDI TRA RAPPORTI DR DR",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "GILL",
+    "DT_INIZ_VALI": "01/04/2013",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1001",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "GIROFONDI TRA RAPPORTI DR CC",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "GILC",
+    "DT_INIZ_VALI": "01/04/2013",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1001",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "GIROFONDI TRA RAPPORTI DR PP",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "GILP",
+    "DT_INIZ_VALI": "01/04/2013",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1001",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "GIROFONDI TRA RAPPORTI CC DR",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "GICL",
+    "DT_INIZ_VALI": "01/04/2013",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1001",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "EMISS.POLIZZE PERSONA CON ASSEGNO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BDWA",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1001",
+    "VERS_SOFT_FINE": "1180"
+  },
+  {
+    "DS_BREVE": "PAGAM/RECUPERO RATE CON ASSEGNO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BDRA",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1001",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INSERIMENTO RICHIESTE CORNER",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IRGC",
+    "DT_INIZ_VALI": "23/09/2013",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1011",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "NEGOZIAZIONE LIBRETTI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "NEGL",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1021",
+    "VERS_SOFT_FINE": "1120"
+  },
+  {
+    "DS_BREVE": "RICARICA TELEFONICA CONTANTI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RITC",
+    "DT_INIZ_VALI": "01/04/2013",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1021",
+    "VERS_SOFT_FINE": "1400"
+  },
+  {
+    "DS_BREVE": "BOLLO ACI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BACI",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BOLLO ACI CONTANTI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BACT",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BOLLO ACI ADD. C/C",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BACC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "NEGOZIAZIONE LIBRETTI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "NEGL",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1161",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "NEGOZIAZIONE LIBRETTI",
+    "DL_OGG": "",
+    "CD_LING": "EUR",
+    "CD_OPE": "NEDR",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1121",
+    "VERS_SOFT_FINE": "1160"
+  },
+  {
+    "DS_BREVE": "NEGOZIAZIONE ASSEGNO POSTALE SU LIBRETTO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "NEAP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1121",
+    "VERS_SOFT_FINE": "1160"
+  },
+  {
+    "DS_BREVE": "BON SEPA (IBAN DIVERSO DA IT)",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BOSE",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1031",
+    "VERS_SOFT_FINE": "1350"
+  },
+  {
+    "DS_BREVE": "PREAUTORIZZAZIONE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PRTZ",
+    "DT_INIZ_VALI": "01/06/2013",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "GESTIONE POS CHIUSURA GIORNATA",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "CHPS",
+    "DT_INIZ_VALI": "01/06/2013",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "GESTIONE POS APERTURA GIORNATA",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "APPS",
+    "DT_INIZ_VALI": "01/06/2013",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CARTA PENSIONI PRELIEVO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PLPE",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "POSTAMAT PRELIEVO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PLPT",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CARTE PREPAGATE PRELIEVO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PLCP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "POSTAMAT PAGAMENTO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PMPT",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VERSAMENTO BANCOMAT",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PMBN",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CARTA PENSIONI PAGAMENTO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PMPE",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CARTE PREPAGATE PAGAMENTO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PMCP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "LIBRETTI ON LINE PAGAMENTO CON CARTA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PMCL",
+    "DT_INIZ_VALI": "27/07/2012",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "921",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "PAGAMENTO CON CARTE DI TERZI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PMCT",
+    "DT_INIZ_VALI": "27/07/2012",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "921",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VARIAZIONE ANAGRAFICA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "AGVA",
+    "DT_INIZ_VALI": "01/04/2013",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1031",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CERTIFICATI GIUDIZIARI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PASS",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1031",
+    "VERS_SOFT_FINE": "1100"
+  },
+  {
+    "DS_BREVE": "CERTIFICATI GIUDIZIARI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PASS",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1171",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ATTIVAZIONE SORPRENDE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ASOR",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1181",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INQUIRY SALDO SORPRENDE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ISSO",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1181",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "DISATTIVAZIONE SORPRENDE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "DSOR",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1181",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "EMISS.POLIZZE VITA CON ASSEGNO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BAWC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1181",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "EMISS.POLIZZE VITA ADD LIBRETTO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BAWL",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1181",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "EMISS.POLIZZE VITA ADD C/C",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BAWP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1181",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "EMISSIONE POLIZZE VITA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BAWS",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1181",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "EMISS.POLIZZE DANNI CON ASSEGNO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BDWA",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1181",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "EMISS.POLIZZE DANNI CONTANTI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BDWC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1181",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "POSTAMAT PRELIEVO  ITER AUTORIZ",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PLPI",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1271",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "EMISS.POLIZZE DANNI ADD LIBRETTO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BDWL",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1181",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "EMISS.POLIZZE DANNI ADD C/C",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BDWP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1181",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "EMISSIONE POLIZZE DANNI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BDWS",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1181",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CONFIGURAZIONE MULTIPLA PDL",
+    "DL_OGG": "",
+    "CD_LING": "EUR",
+    "CD_OPE": "MCPL",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "AGGIORNAMENTO FIRMWARE POS",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BYFW",
+    "DT_INIZ_VALI": "06/02/2014",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1191",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Pagamento Tributi",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "VCTR",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1211",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BOLLETTINO TASI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "VCYS",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1211",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Pagamento Tributi",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "VCYA",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1211",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Pagamento Tributi",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "VCYB",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1211",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Pagamento Tributi",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "VCYC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1211",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Pagamento Tributi",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "VCYD",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1211",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Pagamento Tributi",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "VCYE",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1211",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Pagamento Tributi",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "VCYF",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1211",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Pagamento Tributi",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "VCYG",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1211",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Pagamento Tributi",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "VCYH",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1211",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Pagamento Tributi",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "VCYI",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1211",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Pagamento Tributi",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "VCYJ",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1211",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Pagamento Tributi",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "VCYK",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1211",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Pagamento Tributi",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "VCYN",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1211",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Pagamento Tributi",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "VCYO",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1211",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Pagamento Tributi",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "VCYP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1211",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Pagamento Tributi",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "VCYQ",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1211",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Pagamento Tributi",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "VCYR",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1211",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Pagamento Tributi",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "VCYU",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1211",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Pagamento Tributi",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "VCYV",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1211",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Pagamento Tributi",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "VCYW",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1211",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Pagamento Tributi",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "VCYX",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1211",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Pagamento Tributi",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "VCYY",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1211",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Pagamento Tributi",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "VCYZ",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1211",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "GESTIONE STAMPA FATTURE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "GESF",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1211",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ASSOCIAZIONE IBAN/LIBRETTO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ASIL",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1221",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INQUIRY ASSOCIAZIONE IBAN AL LIBRETTO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IAIL",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1221",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "REVOCA ASSOCIAZIONE IBAN AL LIBRETTO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RAIL",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1221",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ACQUISIZIONE SEGUIMI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SNAD",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1221",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ACQUISIZIONE SEGUIMI POSTA A FIRMA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SNPF",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1221",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ACQUISIZIONE DIMMIQUANDO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SNDQ",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1221",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ACQUISIZIONE ASPETTAMI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SNSP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1221",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "PROROGA SEGUIMI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SNPD",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1221",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "PROROGA SEGUIMI POSTA A FIRMA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SNPP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1221",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "PROROGA DIMMIQUANDO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SNPQ",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1221",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "POSTAGIRO DA POSTEPAY EVOLUTION",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "POPE",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1231",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BON SEPA ESTERO DA POSTEPAY EVOLUTION",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BOPE",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1231",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BON SEPA ITALIA DA POSTEPAY EVOLUTION",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BOPC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1231",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "NUOVO FRONT END LIBRETTI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "NFEL",
+    "DT_INIZ_VALI": "17/03/2014",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1211",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "NUOVO FRONT END BUONI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "NFEB",
+    "DT_INIZ_VALI": "05/09/2014",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1261",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "PRELIEVI IN CONTANTI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PREI",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1271",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INSERIM. BONIFICO SEPA/POSTAGIRO PERMANENTE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BOPA",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1271",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INTERROGAZ. BONIFICO SEPA/POSTAGIRO PERMANENTE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BOPQ",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1271",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "REVOCA BONIFICO SEPA/POSTAGIRO PERMANENTE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BOPR",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1271",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "PaccoFree Int.le UE",
+    "DL_OGG": "",
+    "CD_LING": "EUR",
+    "CD_OPE": "XVUE",
+    "DT_INIZ_VALI": "01/11/2012",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1281",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "PaccoFree Int.le USA",
+    "DL_OGG": "",
+    "CD_LING": "EUR",
+    "CD_OPE": "XVUS",
+    "DT_INIZ_VALI": "01/11/2012",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1281",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "PaccoFree Int.le UE",
+    "DL_OGG": "",
+    "CD_LING": "EUR",
+    "CD_OPE": "XAUE",
+    "DT_INIZ_VALI": "01/11/2012",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1281",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "PaccoFree Int.le USA",
+    "DL_OGG": "",
+    "CD_LING": "EUR",
+    "CD_OPE": "XAUS",
+    "DT_INIZ_VALI": "01/11/2012",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1281",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Incasso TELECOM",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ITEL",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1281",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Incasso TELECOM CONTANTI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ITCT",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1281",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Incasso TELECOM ADD. C/C",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ITCC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1281",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "PULIZIA TESTINA STAMPA LETTORE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PUTL",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1301",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "REITERAZIONI XAMC",
+    "DL_OGG": "",
+    "CD_LING": "EUR",
+    "CD_OPE": "XRMC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1301",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "F24 Veloce",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "F24V",
+    "DT_INIZ_VALI": "01/10/2014",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1311",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "STAMPA F24",
+    "DL_OGG": "",
+    "CD_LING": "EUR",
+    "CD_OPE": "F24S",
+    "DT_INIZ_VALI": "01/10/2014",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1311",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "RICONOSCIMENTO CON CARTA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RCNM",
+    "DT_INIZ_VALI": "04/02/2015",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1311",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CONSULTAZIONE TARIFFE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XOCT",
+    "DT_INIZ_VALI": "25/11/2014",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1261",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "RICERCA CAP",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XORC",
+    "DT_INIZ_VALI": "25/11/2014",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1261",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CARTE PREPAGATE RIMBORSO PER ESTINZIONE ITER AUTORIZ",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RECI",
+    "DT_INIZ_VALI": "19/03/2015",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1321",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CARTE PREPAGATE PRELIEVO ITER AUTORIZ",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PLCI",
+    "DT_INIZ_VALI": "19/03/2015",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1321",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ATTIVAZIONE OFFERTA SUPERSMART",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ASAC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1321",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "DISATTIVAZIONE OFFERTA SUPERSMART",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "DSAC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1321",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INQUIRY OFFERTA SUPERSMART",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "QSAC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1321",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Pagamento Bollettini PA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "VCPA",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1261",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "LIBRETTI PRELEVAMENTO CON CARTA ITER AUTORIZ",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "LMPI",
+    "DT_INIZ_VALI": "12/05/2015",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1331",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "DOCUMENTO DI REGISTRAZIONE PRELEVAMENTO ITER AUTORIZ",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "LPPI",
+    "DT_INIZ_VALI": "12/05/2015",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1331",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "LIBRETTI PRELEVAMENTO CON LIBRETTO ITER AUTORIZ",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "LPRI",
+    "DT_INIZ_VALI": "12/05/2015",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1331",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CARTA PENSIONI PRELIEVO ITER AUTORIZ",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PLPA",
+    "DT_INIZ_VALI": "12/05/2015",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1331",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Incasso MULTE e ABBONAMENTI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IMLT",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1331",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Incasso MULTE e ABBONAMENTI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IMCT",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1331",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Incasso MULTE e ABBONAMENTI C/C",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IMCC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1331",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Totale Importo Scaricato da ATM",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "CAAS",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1341",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Totale Importo Caricato in Sostituzione/Aggiunta ATM",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "CAAC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1341",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "COPIA EC/ALTRI DOCUMENTI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RCEA",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1341",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "COPIA EC ESTINTO-BLOCCATO/ALTRI DOCUMENTI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RCEE",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1341",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ASSEGNI POSTALI PAGAMENTO ITER AUTORIZ",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "AOYT",
+    "DT_INIZ_VALI": "01/06/2015",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1341",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ASSEGNI VIDIMATI PAGATI ITER AUTORIZ",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "AVYI",
+    "DT_INIZ_VALI": "01/06/2015",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1341",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VAGLIA ORD/CIRC. RIMBORSO ITER AUTORIZ",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RNYI",
+    "DT_INIZ_VALI": "01/06/2015",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1341",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "RIMBORSO VAGLIA VELOCE CONTANTI ITER AUTORIZ",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RUYI",
+    "DT_INIZ_VALI": "01/06/2015",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1341",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VAGLIA VELOCE RIMBORSO ACCR. POSTEPAY ITER AUTORIZ",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RUPI",
+    "DT_INIZ_VALI": "01/06/2015",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1341",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VAGLIA ORD/CIRC. RIMBORSO ACCR. POSTEPAY ITER AUTORIZ",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RNPI",
+    "DT_INIZ_VALI": "01/06/2015",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1341",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VAGLIA ORD/CIRC. RIMB TIT.SMARR.",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PNYT",
+    "DT_INIZ_VALI": "01/06/2015",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1341",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VAGLIA ORD/CIRC RIMB TIT.SMARR. POSTEPAY ITER AUTORIZ",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PNPI",
+    "DT_INIZ_VALI": "01/06/2015",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1341",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VAGLIA CIRCOLARE RIMBORSO ACCREDITO C/C ITER AUTORIZ",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RNCI",
+    "DT_INIZ_VALI": "01/06/2015",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1341",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VAGLIA ORD/CIRC. PAGAMENTO ITER AUTORIZ",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PNYI",
+    "DT_INIZ_VALI": "01/06/2015",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1341",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VAGLIA ORD/CIRC. PAGAM. ACCR. POSTEPAY ITER AUTORIZ",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PNPT",
+    "DT_INIZ_VALI": "01/06/2015",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1341",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "PAGAMENTO VAGLIA VELOCE CONTANTI ITER AUTORIZ",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PUYI",
+    "DT_INIZ_VALI": "01/06/2015",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1341",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VAGLIA VELOCE PAGATO CON ACCR. POSTEPAY ITER AUTORIZ",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PUPI",
+    "DT_INIZ_VALI": "01/06/2015",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1341",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VERIFICA IDENTITA' PRESENTATORE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ORAC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1341",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "STAMPA GIACENZA MEDIA",
+    "DL_OGG": "",
+    "CD_LING": "EUR",
+    "CD_OPE": "LSGM",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1351",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BONIFICI SEPA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BOSE",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1351",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BONIFICI SEPA ITALIA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BOSI",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1351",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Vendita Postel",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XPPE",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1361",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "SOSTITUZIONE CARTA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SOST",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1371",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ATTIVAZIONE CARTA",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ATTV",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1371",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BONIFICI PER PREVIDENZA COMPLEMENTARE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BPCI",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1381",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "POSTAGIRO PER PREVIDENZA COMPLEMENTARE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PPCI",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1381",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "POSTAGIRO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BOSP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1381",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "PAGAMENTO PENSIONI INPS NP",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PINP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1391",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "PAGAMENTO PENSIONI INPDAP NP",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PEDP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1391",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BONIFICI PER RISTRUTTURAZIONE EDILIZIA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BARE",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1391",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "POSTAGIRO PER RISTRUTTURAZIONE EDILIZIA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PARE",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1391",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BONIFICI TESORERIA CON ADD C/C",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BTEA",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1391",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BONIFICI TESORERIA IN CONTANTI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BTEC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1391",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "RICARICA TELEFONICA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RITC",
+    "DT_INIZ_VALI": "29/02/2016",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1401",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BFP ORDINARI RIMBORSO EURO ITER AUTORIZ",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RBOA",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1401",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BFP ORDINARI RIMBORSO LIRE ITER AUTORIZ",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RBOI",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1401",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BFP RIMBORSO ITER AUTORIZ",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BPRI",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1401",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BFP TERMINE RIMBORSO LIRE ITER AUTORIZ",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RBTI",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1401",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BFP TERMINE/18 MESI RIMBORSO EURO ITER AUTORIZ",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RBTA",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1401",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BUONO INTESTATO A MINORI RIMBORSO CON ITER",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BPMI",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1401",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "STAMPE CORRISPETTIVI",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "STCO",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1361",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Incasso Voucher INPS Importo Variabile",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IVIV",
+    "DT_INIZ_VALI": "26/04/2016",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1392",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Incasso Voucher INPS Importo Variabile CONTANTI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IVCT",
+    "DT_INIZ_VALI": "26/04/2016",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1392",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Incasso Voucher INPS Importo Variabile ADD. C/C",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IVCC",
+    "DT_INIZ_VALI": "26/04/2016",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1392",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Incasso Voucher INPS Importo Fisso",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IVIF",
+    "DT_INIZ_VALI": "26/04/2016",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1392",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Incasso Voucher INPS Importo Fisso CONTANTI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IFCT",
+    "DT_INIZ_VALI": "26/04/2016",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1392",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Incasso Voucher INPS Importo Fisso ADD. C/C",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IFCC",
+    "DT_INIZ_VALI": "26/04/2016",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1392",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "IDENTITA DIGITALE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SPID",
+    "DT_INIZ_VALI": "20/04/2016",
+    "DT_FINE_VALI": "01/10/2018",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Gestione VAS",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IOGV",
+    "DT_INIZ_VALI": "30/04/2016",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1421",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Ricarica Ricorrente",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IORR",
+    "DT_INIZ_VALI": "30/04/2016",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1421",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Migrazione SIM",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IOMS",
+    "DT_INIZ_VALI": "30/04/2016",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1421",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Terminali e Opzioni",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IOTO",
+    "DT_INIZ_VALI": "30/04/2016",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1421",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Migraz con Cambio Intestatario",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IOMI",
+    "DT_INIZ_VALI": "30/04/2016",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1421",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Incasso Findomestic",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IFIN",
+    "DT_INIZ_VALI": "02/05/2016",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1421",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Incasso Findomestic CONTANTI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IDCT",
+    "DT_INIZ_VALI": "02/05/2016",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1421",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Incasso Findomestic ADD. C/C",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IDCC",
+    "DT_INIZ_VALI": "02/05/2016",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1421",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Verifica Gamma Free",
+    "DL_OGG": "CLI_NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XOGF",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1401",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Nuovo Front-End Prepagate",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "NFEP",
+    "DT_INIZ_VALI": "15/06/2016",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1431",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "SOTTOSCRIZIONE PDR",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SPDR",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1441",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "MODIFICA PDR",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "MPDR",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1441",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INTERRUZIONE PDR",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IPDR",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1441",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "SOSPENSIONE PDR",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SOPR",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1441",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "RIATTIVAZIONE PDR",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RIAP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1441",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VERSAMENTO LIBRETTI GIUDIZIARI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "LGVE",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1441",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "SOSTITUZIONE/DUPLICAZIONE SU LIBRETTI GIUDIZIARI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "LGSR",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1441",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "PRELEVAMENTO LIBRETTI GIUDIZIARI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "LGPR",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1441",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "PRELEVAMENTO PER ESTINZIONE LIBRETTI GIUDIZIARI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "LGPE",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1441",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "LIBRETTI GIUDIZIARI CONVERSIONE SENZA CENSIMENTO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "LGCS",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "LIBRETTI GIUDIZIARI CONVERSIONE CON CENSIMENTO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "LGCO",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "NEGOZIAZIONE ASSEGNI SU LIBRETTI GIUDIZIARI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "LGNE",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1441",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CAMBIO ASSEGNI LIBRETTI GIUDIZIARI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "LGCA",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1441",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "POSTAGIRO DA POSTEPAY EVOLUTION",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "POPC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1451",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Dematerializzazione PdL",
+    "DL_OGG": "CLI_NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RAPL",
+    "DT_INIZ_VALI": "25/07/2016",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1451",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Incasso SKY",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ISKY",
+    "DT_INIZ_VALI": "01/08/2016",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1451",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Incasso SKY CONTANTI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IKCT",
+    "DT_INIZ_VALI": "01/08/2016",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1451",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "RIEPILOGO BOLLETTINI",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "STYU",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1451",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "APERTURA LIBRETTI DEMATERIALIZZATI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ANLD",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1461",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ESTINZIONE LIBRETTI DEMATERIALIZZATI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ENLD",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1461",
+    "VERS_SOFT_FINE": "1520"
+  },
+  {
+    "DS_BREVE": "Stampa Timbro Elettronico",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ETEL",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1471",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ISTANZE PERMESSO DI SOGGIORNO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ELIC",
+    "DT_INIZ_VALI": "01/10/2016",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1461",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ACQUISIZIONE TELEFONO SECURIZZATO/CERTIFICATO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ATCE",
+    "DT_INIZ_VALI": "01/10/2016",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1471",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Gen pw liquidazione polizze",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "GPLP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1471",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ATTIVAZIONE EVENTO CRIMINOSO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ATEC",
+    "DT_INIZ_VALI": "01/10/2016",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1476",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "EMISSIONE POLIZZE DANNI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BDWN",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1501",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ALLINEAMENTO EVENTO CRIMINOSO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "AIEC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1476",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ALLINEAMENTO EVENTO CRIMINOSO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SFCO",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1476",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BUONO INTESTATO A MINORI RIMBORSO PER PROCEDURA ESECUTIVA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BPMP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1481",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BFP ORDINARI RIMBORSO EURO PER PROCEDURA ESECUTIVA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RBOU",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1481",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BFP ORDINARI RIMBORSO LIRE PER PROCEDURA ESECUTIVA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RBOL",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1481",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BFP RIMBORSO PER PROCEDURA ESECUTIVA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BPRP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1481",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BFP TERMINE RIMBORSO LIRE PER PROCEDURA ESECUTIVA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RBTL",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1481",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BFP TERMINE/18 MESI RIMBORSO EURO PER PROCEDURA ESECUTIVA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RBTU",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1481",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "STAMPA BUONO PER DUPLICAZIONE DA CENTRO PER PROCEDURA ESECUTIVA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BPSP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1481",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "STAMPA BUONO PER DUPLICAZIONE PER PROCEDURA ESECUTIVA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BPSD",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1481",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Vendita Carta Salute",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XPPS",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1481",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CHIUSURA EVENTO CRIMINOSO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "GEEC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1476",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ALLINEAMENTO ATM EVENTO CRIMINOSO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "CGIA",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1476",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "STAMPA CORRISPETTIVI PWS",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "STPW",
+    "DT_INIZ_VALI": "01/11/2016",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1481",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INFORMATIVE SCHEDA CLIENTE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ISCL",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1486",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Prenotazione CVP con aggio",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PRRT",
+    "DT_INIZ_VALI": "01/12/2016",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1486",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Copia Rendiconto Registrazioni Contabili Libretto Attivo",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RRLA",
+    "DT_INIZ_VALI": "01/11/2016",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1491",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Copia Rendiconto Registrazioni Contabili Libretto Estinto/Bloccato",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RRLE",
+    "DT_INIZ_VALI": "01/11/2016",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1491",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INSERIMENTO ORDINE VENDITA SIM DA POSTEPAY)",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IOVP",
+    "DT_INIZ_VALI": "01/02/2017",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1491",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Vendita CVP prenotate",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "VENP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1491",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INQUIRY VIRTUAL LAUNCHER",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "VLIQ",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1501",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BONIFICI PER RISTRUTTURAZIONE EDILIZIA DA POSTEPAY",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BARC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1511",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "POSTAGIRO PER RISTRUTTURAZIONE EDILIZIA DA POSTEPAY",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PARC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1511",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "AUTORIZZAZIONE PER CONFERMA CESSIONE VANI TRA OPERATORI",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ACTV",
+    "DT_INIZ_VALI": "20/02/2017",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1501",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "AFFRANCATURA POSTA COMM.LE-IMBUSTAMENTO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PPCO",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1501",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "LAVORAZIONE POSTA REGISTRATA ESENTE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "HPSA",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1501",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CESSIONE IN EMERGENZA",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XCVO",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1511",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ALLINEAMENTO ATM EVENTO CRIMINOSO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RIAT",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1511",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Arricchimento Carta Libretto",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RCLA",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "RICONOSCIMENTO GUARDIA GIURATA",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SPOS",
+    "DT_INIZ_VALI": "01/05/2017",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1521",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Securizzazione dispositive RPOL",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RPOL",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1516",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "TRASFORMAZIONE LIBRETTO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "TLIB",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1521",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "SELF RESET PASSWORD",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SRPW",
+    "DT_INIZ_VALI": "01/07/2017",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1521",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CENSIMENTO DOMANDE COGNITIVE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "UAIW",
+    "DT_INIZ_VALI": "01/07/2017",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1521",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "EMISSIONE POLIZZE VITA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BAWN",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ESTINZIONE LIBRETTI DEMATERIALIZZATI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ENLD",
+    "DT_INIZ_VALI": "01/09/2017",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1521",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ESTINZIONE LIBRETTI CARTACEI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ENLC",
+    "DT_INIZ_VALI": "01/09/2017",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1521",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "SIMULATORE SOMME ACCANTONATE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SSAC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1531",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BONIFICI DOMICILIATI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BODM",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "RICHIESTE SVINCOLO DEPOSITO CAUZIONALE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RSVI",
+    "DT_INIZ_VALI": "01/04/2017",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1521",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ANNULLO RICHIESTE SVINCOLO DEPOSITO CAUZIONALE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ARSV",
+    "DT_INIZ_VALI": "01/04/2017",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1521",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INCASSI DIVERSI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "INDV",
+    "DT_INIZ_VALI": "01/12/2017",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1536",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INCASSI DIVERSI CONTANTI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "INDC",
+    "DT_INIZ_VALI": "01/12/2017",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1536",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INCASSI DIVERSI C/C",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "INDP",
+    "DT_INIZ_VALI": "01/12/2017",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1536",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "REGOLARIZZAZIONE SERVIZI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "REGA",
+    "DT_INIZ_VALI": "01/06/2017",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1521",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "REGOLARIZZAZIONE DELEGA CONTANTI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RAD1",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1521",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "REGOLARIZZAZIONE DELEGA ASSEGNO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RAD2",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1521",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "REGOLARIZZAZIONE CAMBIO CONTANTI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RAC1",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1521",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "REGOLARIZZAZIONE CAMBIO ASSEGNO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RAC2",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1521",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "REGOLARIZZAZIONE LIBRETTI CONTANTI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RAL1",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1521",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "REGOLARIZZAZIONE LIBRETTI ASSEGNO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RAL2",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1521",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "REGOLARIZZAZIONE FONDI CONTANTI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RAF1",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1521",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "REGOLARIZZAZIONE FONDI ASSEGNO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RAF2",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1521",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "REGOLARIZZAZIONE POLIZZE CONTANTI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RAP1",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1521",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "REGOLARIZZAZIONE POLIZZE ASSEGNO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RAP2",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1521",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "REGOLARIZZAZIONE BUONI CONTANTI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RAB1",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1521",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "REGOLARIZZAZIONE BUONI ASSEGNO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RAB2",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1521",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "TRASFERIMENTO FONDI ALL'ESTERO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RTYN",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1544",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "EMISSIONE SOSTITUZ. POL. DANNI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BDVN",
+    "DT_INIZ_VALI": "01/10/2017",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1521",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "PROPOSTA SOSTITUZ. POL. DANNI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IQDN",
+    "DT_INIZ_VALI": "01/10/2017",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1521",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "SOSTITUZIONE POLIZZA PER ASSEGNO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BDVA",
+    "DT_INIZ_VALI": "01/01/2018",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1536",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Scansioni Documenti",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SCAN",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1511",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "POLIZZE VITA EMISSIONE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BAHO",
+    "DT_INIZ_VALI": "01/05/2018",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "STAMPA COPIA SEMPLICE ASSEGNO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SCSA",
+    "DT_INIZ_VALI": "01/05/2018",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1561",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "STAMPA COPIA CONFORME ASSEGNO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SCCA",
+    "DT_INIZ_VALI": "01/02/2018",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1561",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Posteinpratica",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PIPR",
+    "DT_INIZ_VALI": "01/04/2018",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Controtransazione Invii",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XOAI",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1561",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Pagamento Bollettini PA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "NBPA",
+    "DT_INIZ_VALI": "01/05/2018",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1561",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Inquiry Imposto di Bollo Buoni Cartacei",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IIBC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Inquiry Imposto di Bollo Buoni Dematerializzati",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IIBD",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INTERROG.CONTI CHIUSI IN ROSSO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IQCR",
+    "DT_INIZ_VALI": "01/06/2018",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1571",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "REGOLAR.CONTI CHIUSI IN ROSSO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RCIR",
+    "DT_INIZ_VALI": "01/06/2018",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1571",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Stampa Timbro Elettronico - ET01",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ET01",
+    "DT_INIZ_VALI": "01/08/2018",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1581",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Stampa Timbro Elettronico - ET02",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ET02",
+    "DT_INIZ_VALI": "01/08/2018",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1581",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Stampa Timbro Elettronico - ET03",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ET03",
+    "DT_INIZ_VALI": "01/08/2018",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1581",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Stampa Timbro Elettronico - ET04",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ET04",
+    "DT_INIZ_VALI": "01/08/2018",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1581",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Stampa Timbro Elettronico - ET05",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ET05",
+    "DT_INIZ_VALI": "01/08/2018",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1581",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Stampa Timbro Elettronico - ET06",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ET06",
+    "DT_INIZ_VALI": "01/08/2018",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1581",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Stampa Timbro Elettronico - ET07",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ET07",
+    "DT_INIZ_VALI": "01/08/2018",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1581",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Stampa Timbro Elettronico - ET08",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ET08",
+    "DT_INIZ_VALI": "01/08/2018",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1581",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Stampa Timbro Elettronico - ET09",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ET09",
+    "DT_INIZ_VALI": "01/08/2018",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1581",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Stampa Timbro Elettronico - ET10",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ET10",
+    "DT_INIZ_VALI": "01/08/2018",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1581",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Stampa Timbro Elettronico - ET11",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ET11",
+    "DT_INIZ_VALI": "01/08/2018",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1581",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Stampa Timbro Elettronico - ET12",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ET12",
+    "DT_INIZ_VALI": "01/08/2018",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1581",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Stampa Timbro Elettronico - ET13",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ET13",
+    "DT_INIZ_VALI": "01/08/2018",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1581",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Stampa Timbro Elettronico - ET14",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ET14",
+    "DT_INIZ_VALI": "01/08/2018",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1581",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Stampa Timbro Elettronico - ET15",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ET15",
+    "DT_INIZ_VALI": "01/08/2018",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1581",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Stampa Timbro Elettronico - ET16",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ET16",
+    "DT_INIZ_VALI": "01/08/2018",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1581",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Stampa Timbro Elettronico - ET17",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ET17",
+    "DT_INIZ_VALI": "01/08/2018",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1581",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Stampa Timbro Elettronico - ET18",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ET18",
+    "DT_INIZ_VALI": "01/08/2018",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1581",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Stampa Timbro Elettronico - ET19",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ET19",
+    "DT_INIZ_VALI": "01/08/2018",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1581",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Stampa Timbro Elettronico - ET20",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ET20",
+    "DT_INIZ_VALI": "01/08/2018",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1581",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Stampa Timbro Elettronico - ET21",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ET21",
+    "DT_INIZ_VALI": "01/08/2018",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1581",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Stampa Timbro Elettronico - ET22",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ET22",
+    "DT_INIZ_VALI": "01/08/2018",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1581",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Stampa Timbro Elettronico - ET23",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ET23",
+    "DT_INIZ_VALI": "01/08/2018",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1581",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Stampa Timbro Elettronico - ET24",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ET24",
+    "DT_INIZ_VALI": "01/08/2018",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1581",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BOLLETTINI ESENTE SPED. POSTALI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "VCCE",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1581",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VAGLIA ORDINARIO CONTRASSEGNO EMISSIONE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "EVOC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1581",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Report Giornaliero Operazioni Interne",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RGOI",
+    "DT_INIZ_VALI": "01/09/2018",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1581",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "RIMBORSO VAGLIA ORDINARIO CONTRASSEGNO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RVOC",
+    "DT_INIZ_VALI": "01/09/2018",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1581",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Trasferimento Libretto",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "TRLI",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ELENCO FORZATURE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ELFO",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1591",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ELENCO FORZATURE BUONI",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "EFBP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1591",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ELENCO FORZATURE LIBRETTI",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "EFDR",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1591",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CODICE ATTIVAZIONE LIVELLO 3",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IDL3",
+    "DT_INIZ_VALI": "01/11/2018",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "RICHIESTA POSTEID SPID",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IDRC",
+    "DT_INIZ_VALI": "02/10/2018",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "FINALIZZAZIONE POSTEID SPID",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IDFN",
+    "DT_INIZ_VALI": "02/10/2018",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "POLIZZE VERSAMENTI AGGIUNTIVI DEMATERIALIZZATO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "VEAN",
+    "DT_INIZ_VALI": "01/10/2018",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "RICHIESTA REDDITO DI CITTADINANZA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RRDC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1601",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "NFEP CONNECT POST-VENDITA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "NFPV",
+    "DT_INIZ_VALI": "15/01/2019",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INQUIRY CONMTATORI DELLE COMUNICAZIONI NON LETTE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IQCN",
+    "DT_INIZ_VALI": "01/02/2019",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1621",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "GENERAZIONE CODICE APP",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "GCAP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CONSEGNA REDDITO DI CITTADINANZA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "CRDC",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1611",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "SIMULAZIONE NUOVA LIQUIDITA' BUONI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SNLB",
+    "DT_INIZ_VALI": "01/03/2019",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1611",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "SIMULAZIONE NUOVA LIQUIDITA' BUONI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SNLL",
+    "DT_INIZ_VALI": "01/03/2019",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1641",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ARROTONDAMENTI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ARCN",
+    "DT_INIZ_VALI": "01/03/2019",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1641",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ARROTONDAMENTI - ENTRATE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ARCE",
+    "DT_INIZ_VALI": "01/03/2019",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1641",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ARROTONDAMENTI - USCITE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ARCU",
+    "DT_INIZ_VALI": "01/03/2019",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1641",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Gestione clienti Premium",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PRHP",
+    "DT_INIZ_VALI": "01/05/2019",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1631",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "HOME PAGE BUONI E LIBRETTI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "HPRP",
+    "DT_INIZ_VALI": "01/04/2019",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1641",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "MODELLO F23/F24 CON OCR",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "F24X",
+    "DT_INIZ_VALI": "01/04/2019",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1651",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "GESTIONE RECLAMI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RECL",
+    "DT_INIZ_VALI": "01/05/2019",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1651",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VERS. AGGIUNTIVO DA HUBO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "VEHO",
+    "DT_INIZ_VALI": "01/05/2019",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "SECURIZZAZIONE CELLULARE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "NSEC",
+    "DT_INIZ_VALI": "01/05/2019",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1641",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "SBLOCCO NOTIFICA INVII",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XOSN",
+    "DT_INIZ_VALI": "20/06/2019",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "EMISS.POLIZZE VITA CONTANTI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BAWA",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1661",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "NUOVO FRONT END IDENTIFICAZIONE CLIENTE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "NFID",
+    "DT_INIZ_VALI": "01/07/2019",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1651",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "SCHEDA CLIENTE LIGHT A SPORTELLO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SCLS",
+    "DT_INIZ_VALI": "01/07/2019",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1671",
+    "VERS_SOFT_FINE": "1710"
+  },
+  {
+    "DS_BREVE": "Front End Unico",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "NFEU",
+    "DT_INIZ_VALI": "01/08/2019",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1641",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ALIPAY PAGAMENTO QR CODE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "QRAL",
+    "DT_INIZ_VALI": "01/09/2019",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1681",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ANNULLO TRANSAZIONE PAGAMENTI DIGITALI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ANUP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1681",
+    "VERS_SOFT_FINE": "1730"
+  },
+  {
+    "DS_BREVE": "POST VENDITA VITA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IQHP",
+    "DT_INIZ_VALI": "01/10/2019",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1671",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CRUSCOTTO ITER AUTORIZZATIVO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "CRIA",
+    "DT_INIZ_VALI": "01/08/2019",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1691",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BFP SENZA TAGLIO ACCREDITO SU CC",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BPRC",
+    "DT_INIZ_VALI": "01/10/2019",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1691",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BFP SENZA TAGLIO ACCREDITO SU LIBRETTO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BPRL",
+    "DT_INIZ_VALI": "01/10/2019",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1691",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BFP ORDINARIO LIRE ACCREDITO SU CC",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RLOC",
+    "DT_INIZ_VALI": "01/10/2019",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1691",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BFP ORDINARIO LIRE ACCREDITO SU LIBRETTO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RLOL",
+    "DT_INIZ_VALI": "01/10/2019",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1691",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BFP A TERMINE LIRE ACCREDITO SU CC",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RLTC",
+    "DT_INIZ_VALI": "01/10/2019",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1691",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BFP A TERMINE LIRE ACCREDITO SU LIBRETTO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RLTL",
+    "DT_INIZ_VALI": "01/10/2019",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1691",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BFP ORDINARIO EURO ACCREDITO SU CC",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "REOC",
+    "DT_INIZ_VALI": "01/10/2019",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1691",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BFP ORDINARIO EURO ACCREDITO SU LIBRETTO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "REOL",
+    "DT_INIZ_VALI": "01/10/2019",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1691",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BFP A TERMINE EURO ACCREDITO SU CC",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RETC",
+    "DT_INIZ_VALI": "01/10/2019",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1691",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BFP A TERMINE EURO ACCREDITO SU LIBRETTO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RETL",
+    "DT_INIZ_VALI": "01/10/2019",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1691",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ASSOCIAZIONE MATERIALITA'",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ASMA",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1691",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Associazione Busta Operatore",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ASBO",
+    "DT_INIZ_VALI": "01/10/2019",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1691",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Gestione Anomalie Materialita'",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "GAMA",
+    "DT_INIZ_VALI": "01/10/2019",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1691",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Cruscotto ricerca transazioni",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RITR",
+    "DT_INIZ_VALI": "01/10/2019",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1691",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Verifica Materialita'",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "VEMA",
+    "DT_INIZ_VALI": "01/10/2019",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1691",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Gestione/Ricerca Ricevute Up",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "GERU",
+    "DT_INIZ_VALI": "01/10/2019",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1691",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Cruscotto ATM",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "EATM",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1681",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ASSEGNI VIDIMATI EMISSIONE ADD C/C",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "AVEA",
+    "DT_INIZ_VALI": "01/11/2019",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1691",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "APERTURA SCHEDA CLIENTE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SCLS",
+    "DT_INIZ_VALI": "01/07/2019",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1711",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BONIFICI PER PREVIDENZA COMPLEMENTARE DA CARTA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BPCC",
+    "DT_INIZ_VALI": "01/01/2020",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1731",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "POSTAGIRO PER PREVIDENZA COMPLEMENTARE DA CARTA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PPCC",
+    "DT_INIZ_VALI": "01/01/2020",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1731",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BONIFICI SEPA TESORERIA CON ADDEBITO SU CARTA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BTEB",
+    "DT_INIZ_VALI": "01/01/2020",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1731",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "POSTEPAY PAGAMENTO QR CODE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "QRPP",
+    "DT_INIZ_VALI": "01/02/2020",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1731",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ANNULLO TRANSAZIONE POSTEPAY QRCODE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ANPP",
+    "DT_INIZ_VALI": "01/02/2020",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1731",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ANNULLO TRANSAZIONE PAGAMENTI ALIPAY",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ANUP",
+    "DT_INIZ_VALI": "01/01/2020",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1731",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Incasso PostePay su PA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ICPA",
+    "DT_INIZ_VALI": "01/01/2020",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1741",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Preventivi/Post Vendita Danni",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IQPW",
+    "DT_INIZ_VALI": "01/12/2019",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1681",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "RICHIESTA ANTICIPO CIG COVID",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RCIG",
+    "DT_INIZ_VALI": "01/04/2020",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1701",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "NUOVO FRONT END CERTIFICAZIONE CONTATTI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "NFCC",
+    "DT_INIZ_VALI": "01/04/2020",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1701",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "RECESSO BUONI DEMATERIALIZZATI A DISTANZA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "REOD",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "RIMBORSO BUONI DEMATERIALIZZATI A DISTANZA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RIOD",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "RENDICONTAZIONE F24",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "F24R",
+    "DT_INIZ_VALI": "01/03/2020",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1761",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VERIFICA CHIUSURA CONTABILE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "CHCV",
+    "DT_INIZ_VALI": "01/04/2020",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1761",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "PRE-CHIUSURA UFFICIO POSTALE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PRUP",
+    "DT_INIZ_VALI": "01/04/2020",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1761",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "REGOLARIZZAZIONE RILIEVI CONTABILI",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RRCW",
+    "DT_INIZ_VALI": "01/01/2020",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1761",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "RILIEVI CONTABILI REGOLARIZZATI CREDITO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RAYW",
+    "DT_INIZ_VALI": "01/01/2020",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1761",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "RILIEVI CONTABILI REGOLARIZZATI DEBITO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RDYW",
+    "DT_INIZ_VALI": "01/01/2020",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1761",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CONTATORE CROSS",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SSCL",
+    "DT_INIZ_VALI": "01/04/2020",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1761",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Gen Pw Variazione Filiale",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "GPVF",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1741",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Identif.Cliente Liquid.Polizze",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ICLP",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1741",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "PAGAMENTO CON CARTE DI TERZI AUT. PIN",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PMCI",
+    "DT_INIZ_VALI": "01/06/2020",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1791",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Nuovo Bollettino corporate",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "NBCO",
+    "DT_INIZ_VALI": "01/06/2020",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1791",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CESSIONE CREDITI DI IMPOSTA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "CCDI",
+    "DT_INIZ_VALI": "01/10/2020",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1771",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "EATM VERSAMENTO CC CLIENTE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "EACC",
+    "DT_INIZ_VALI": "01/07/2020",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1811",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "EATM ECCEDENZE DA ATM INSERIMENTO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "EACI",
+    "DT_INIZ_VALI": "01/06/2020",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1811",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "EATM VERSAMENTO CC SERVIZIO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "EACS",
+    "DT_INIZ_VALI": "01/07/2020",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1811",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "EATM APERTURA PARTITE USCITA SOSPESI CASSA",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "EADC",
+    "DT_INIZ_VALI": "01/06/2020",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1811",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "EATM DCD Eccedenze Cash-In",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "EADV",
+    "DT_INIZ_VALI": "01/08/2020",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1811",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "EATM INQUIRY CARD",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "EAQC",
+    "DT_INIZ_VALI": "01/07/2020",
+    "DT_FINE_VALI": "31/12/9998",
+    "VERS_SOFT_INIZ": "1811",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "POSTAMAT PAGAMENTO QR CODE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "QRPT",
+    "DT_INIZ_VALI": "01/08/2020",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1811",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VERIFICA PRECHIUSURA UP",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "VPUP",
+    "DT_INIZ_VALI": "01/07/2020",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1811",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Contributo Ristoratori",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "CORI",
+    "DT_INIZ_VALI": "01/10/2020",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1791",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Incasso IMIT",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IMIT",
+    "DT_INIZ_VALI": "01/11/2019",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1691",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "POSTEPAY DEBIT PRELIEVO  ITER AUTORIZ",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PLDI",
+    "DT_INIZ_VALI": "01/09/2020",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1821",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "POSTEPAY DEBIT PRELIEVO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PLPD",
+    "DT_INIZ_VALI": "01/09/2020",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1821",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "POSTEPAY DEBIT PAGAMENTO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PMPD",
+    "DT_INIZ_VALI": "01/09/2020",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1821",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Inquiry Patrimonio Buono Obiettivo 65",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IPOB",
+    "DT_INIZ_VALI": "01/10/2020",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Richiesta Contatto",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "GENC",
+    "DT_INIZ_VALI": "01/12/2020",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1811",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "EMISSIONE VAGLIA ORDINARIO CONTANTI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "EOCO",
+    "DT_INIZ_VALI": "28/09/2020",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1831",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "EMISSIONE VAGLIA ORDINARIO C/C POSTAMAT",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "EOCC",
+    "DT_INIZ_VALI": "28/09/2020",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1831",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "EMISSIONE VAGLIA ORDINARIO C/C SENZA CARTA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "EOCS",
+    "DT_INIZ_VALI": "28/09/2020",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1831",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "EMISSIONE VAGLIA URGENTE CONTANTI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "EUCO",
+    "DT_INIZ_VALI": "28/09/2020",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1831",
+    "VERS_SOFT_FINE": "2020"
+  },
+  {
+    "DS_BREVE": "EMISSIONE VAGLIA URGENTE C/C POSTAMAT",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "EUCC",
+    "DT_INIZ_VALI": "28/09/2020",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1831",
+    "VERS_SOFT_FINE": "2020"
+  },
+  {
+    "DS_BREVE": "EMISSIONE VAGLIA URGENTE C/C SENZA CARTA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "EUCS",
+    "DT_INIZ_VALI": "28/09/2020",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1831",
+    "VERS_SOFT_FINE": "2020"
+  },
+  {
+    "DS_BREVE": "EMISSIONE VAGLIA CIRCOLARE CONTANTI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ECCO",
+    "DT_INIZ_VALI": "28/09/2020",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1831",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "EMISSIONE VAGLIA CIRCOLARE C/C POSTAMAT",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ECCC",
+    "DT_INIZ_VALI": "28/09/2020",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1831",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "EMISSIONE VAGLIA CIRCOLARE C/C SENZA CARTA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ECCS",
+    "DT_INIZ_VALI": "28/09/2020",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1831",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "RISPARMIO FACILE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RISF",
+    "DT_INIZ_VALI": "01/06/2019",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "SCRITTURA GDF NON CONTABILE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "GDFW",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1841",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Offerta A Distanza",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "FOAD",
+    "DT_INIZ_VALI": "01/02/2021",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ATTIVAZIONE BPOL",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BPOL",
+    "DT_INIZ_VALI": "01/02/2021",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "SOSTITUZIONE CARTA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SOFE",
+    "DT_INIZ_VALI": "01/01/2021",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1861",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "APERTURA SCHEDA CLIENTE - CODICE FASE TECNICO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SCLC",
+    "DT_INIZ_VALI": "01/02/2021",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1861",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Incasso Multi Beneficiario",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IMBF",
+    "DT_INIZ_VALI": "01/03/2021",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Inserimento Ordine PosteCasa Ultraveloce",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IOVF",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/9998",
+    "VERS_SOFT_INIZ": "1861",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "EATM ACCREDITO CARTA INPS",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "EADI",
+    "DT_INIZ_VALI": "01/12/2020",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1831",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "EATM ACCREDITO LIBRETTO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "EADR",
+    "DT_INIZ_VALI": "01/12/2020",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1831",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "EATM ACCREDITO PREPAGATA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "EAPR",
+    "DT_INIZ_VALI": "01/12/2020",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1831",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INCASSO PUBB. AMN. CENTRALE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IPAC",
+    "DT_INIZ_VALI": "01/04/2021",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1891",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Abilitazione prodotti in App",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "AAPP",
+    "DT_INIZ_VALI": "01/03/2021",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1891",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ANNULLO TRANSAZIONE ABILITAZIONE PRODOTTI IN APP",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ANAP",
+    "DT_INIZ_VALI": "01/03/2021",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1891",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Pagamento Contrassegno Evoluto",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PACE",
+    "DT_INIZ_VALI": "01/05/2021",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1901",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "FINALIZZAZIONE POSTEID SPID SOSP.",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IDFX",
+    "DT_INIZ_VALI": "01/08/2021",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1901",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "FINALIZZAZIONE POSTEID SPID",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IDFV",
+    "DT_INIZ_VALI": "01/08/2021",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1901",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "REPORTISTICA COMMERCIALE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "DNAR",
+    "DT_INIZ_VALI": "01/11/2021",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1911",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "DNA INCENTIVAZIONE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "DNAI",
+    "DT_INIZ_VALI": "01/11/2021",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1911",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "FEU Rilascio H36",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "FH36",
+    "DT_INIZ_VALI": "01/11/2021",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1911",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CONTROLLO GREEN PASS",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "GRCK",
+    "DT_INIZ_VALI": "01/01/2022",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1941",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Apertura Cliente Censimento",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "APCC",
+    "DT_INIZ_VALI": "01/11/2021",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1951",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Apertura Cliente Modifica",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "APCM",
+    "DT_INIZ_VALI": "01/11/2021",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1951",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Energia � Gas e Luce",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ENRG",
+    "DT_INIZ_VALI": "01/07/2021",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1911",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Vendita Sequenziale",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "VSEQ",
+    "DT_INIZ_VALI": "01/07/2021",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1911",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Inserimento genitore/tutore",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "INGT",
+    "DT_INIZ_VALI": "01/01/2022",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1961",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "PRENOTAZIONE SPEDIZIONE DECODER",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XOSD",
+    "DT_INIZ_VALI": "01/02/2022",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1941",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Richiesta Stampa Ric. Cliente",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RSRC",
+    "DT_INIZ_VALI": "01/01/2022",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1971",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Autoriz. Recupero Ric. Cliente",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ARCL",
+    "DT_INIZ_VALI": "01/01/2022",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1971",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Sessione RDS",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RDSX",
+    "DT_INIZ_VALI": "01/02/2022",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1981",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Scansione QR Code RDS",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RDSQ",
+    "DT_INIZ_VALI": "01/02/2022",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1981",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Operazione RDS",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RDSE",
+    "DT_INIZ_VALI": "01/02/2022",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1981",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Lanciatore NFEC in guscio",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "_NFE",
+    "DT_INIZ_VALI": "01/03/2022",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1971",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Lanciatore Scheda Cliente",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "_FSC",
+    "DT_INIZ_VALI": "01/03/2022",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1971",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Lanciatore Identificazione",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "_NFI",
+    "DT_INIZ_VALI": "01/03/2022",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1971",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Abilitazione prodotti in App",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "_ONB",
+    "DT_INIZ_VALI": "01/03/2022",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1971",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Securizzazione Cellulare",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "_SEC",
+    "DT_INIZ_VALI": "01/03/2022",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1971",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VERS. POSTAMAT IMPRESA E PMI IN CONTANTI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "VEYF",
+    "DT_INIZ_VALI": "01/04/2022",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1991",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VERSAMENTO CON DISTINTA CON CARTA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "VEYR",
+    "DT_INIZ_VALI": "01/04/2022",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1991",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BOXLESS DEPOSITO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XOBD",
+    "DT_INIZ_VALI": "01/05/2022",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1991",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BOXLESS GESTIONE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "XOBG",
+    "DT_INIZ_VALI": "01/05/2022",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1991",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Riepilogo Operazioni ODA",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RODA",
+    "DT_INIZ_VALI": "01/10/2021",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1941",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "NEGOZIAZIONE ASSEGNI ATM",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "NEGA",
+    "DT_INIZ_VALI": "01/06/2022",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "2011",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Versamento assegni ATM (BUSINESS)",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "VEAB",
+    "DT_INIZ_VALI": "01/06/2022",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "2011",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VERSAMENTO ASSEGNI ATM",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "VEAR",
+    "DT_INIZ_VALI": "01/06/2022",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "2011",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Postepay Evolution Business Vendita",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PEBV",
+    "DT_INIZ_VALI": "01/06/2022",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "2011",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Emissione Vita Demat",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "EBAX",
+    "DT_INIZ_VALI": "01/06/2022",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "2011",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Stampa atti Piatt. Notifiche",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PINO",
+    "DT_INIZ_VALI": "01/07/2022",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "2011",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Stampa Notifica",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PNAT",
+    "DT_INIZ_VALI": "01/07/2022",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "2011",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Stampa Avviso della Notifica",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PNAR",
+    "DT_INIZ_VALI": "01/07/2022",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "2011",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "EMISSIONE VAGLIA CIRCOLARE CARTA LIBRETTO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ECLC",
+    "DT_INIZ_VALI": "01/09/2022",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "2021",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "EMISSIONE VAGLIA CIRCOLARE LIBRETTO CARTACEO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ECLI",
+    "DT_INIZ_VALI": "01/09/2022",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "2021",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "EMISSIONE VAGLIA ORDINARIO CARTA LIBRETTO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "EOLC",
+    "DT_INIZ_VALI": "01/09/2022",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "2021",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "EMISSIONE VAGLIA ORDINARIO LIBRETTO CARTACEO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "EOLI",
+    "DT_INIZ_VALI": "01/09/2022",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "2021",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "LIBRETTI PRELEVAMENTO CON CARTA PER EMISSIONE VAGLIA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "LMPV",
+    "DT_INIZ_VALI": "01/09/2022",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "2021",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "LIBRETTI PRELEVAMENTO CON LIBRETTO PER PAGAMENTO VAGLIA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "LPRV",
+    "DT_INIZ_VALI": "01/09/2022",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "2021",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "EMISSIONE VAGLIA VELOCE CONTANTI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "EUCO",
+    "DT_INIZ_VALI": "01/09/2022",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "2021",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "EMISSIONE VAGLIA VELOCE C/C POSTAMAT",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "EUCC",
+    "DT_INIZ_VALI": "01/09/2022",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "2021",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "EMISSIONE VAGLIA VELOCE C/C SENZA CARTA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "EUCS",
+    "DT_INIZ_VALI": "01/09/2022",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "2021",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Certificato ObisM",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SCOM",
+    "DT_INIZ_VALI": "01/11/2022",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "2031",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "EMISSIONE VAGLIA VELOCE CARTA LIBRETTO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "EULC",
+    "DT_INIZ_VALI": "01/09/2022",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "2021",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "EMISSIONE VAGLIA VELOCE LIBRETTO CARTACEO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "EULI",
+    "DT_INIZ_VALI": "01/09/2022",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "2021",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INSERIMENTO ORDINE SUBENTRO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IOSU",
+    "DT_INIZ_VALI": "01/09/2022",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "2021",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Postepay Retail Vendita e Attivazione",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PRVA",
+    "DT_INIZ_VALI": "01/09/2022",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "2021",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Prelevamento carta libretto per Trasferimento",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PCTR",
+    "DT_INIZ_VALI": "01/09/2022",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "2021",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Prelevamento DR per Trasferimento",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PRTR",
+    "DT_INIZ_VALI": "01/09/2022",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "2021",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Versamento DR per Trasferimento",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "VETR",
+    "DT_INIZ_VALI": "01/09/2022",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "2021",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Versamento carta libretto per Trasferimento",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "VTRC",
+    "DT_INIZ_VALI": "01/09/2022",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "2021",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Certificato CU Pensionato",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SCCU",
+    "DT_INIZ_VALI": "01/11/2022",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "2031",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Certificato Cedolino Pensioni",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SCCP",
+    "DT_INIZ_VALI": "01/11/2022",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "2031",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Richiesta senza commissione",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IDPO",
+    "DT_INIZ_VALI": "01/03/2023",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ATTIVAZIONE CONNECT POSTVENDITA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ACPV",
+    "DT_INIZ_VALI": "01/12/2022",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "2041",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Trasferimento Libretto",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "TRDR",
+    "DT_INIZ_VALI": "01/12/2022",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "2041",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VENDITA MPOS UP",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "MPOS",
+    "DT_INIZ_VALI": "01/01/2023",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "2041",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Incassi PA Senza Avviso",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "INPA",
+    "DT_INIZ_VALI": "01/12/2022",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "2041",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VENDITA SIM",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IOVM",
+    "DT_INIZ_VALI": "01/12/2022",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Subentro MNP in postvendita",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IMPC",
+    "DT_INIZ_VALI": "01/12/2022",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Inserimento ordine MNP in postvendita",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IOMP",
+    "DT_INIZ_VALI": "01/02/2023",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "2021",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "TRAS LIB ORD CART-SMART CART",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "OCSC",
+    "DT_INIZ_VALI": "01/04/2023",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "2051",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "TRAS LIB ORD DEMA-SMART DEMA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ODSD",
+    "DT_INIZ_VALI": "01/04/2023",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "2051",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "TRAS LIB ORD CART-ORD DEMA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "OCOD",
+    "DT_INIZ_VALI": "01/04/2023",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "2051",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "TRAS LIB SMART CART-SMART DEMA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SCSD",
+    "DT_INIZ_VALI": "01/04/2023",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "2051",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "TRAS LIB ORD CART-SMART DEMA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "OCSD",
+    "DT_INIZ_VALI": "01/04/2023",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "2051",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "COMUNICAZIONI ANTIFRODE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "COAN",
+    "DT_INIZ_VALI": "01/03/2023",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "2061",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Postepay Voucher - Attivazione",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PVAT",
+    "DT_INIZ_VALI": "01/04/2023",
+    "DT_FINE_VALI": "22/01/2024",
+    "VERS_SOFT_INIZ": "2051",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Pagina di innesco PCG in FEU",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "_LAN",
+    "DT_INIZ_VALI": "01/03/2023",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "PRO UCRAINA ACCREDITO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "HFUA",
+    "DT_INIZ_VALI": "01/06/2023",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "PRO ALLUVIONE ROMAGNA ACCREDITO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "HFRA",
+    "DT_INIZ_VALI": "01/06/2023",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Ristampa Ric. in Emergenza",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "RREM",
+    "DT_INIZ_VALI": "01/06/2023",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "2071",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Ricerca evoluta",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "_REV",
+    "DT_INIZ_VALI": "01/05/2023",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "VENDITA SERVIZI FILATELICI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "VESF",
+    "DT_INIZ_VALI": "01/08/2023",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "2091",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "PAGAMENTO COMMISSIONE SUCCESSIONI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PCSU",
+    "DT_INIZ_VALI": "01/10/2023",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "2091",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "POLIZZE VERSAMENTI AGGIUNTIVI CASSA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "VEAA",
+    "DT_INIZ_VALI": "01/10/2023",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "2091",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "RICHIESTA PASSAPORTI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PSPT",
+    "DT_INIZ_VALI": "01/11/2023",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "2091",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Servizi Polis",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PLIS",
+    "DT_INIZ_VALI": "01/08/2023",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "2064",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Certificati Anagrafici ANPR",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ANPR",
+    "DT_INIZ_VALI": "01/08/2023",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "2064",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Gen pw Liquidaz Polizze Feu",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "GPUN",
+    "DT_INIZ_VALI": "01/01/2024",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CRUSCOTTO SUCCESSIONI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "CRSU",
+    "DT_INIZ_VALI": "01/10/2023",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "2091",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Postepay Borsa di Studio",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PVAT",
+    "DT_INIZ_VALI": "23/01/2024",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "2051",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Dematerializzazione ricevuta cliente",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "DRCL",
+    "DT_INIZ_VALI": "01/02/2024",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "2121",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INTEGRAZIONE TCR STANDALONE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "TCRS",
+    "DT_INIZ_VALI": "01/06/2024",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "2151",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INTEGRAZIONE TCR A CARRELLO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "TCRC",
+    "DT_INIZ_VALI": "01/06/2024",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "2151",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Sostituzione Carte prepagate in FEU",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "SCPF",
+    "DT_INIZ_VALI": "01/05/2024",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "PAGAMENTO COMMISSIONE SUCCESSIONI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PCSN",
+    "DT_INIZ_VALI": "01/06/2024",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "2151",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ASSOCIAZIONE BUONO RESIDENZA FISCALE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "ABRF",
+    "DT_INIZ_VALI": "01/01/1970",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "2161",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "EMISSIONE VAGLIA PROVV GIUDIZ",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "EVPG",
+    "DT_INIZ_VALI": "01/10/2024",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "2171",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ANNULLO VAGLIA DENUNCIA/CUA",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "AVPG",
+    "DT_INIZ_VALI": "01/10/2024",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "2171",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Recupero liq. successioni",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "_SLA",
+    "DT_INIZ_VALI": "01/10/2024",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "SUCCESSIONI ACCANTONAMENTI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PSAB",
+    "DT_INIZ_VALI": "01/11/2024",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "2181",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "FACILITAZIONE DIGITALE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "FADI",
+    "DT_INIZ_VALI": "01/02/2025",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "2171",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "SVUOTAMENTO NON RICIRCOLABILI IN EMERGENZA",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "TCRE",
+    "DT_INIZ_VALI": "01/01/2025",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "2191",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INVIO AUTOMATICO OPERATORE FINE TURNO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "TCRN",
+    "DT_INIZ_VALI": "01/01/2025",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "2191",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "CONTROLLI TCR IN CHIUSURA",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "CTCR",
+    "DT_INIZ_VALI": "01/01/2025",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "2191",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "GIROFONDI TRA RAPPORTI PP DR",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "GIPL",
+    "DT_INIZ_VALI": "01/03/2025",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "2211",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ATTIVAZIONE GIROFONDO RICORR",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "GFRA",
+    "DT_INIZ_VALI": "01/04/2025",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "2211",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "MODIF/DISAT GIROFONDO RICORR",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "GFRM",
+    "DT_INIZ_VALI": "01/04/2025",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "2211",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "ATTIV GIROFONDO ARROTONDAMENTO",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "GFAA",
+    "DT_INIZ_VALI": "01/04/2025",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "2211",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "MODIF/DISAT GIROFONDO ARROTOND",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "GFAM",
+    "DT_INIZ_VALI": "01/04/2025",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "2211",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "PRENOTAZIONE BUONI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PGRI",
+    "DT_INIZ_VALI": "01/04/2025",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "DISATTIVAZIONE PRENOTAZIONE BUONI",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "DGRI",
+    "DT_INIZ_VALI": "01/04/2025",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "1",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BONIFICO SEPA ESTERO ISTANTANEO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BISE",
+    "DT_INIZ_VALI": "01/04/2025",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "2221",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BONIFICO SEPA ESTERO ISTANTANEO DA POSTEPAY EVOLUTION",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BIPE",
+    "DT_INIZ_VALI": "01/04/2025",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "2221",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BONIFICO SEPA ITALIA ISTANTANEO DA POSTEPAY EVOLUTION",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BIPC",
+    "DT_INIZ_VALI": "01/04/2025",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "2221",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BONIFICO SEPA ITALIA ISTANTANEO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BISI",
+    "DT_INIZ_VALI": "01/04/2025",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "2221",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BONIFICO SEPA ISTANTANEO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BISP",
+    "DT_INIZ_VALI": "01/04/2025",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "2221",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BONIFICO SEPA ISTANTANEO DA POSTEPAY EVOLUTION",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PIPC",
+    "DT_INIZ_VALI": "01/04/2025",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "2221",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BONIFICO ISTANTANEO PER RISTRUTTURAZIONE EDILIZIA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BIRE",
+    "DT_INIZ_VALI": "01/04/2025",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "2221",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BONIFICO ISTANTANEO PER RISTRUTTURAZIONE EDILIZIA DA POSTEPAY",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BIRC",
+    "DT_INIZ_VALI": "01/04/2025",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "2221",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BONIFICO ISTANTANEO PER RISTRUTTURAZIONE EDILIZIA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PIRE",
+    "DT_INIZ_VALI": "01/04/2025",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "2221",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BONIFICO ISTANTANEO PER RISTRUTTURAZIONE EDILIZIA DA POSTEPAY",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PIRC",
+    "DT_INIZ_VALI": "01/04/2025",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "2221",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "TRASFERIMENTO DA DR A CONTO BANCARIO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "GITR",
+    "DT_INIZ_VALI": "01/05/2025",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "2231",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "Fase Unica Incassi",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "FUIN",
+    "DT_INIZ_VALI": "01/06/2025",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "2231",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INQUIRY BUONO A CEDOLA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BCIQ",
+    "DT_INIZ_VALI": "01/06/2025",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "2221",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INSERIM. BONIFICO SEPA ISTANTANEO PERMANENTE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BIPA",
+    "DT_INIZ_VALI": "01/06/2025",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "2231",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "INTEGRAZIONE TCR SOVVENZIONE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "TCRP",
+    "DT_INIZ_VALI": "01/07/2025",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "2231",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "QUADRATURA TCR",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "TCRQ",
+    "DT_INIZ_VALI": "01/07/2025",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "2231",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "GESTIONE PRENOTAZIONE CUP CALABRIA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "GPCC",
+    "DT_INIZ_VALI": "01/09/2025",
+    "DT_FINE_VALI": "31/12/9999",
+    "VERS_SOFT_INIZ": "2241",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "GIROFONDI TRA RAPPORTI DR MINORI CC",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "GMLC",
+    "DT_INIZ_VALI": "01/07/2025",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "2241",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "GIROFONDI TRA RAPPORTI DR MINORI DR",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "GMLL",
+    "DT_INIZ_VALI": "01/07/2025",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "2241",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "MASSIMALI BONIFICI E POSTAGIRO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "MBPO",
+    "DT_INIZ_VALI": "01/08/2025",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "2241",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BONIFICI ISTANTANEI PER PREVIDENZA COMPLEMENTARE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BICI",
+    "DT_INIZ_VALI": "01/07/2025",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "2241",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BONIFICI ISTANTANEI PER PREVIDENZA COMPLEMENTARE",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PCII",
+    "DT_INIZ_VALI": "01/07/2025",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "2241",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BONIFICI ISTANTANEI PER PREVIDENZA COMPLEMENTARE DA CARTA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BICC",
+    "DT_INIZ_VALI": "01/07/2025",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "2241",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BONIFICI ISTANTANEI PER PREVIDENZA COMPLEMENTARE DA CARTA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "PICC",
+    "DT_INIZ_VALI": "01/07/2025",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "2241",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BONIFICI ISTANTANEI TESORERIA CON ADD C/C",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BTIA",
+    "DT_INIZ_VALI": "01/07/2025",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "2241",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "BONIFICI ISTANTANEI TESORERIA CON ADDEBITO SU CARTA",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "BTIB",
+    "DT_INIZ_VALI": "01/07/2025",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "2241",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "TDA TEMPO REALE",
+    "DL_OGG": "NOCLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "CO03",
+    "DT_INIZ_VALI": "01/07/2025",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "2241",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "PAGAMENTO RINNOVO",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IDRN",
+    "DT_INIZ_VALI": "01/07/2025",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "2231",
+    "VERS_SOFT_FINE": "9999"
+  },
+  {
+    "DS_BREVE": "PASSAPORTO IPAC",
+    "DL_OGG": "CLI",
+    "CD_LING": "EUR",
+    "CD_OPE": "IPAP",
+    "DT_INIZ_VALI": "01/11/2025",
+    "DT_FINE_VALI": "31/12/2999",
+    "VERS_SOFT_INIZ": "2241",
+    "VERS_SOFT_FINE": "9999"
+  }
+];
