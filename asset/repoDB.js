@@ -1,6 +1,46 @@
 ﻿// asset/repoDB.js
 const repoDB = 
-[
+[  
+    {
+        "area":  "VER-LIB",
+        "componente":  "mssdp-ver-lib",
+        "gitlab":  "https://gitlab.alm.poste.it/SDP/MSSDP/ss/FOUNDATION/mssdp-ver-lib.git"
+    }, 
+    {
+        "area":  "MIX-LIB",
+        "componente":  "mssdp-mix-lib",
+        "gitlab":  "https://gitlab.alm.poste.it/SDP/MSSDP/ss/FOUNDATION/mssdp-mix-lib.git"
+    },
+    {
+        "area":  "ICT-LIB",
+        "componente":  "mssdp-ict-lib",
+        "gitlab":  "https://gitlab.alm.poste.it/SDP/MSSDP/ss/FOUNDATION/mssdp-ict-lib.git"
+    },
+    {
+        "area":  "PPRT",
+        "componente":  "it.poste.sdp.cns.prrt",
+        "gitlab":  "https://gitlab.alm.poste.it/SDP/LEGACY/cs/PPRT_CS.git"
+    },
+    {
+        "area":  "vendita-prodotti-filatelici",
+        "componente":  "",
+        "gitlab":  "https://gitlab.alm.poste.it/SDP/prodottiFilatelici/vendita-prodotti-filatelici.git"
+    },
+    {
+        "area":  "incassi",
+        "componente":  "",
+        "gitlab":  "https://gitlab.alm.poste.it/SDP/INCASSI/incassi.git"
+    },
+    {
+        "area":  "mbpo",
+        "componente":  "",
+        "gitlab":  "https://gitlab.alm.poste.it/SDP/BONIFICI/mbpo.git"
+    },
+    {
+        "area":  "bonifici-be",
+        "componente":  "",
+        "gitlab":  "https://gitlab.alm.poste.it/SDP/BONIFICI/bonifici-be.git"
+    },
     {
         "area":  "scheda-cliente-light",
         "componente":  "",

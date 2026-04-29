@@ -69,9 +69,9 @@
                         <br /><b>Stato:</b>
                         <div id="stato-filter-group" style="margin-bottom:10px;display:inline-block;">
                             <label><input type="checkbox" class="stato-filter" value="Nuova" checked> Nuova</label>
-                            <label><input type="checkbox" class="stato-filter" value="Da fixare" checked> Da fixare</label>
+                            <label><input type="checkbox" class="stato-filter" value="Pianificata" checked> Pianificata</label>
                             <label><input type="checkbox" class="stato-filter" value="Falso positivo" checked> Falso positivo</label>
-                            <label><input type="checkbox" class="stato-filter" value="Non in carico a SDP" checked> Non in carico a SDP</label>
+                            <label><input type="checkbox" class="stato-filter" value="Non in carico a NTT" checked> Non in carico a NTT</label>
                             <label><input type="checkbox" class="stato-filter" value="Risolta" checked> Risolta</label>
                         </div>
 
@@ -102,10 +102,9 @@
                 <!-- Nascondi l'input file -->
                 <input id="importexcel-input" type="file" accept=".xlsx" style="display:none" onchange="fireImportNewExcelButton()" />
                 <button class="primary" onclick="fireExportExcelButton();" title="Download excel"><i class="fa fa-download" aria-hidden="true"></i></button>
-                <button class="primary" onclick="document.getElementById('merge-input').click();" title="Merge segnalazioni"><i class="fa fa-window-restore" aria-hidden="true"></i></button>
+                <button class="primary" onclick="document.getElementById('merge-input').click();" title="Merge excel"><i class="fa fa-window-restore" aria-hidden="true"></i></button>
                 <input id="merge-input" type="file" accept=".xlsx" style="display:none" onchange="fireMergeExcelButton()" />
-                <button class="primary" onclick="fireGitLabButton();" title="Download sorgenti da GitLab"><i class="fa fa-gitlab" aria-hidden="true"></i></button>
-                <button class="primary" onclick="fireMDButton();" title="Calcola MD"><i class="fa fa-clock-o" aria-hidden="true"></i></button>
+                <button class="primary" onclick="fireMDButton();" title="Calcola MD"><i class="fa fa-calendar-o" aria-hidden="true"></i></button>
             </div>
             <br />
             <div id="div-issue"></div>
@@ -249,9 +248,9 @@
                                 Stato: <br />
                                 <select name="detail-stato" id="detail-stato">
                                     <option value="Nuova">Nuova</option>
-                                    <option value="Da fixare">Da fixare</option>
+                                    <option value="Pianificata">Pianificata</option>
                                     <option value="Falso positivo">Falso positivo</option>
-                                    <option value="Non in carico a SDP">Non in carico a SDP</option>
+                                    <option value="Non in carico a NTT">Non in carico a NTT</option>
                                     <option value="Risolta">Risolta</option>
                                 </select>
                                 Release di rientro:
@@ -315,9 +314,9 @@
                                 <select name="multiedit-stato" id="multiedit-stato">
                                     <option value="">Nessun valore</option>
                                     <option value="Nuova">Nuova</option>
-                                    <option value="Da fixare">Da fixare</option>
+                                    <option value="Pianificata">Pianificata</option>
                                     <option value="Falso positivo">Falso positivo</option>
-                                    <option value="Non in carico a SDP">Non in carico a SDP</option>
+                                    <option value="Non in carico a NTT">Non in carico a NTT</option>
                                     <option value="Risolta">Risolta</option>
                                 </select>
                                 Release di rientro:

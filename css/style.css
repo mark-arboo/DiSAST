@@ -193,7 +193,7 @@ tbody tr:nth-child(odd) {
     position: absolute;
     top: 100%; /* subito sotto l'anchor */
     left: 0;
-    min-width: 460px;
+    min-width: 470px;
     max-width: 90vw;
     background: var(--background-panel);
     color: var(--text-color);

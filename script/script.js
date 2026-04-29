@@ -1,7 +1,7 @@
 let arrayIssue = [];     // Array di tutte le segnalazioni caricate dei diversi files
 let arrayFiles = [];     // Array dei files caricati in fase di creazione nuovo DB
 let arrayHeader = ["File","ID Vulnerabilità","Titolo","Path","Severity","Stato","Release di rientro","GitLab","Branch/Tag","Fase","Note"];
-let arrayState = ["Nuova","Da fixare","Falso positivo","Non in carico a SDP", "Risolta"];
+let arrayState = ["Nuova","Pianificata","Falso positivo","Non in carico a NTT", "Risolta"];
 let arrayFilterTitle = [];
 let arrayFilterBranch = [];
 let arrayFilterTitleSelected = [];
@@ -272,7 +272,7 @@ function renderTable(array) {
         htmlTemp += `<td title="${obj.release}">${obj.release}</td>`;
         htmlTemp += `<td title="${obj.gitlab}">${obj.gitlab}</td>`;
         htmlTemp += `<td title="${obj.branch}">${obj.branch}</td>`;
-        htmlTemp += `<td title="${obj.fase}">${obj.fase}</td>`;
+        htmlTemp += `<td title="${(obj.hasOwnProperty("fase") ? obj.fase : "")}">${(obj.hasOwnProperty("fase") ? obj.fase : "")}</td>`;
         htmlTemp += `<td title="${obj["Note"]}">${obj.Note.length > 80 ? obj.Note.substring(0, 77)+"..." : obj.Note}</td>`;
   
         htmlTemp += '</tr>'
@@ -437,9 +437,9 @@ function searchIssue(render) {
                                             elemento.release.toLowerCase() === key ||
                                             elemento["Class.Method"].toLowerCase() === key ||
                                             elemento["Rule Description"].toLowerCase() === key ||
-                                            elemento.Note.toLowerCase() === key ||
+                                            (elemento.hasOwnProperty("Note") && typeof elemento.Note === 'string' && elemento.Note.toLowerCase() === key) ||
                                             elemento.SeverityLabel.toLowerCase() === key ||
-                                            elemento.fase.toLowerCase() === key ||
+                                            (elemento.hasOwnProperty("fase") && typeof elemento.fase === 'string' && elemento.fase.toLowerCase() === key) ||
                                             elemento["@VulnID"].toLowerCase() === key
                                         );
     } else {
@@ -450,9 +450,9 @@ function searchIssue(render) {
                                         elemento.release.toLowerCase().includes(key) ||
                                         elemento["Class.Method"].toLowerCase().includes(key) ||
                                         elemento["Rule Description"].toLowerCase().includes(key) ||
-                                        elemento.Note.toLowerCase().includes(key) ||
+                                        (elemento.hasOwnProperty("Note") && typeof elemento.Note === 'string' && elemento.Note.toLowerCase().includes(key)) ||
                                         elemento.SeverityLabel.toLowerCase().includes(key) ||
-                                        elemento.fase.toLowerCase().includes(key) ||
+                                        (elemento.hasOwnProperty("fase") && typeof elemento.fase === 'string' && elemento.fase.toLowerCase().includes(key)) ||
                                         elemento["@VulnID"].toLowerCase().includes(key)
                                     );
     }
@@ -1060,45 +1060,6 @@ function fireDeselectAllHeaderfilters() {
     // Deseleziona tutti i checkbox nei filtri di header
     const checkboxes = document.querySelectorAll('.header-filter-checkbox');
     checkboxes.forEach(checkbox => checkbox.checked = false);
-}
-
-function fireGitLabButton() {
-    // Esegue una distinct sul campo gitlab di arrayIssue e crea un file da scaricare avente 
-    // su ogni riga il valore distinti di gitlab e del branch, separando i 2 campi da una virgola
-
-    let arrayChecked = arrayIssue.filter(elemento => elemento.checked === true);
-    if (arrayChecked.length === 0) {
-        showWarn("Nessuna segnalazione selezionata");
-        return;
-    }
-
-    const gitlabSet = new Set();
-    arrayChecked.forEach(issue => {
-        if (issue.gitlab && issue.gitlab.trim() !== "") {
-            const gitlabValue = issue.gitlab.trim();
-            const branchValue = issue.branch ? issue.branch.trim() : "";
-            gitlabSet.add(`${gitlabValue},${branchValue}`);
-        }
-    });
-
-    // Per il download oltre a scaricare il file config.csv bisogna scaricare anche lo script
-    // downloadProject.vbs che si trova nella cartella script
-
-    const gitlabArray = Array.from(gitlabSet);
-    const blob = new Blob([gitlabArray.join('\n')], { type: 'text/csv' });
-    const link = document.createElement('a');
-    link.href = URL.createObjectURL(blob);
-    link.download = 'config.csv';
-    link.click();
-    URL.revokeObjectURL(link.href);
-
-    // Download diretto del file VBS
-    const vbsLink = document.createElement('a');
-    vbsLink.href = 'asset/downloadProject.vbs';
-    vbsLink.download = 'downloadProject.vbs';
-    vbsLink.target = '_blank';
-    vbsLink.click();
-    URL.revokeObjectURL(vbsLink.href);
 }
 
 
