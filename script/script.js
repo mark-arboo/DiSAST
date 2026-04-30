@@ -330,9 +330,9 @@ function countIssue(array) {
     // conta la severity
     for (let i = 0; i < array.length; i++) {
         const obj = array[i];
-        if (obj.status   == 'Not An Issue') continue;
+        if (obj.status == 'Not An Issue') continue;
 
-        if (obj.severity     == 1) {
+        if (obj.severity == 1) {
             critical++;
         } else if (obj.severity == 2) {
             high++;
