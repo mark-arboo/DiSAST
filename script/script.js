@@ -117,7 +117,9 @@ function mergeExcel(file) {
             return;
         }
 
-        // Effettua il merge con arrayIssue
+        // Effettua il merge con arrayIssue tramite il campo ID (generato con la funzione generateID) e aggiornando i campi Note, stato, release, gitlab, branch, fase
+        // L'elenco delle segnalazioni modificate tramite ID deve essere inserito in un arrayId
+        const arrayId = [];
         for (let i = 0; i < arrayIssueTemp.length; i++) {
             
             // Prende solo le issue confirmed
@@ -131,7 +133,49 @@ function mergeExcel(file) {
 
             if (index !== -1) {
                 // Se trovato, unisci i campi: Note, stato, release, gitlab, branch, fase 
-                arrayIssue[index].note = arrayIssueTemp[i].note;
+                arrayIssue[index].note = arrayIssueTemp[i].note + ". Merged by ID from file: " + file.name;
+                if (arrayIssueTemp[i].hasOwnProperty("release")) arrayIssue[index].release = arrayIssueTemp[i].release;
+                if (arrayIssueTemp[i].hasOwnProperty("gitlab")) arrayIssue[index].gitlab = arrayIssueTemp[i].gitlab;
+                if (arrayIssueTemp[i].hasOwnProperty("branch")) arrayIssue[index].branch = arrayIssueTemp[i].branch;
+                if (arrayIssueTemp[i].hasOwnProperty("fase")) arrayIssue[index].fase = arrayIssueTemp[i].fase;
+                
+                arrayId.push(arrayIssueTemp[i].ID);
+
+                // Verifica se lo stato è tra i valori consentiti
+                if (arrayState.includes(arrayIssueTemp[i].stato)) {
+                    arrayIssue[index].stato = arrayIssueTemp[i].stato;
+                } else {
+                    showAlert("Stato non valido per VulnID " + arrayIssueTemp[i].vulnID + ". Ripetere l'operazione di merge.");
+                    return; 
+                }
+            } 
+        }
+
+        // Effettua il merge con arrayIssue tramite i campi: area, path, line, classMethod, ruleDescription e aggiornando i campi Note, stato, release, gitlab, branch, fase
+        // esclude le issue che hanno l'ID contenuto in arrayId
+        const target = 'src';
+        for (let i = 0; i < arrayIssueTemp.length; i++) {
+            // Prende solo le issue confirmed
+            if (arrayIssueTemp[i].status == excludeStatus) {
+                arrayIssueTemp.splice(i, 1);
+                i--;
+                continue;
+            };
+            
+            // trova l'elemento in arrayIssue che ha i campi area, path, line, classMethod, ruleDescription uguali
+            const index = arrayIssue.findIndex(obj => obj["area"].trim().toLowerCase() === arrayIssueTemp[i].area.trim().toLowerCase() &&
+                                                        obj["path"].trim().toLowerCase().substring(obj["path"].trim().toLowerCase().indexOf(target), obj["path"].trim().toLowerCase().length) === arrayIssueTemp[i].path.trim().toLowerCase().substring(arrayIssueTemp[i].path.trim().toLowerCase().indexOf(target), arrayIssueTemp[i].path.trim().toLowerCase().length) &&            
+                                                        obj["line"] === arrayIssueTemp[i].line &&
+                                                        obj["classMethod"].trim().toLowerCase() === arrayIssueTemp[i].classMethod.trim().toLowerCase() &&
+                                                        obj["ruleDescription"].trim().toLowerCase() === arrayIssueTemp[i].ruleDescription.trim().toLowerCase());
+                                                        
+            if (index !== -1) {
+
+                // Esclude le issue che hanno l'ID contenuto in arrayId
+                if (arrayId.includes(arrayIssue[index].ID)) continue;
+                    
+                // Se trovato, unisci i campi: Note, stato, release, gitlab, branch, fase 
+                arrayIssue[index].note = arrayIssueTemp[i].note + ". Merged by fields area, path, line, classMethod, ruleDescription from file: " + file.name;
                 if (arrayIssueTemp[i].hasOwnProperty("release")) arrayIssue[index].release = arrayIssueTemp[i].release;
                 if (arrayIssueTemp[i].hasOwnProperty("gitlab")) arrayIssue[index].gitlab = arrayIssueTemp[i].gitlab;
                 if (arrayIssueTemp[i].hasOwnProperty("branch")) arrayIssue[index].branch = arrayIssueTemp[i].branch;
@@ -144,9 +188,8 @@ function mergeExcel(file) {
                     showAlert("Stato non valido per VulnID " + arrayIssueTemp[i].vulnID + ". Ripetere l'operazione di merge.");
                     return; 
                 }
-
-            } 
-
+            }   
+        
         }
  
         // Render la tabella
