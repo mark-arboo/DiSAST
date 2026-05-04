@@ -20,8 +20,24 @@ let medium = 0;
 let low = 0;
 let information = 0;
 
-const requiredColumns = ["@VulnID", "Rule Description", "Severity", "Path", "Class.Method", "#Line", "Hash","Status", "Note"];
+const requiredColumns = ["vulnID", "ruleDescription", "severity", "path", "classMethod", "line", "hash","status", "note"];
 
+const columnMap = {
+    "@VulnID": "vulnID",
+    "Rule Description": "ruleDescription", 
+    "Class.Method": "classMethod",
+    "#Line": "line",
+    "CWE ID": "cweID",
+    "Severity": "severity",
+    "SeverityLabel": "severityLabel",
+    "Path": "path",
+    "Hash": "hash",
+    "Status": "status",
+    "Note": "note",
+    "Area": "area",
+    "Componente": "componente",
+    // ... altri mapping
+};
 
 
 function load() {
@@ -84,6 +100,15 @@ function mergeExcel(file) {
         
         // Converte in JSON
         const arrayIssueTemp = XLSX.utils.sheet_to_json(worksheet, { defval: "", header: 0 });
+        // Rimappa le proprietà
+        arrayIssueTemp.forEach(row => {
+            Object.keys(columnMap).forEach(oldKey => {
+                if (row.hasOwnProperty(oldKey)) {
+                    row[columnMap[oldKey]] = row[oldKey];
+                    delete row[oldKey];
+                }
+            });
+        });
 
         // verifica che ci siano le colonne obbligatorie
         const missingColumns = requiredColumns.filter(col => !arrayIssueTemp[0].hasOwnProperty(col));
@@ -92,11 +117,13 @@ function mergeExcel(file) {
             return;
         }
 
-        // Effettua il merge con arrayIssue
+        // Effettua il merge con arrayIssue tramite il campo ID (generato con la funzione generateID) e aggiornando i campi Note, stato, release, gitlab, branch, fase
+        // L'elenco delle segnalazioni modificate tramite ID deve essere inserito in un arrayId
+        const arrayId = [];
         for (let i = 0; i < arrayIssueTemp.length; i++) {
             
             // Prende solo le issue confirmed
-            if (arrayIssueTemp[i].Status == excludeStatus) {
+            if (arrayIssueTemp[i].status == excludeStatus) {
                 arrayIssueTemp.splice(i, 1);
                 i--;
                 continue;
@@ -106,7 +133,49 @@ function mergeExcel(file) {
 
             if (index !== -1) {
                 // Se trovato, unisci i campi: Note, stato, release, gitlab, branch, fase 
-                arrayIssue[index].Note = arrayIssueTemp[i].Note;
+                arrayIssue[index].note = arrayIssueTemp[i].note + ". Merged by ID from file: " + file.name;
+                if (arrayIssueTemp[i].hasOwnProperty("release")) arrayIssue[index].release = arrayIssueTemp[i].release;
+                if (arrayIssueTemp[i].hasOwnProperty("gitlab")) arrayIssue[index].gitlab = arrayIssueTemp[i].gitlab;
+                if (arrayIssueTemp[i].hasOwnProperty("branch")) arrayIssue[index].branch = arrayIssueTemp[i].branch;
+                if (arrayIssueTemp[i].hasOwnProperty("fase")) arrayIssue[index].fase = arrayIssueTemp[i].fase;
+                
+                arrayId.push(arrayIssueTemp[i].ID);
+
+                // Verifica se lo stato è tra i valori consentiti
+                if (arrayState.includes(arrayIssueTemp[i].stato)) {
+                    arrayIssue[index].stato = arrayIssueTemp[i].stato;
+                } else {
+                    showAlert("Stato non valido per VulnID " + arrayIssueTemp[i].vulnID + ". Ripetere l'operazione di merge.");
+                    return; 
+                }
+            } 
+        }
+
+        // Effettua il merge con arrayIssue tramite i campi: area, path, line, classMethod, ruleDescription e aggiornando i campi Note, stato, release, gitlab, branch, fase
+        // esclude le issue che hanno l'ID contenuto in arrayId
+        const target = 'src';
+        for (let i = 0; i < arrayIssueTemp.length; i++) {
+            // Prende solo le issue confirmed
+            if (arrayIssueTemp[i].status == excludeStatus) {
+                arrayIssueTemp.splice(i, 1);
+                i--;
+                continue;
+            };
+            
+            // trova l'elemento in arrayIssue che ha i campi area, path, line, classMethod, ruleDescription uguali
+            const index = arrayIssue.findIndex(obj => obj["area"].trim().toLowerCase() === arrayIssueTemp[i].area.trim().toLowerCase() &&
+                                                        obj["path"].trim().toLowerCase().substring(obj["path"].trim().toLowerCase().indexOf(target), obj["path"].trim().toLowerCase().length) === arrayIssueTemp[i].path.trim().toLowerCase().substring(arrayIssueTemp[i].path.trim().toLowerCase().indexOf(target), arrayIssueTemp[i].path.trim().toLowerCase().length) &&            
+                                                        obj["line"] === arrayIssueTemp[i].line &&
+                                                        obj["classMethod"].trim().toLowerCase() === arrayIssueTemp[i].classMethod.trim().toLowerCase() &&
+                                                        obj["ruleDescription"].trim().toLowerCase() === arrayIssueTemp[i].ruleDescription.trim().toLowerCase());
+                                                        
+            if (index !== -1) {
+
+                // Esclude le issue che hanno l'ID contenuto in arrayId
+                if (arrayId.includes(arrayIssue[index].ID)) continue;
+                    
+                // Se trovato, unisci i campi: Note, stato, release, gitlab, branch, fase 
+                arrayIssue[index].note = arrayIssueTemp[i].note + ". Merged by fields area, path, line, classMethod, ruleDescription from file: " + file.name;
                 if (arrayIssueTemp[i].hasOwnProperty("release")) arrayIssue[index].release = arrayIssueTemp[i].release;
                 if (arrayIssueTemp[i].hasOwnProperty("gitlab")) arrayIssue[index].gitlab = arrayIssueTemp[i].gitlab;
                 if (arrayIssueTemp[i].hasOwnProperty("branch")) arrayIssue[index].branch = arrayIssueTemp[i].branch;
@@ -116,12 +185,11 @@ function mergeExcel(file) {
                 if (arrayState.includes(arrayIssueTemp[i].stato)) {
                     arrayIssue[index].stato = arrayIssueTemp[i].stato;
                 } else {
-                    showAlert("Stato non valido per VulnID " + arrayIssueTemp[i]["@VulnID"] + ". Ripetere l'operazione di merge.");
+                    showAlert("Stato non valido per VulnID " + arrayIssueTemp[i].vulnID + ". Ripetere l'operazione di merge.");
                     return; 
                 }
-
-            } 
-
+            }   
+        
         }
  
         // Render la tabella
@@ -148,6 +216,17 @@ function parseExcel(file) {
         
         // Converte in JSON
         const arrayIssueTemp = XLSX.utils.sheet_to_json(worksheet, { defval: "", header: 0 });
+        
+        // Rimappa le proprietà
+        arrayIssueTemp.forEach(row => {
+            Object.keys(columnMap).forEach(oldKey => {
+                if (row.hasOwnProperty(oldKey)) {
+                    row[columnMap[oldKey]] = row[oldKey];
+                    delete row[oldKey];
+                }
+            });
+        });
+
 
         // verifica che ci siano le colonne obbligatorie
         const missingColumns = requiredColumns.filter(col => !arrayIssueTemp[0].hasOwnProperty(col));
@@ -160,7 +239,7 @@ function parseExcel(file) {
         for (let i = 0; i < arrayIssueTemp.length; i++) {
             
             // Prende solo le issue confirmed
-            if (arrayIssueTemp[i].Status == excludeStatus) {
+            if (arrayIssueTemp[i].status == excludeStatus) {
                 arrayIssueTemp.splice(i, 1);
                 i--;
                 continue;
@@ -169,24 +248,24 @@ function parseExcel(file) {
             arrayIssueTemp[i].file = file.name;
 
             // Imposta il testo della severity
-            if (arrayIssueTemp[i].Severity == 1) {
-               arrayIssueTemp[i].SeverityLabel = "Critical";
-            } else if (arrayIssueTemp[i].Severity == 2) {
-               arrayIssueTemp[i].SeverityLabel = "High";
-            } else if (arrayIssueTemp[i].Severity == 3) {
-               arrayIssueTemp[i].SeverityLabel = "Medium";
-            } else if (arrayIssueTemp[i].Severity == 4) {
-               arrayIssueTemp[i].SeverityLabel = "Low";
-            } else if (arrayIssueTemp[i].Severity == 5) {
-               arrayIssueTemp[i].SeverityLabel = "Information";
+            if (arrayIssueTemp[i].severity == 1) {
+               arrayIssueTemp[i].severityLabel = "Critical";
+            } else if (arrayIssueTemp[i].severity == 2) {
+               arrayIssueTemp[i].severityLabel = "High";
+            } else if (arrayIssueTemp[i].severity == 3) {
+               arrayIssueTemp[i].severityLabel = "Medium";
+            } else if (arrayIssueTemp[i].severity == 4) {
+               arrayIssueTemp[i].severityLabel = "Low";
+            } else if (arrayIssueTemp[i].severity == 5) {
+               arrayIssueTemp[i].severityLabel = "Information";
             }
 
             if (!arrayIssueTemp[i].hasOwnProperty("release")) arrayIssueTemp[i].release = "";
             if (!arrayIssueTemp[i].hasOwnProperty("branch")) arrayIssueTemp[i].branch = "";
             if (!arrayIssueTemp[i].hasOwnProperty("stato")) arrayIssueTemp[i].stato = "Nuova";
             if (!arrayIssueTemp[i].hasOwnProperty("ID")) arrayIssueTemp[i].ID = generateID(arrayIssueTemp[i]);
-            if (!arrayIssueTemp[i].hasOwnProperty("gitlab")) arrayIssueTemp[i].gitlab = getGitLabValue(arrayIssueTemp[i].Area, arrayIssueTemp[i].Componente);
-            if (!arrayIssueTemp[i].hasOwnProperty("fase")) arrayIssueTemp[i].fase = getFaseValue(arrayIssueTemp[i].Componente);
+            if (!arrayIssueTemp[i].hasOwnProperty("gitlab")) arrayIssueTemp[i].gitlab = getGitLabValue(arrayIssueTemp[i].area, arrayIssueTemp[i].componente);
+            if (!arrayIssueTemp[i].hasOwnProperty("fase")) arrayIssueTemp[i].fase = getFaseValue(arrayIssueTemp[i].componente);
 
             arrayIssueTemp[i].checked = false;
         }
@@ -246,26 +325,26 @@ function renderTable(array) {
 
         htmlTemp += `<td><input type="checkbox" onclick="checkIssueById('${generateID(obj)}', this.checked)" id="${generateID(obj)}" name="${generateID(obj)}" value="true" ${obj.checked === true ? "checked" : ""}></td>`;
         htmlTemp += `<td title="${obj.file}">${obj.file}</td>`;
-        htmlTemp += `<td title="${obj["@VulnID"]}">${obj["@VulnID"]}</td>`;
-        let title = `${obj["Rule Description"].length > 50 ? obj["Rule Description"].substring(0, 47).replace(/</g, "&lt;").replace(/>/g, "&gt;")+"..." : obj["Rule Description"].replace(/</g, "&lt;").replace(/>/g, "&gt;")}`;
-        htmlTemp += `<td title="${obj["Rule Description"]}"><a target="_blank" class="cwe" href='https://cwe.mitre.org/data/definitions/${obj["CWE ID"]}.html'>${title} </a></td>`;
-        htmlTemp += `<td title="${obj["Path"]}">${obj.Path.length > 80 ? obj.Path.substring(0, 77)+"..." : obj.Path}</td>`;
+        htmlTemp += `<td title="${obj.vulnID}">${obj.vulnID}</td>`;
+        let title = `${obj.ruleDescription.length > 50 ? obj.ruleDescription.substring(0, 47).replace(/</g, "&lt;").replace(/>/g, "&gt;")+"..." : obj.ruleDescription.replace(/</g, "&lt;").replace(/>/g, "&gt;")}`;
+        htmlTemp += `<td title="${obj.ruleDescription}"><a target="_blank" class="cwe" href='https://cwe.mitre.org/data/definitions/${obj.cweID}.html'>${title} </a></td>`;
+        htmlTemp += `<td title="${obj.path}">${obj.path.length > 80 ? obj.path.substring(0, 77)+"..." : obj.path}</td>`;
 
-        if (obj.Severity == 1) {
-            //htmlTemp += `<td style="color: #f44336;font-weight: bold">${obj.SeverityLabel}</td>`;
-            htmlTemp += `<td style="font-size: 16px;color: #f44336;font-weight: bold"><i class="fa fa-bug" aria-hidden="true" title="${obj.SeverityLabel}"></i></td>`;
-        } else if (obj.Severity == 2) {
-            //htmlTemp += `<td style="color: #ff9800;font-weight: bold">${obj.SeverityLabel}</td>`;
-            htmlTemp += `<td style="font-size: 16px;color: #ff9800;font-weight: bold"><i class="fa fa-bug" aria-hidden="true" title="${obj.SeverityLabel}"></i></td>`;
-        } else if (obj.Severity == 3) {
-            //htmlTemp += `<td style="color: #fccf05;font-weight: bold">${obj.SeverityLabel}</td>`;
-            htmlTemp += `<td style="font-size: 16px;color: #fccf05;font-weight: bold"><i class="fa fa-bug" aria-hidden="true" title="${obj.SeverityLabel}"></i></td>`;
-        } else if (obj.Severity == 4) {
-            //htmlTemp += `<td style="color: #36af1d;font-weight: bold">${obj.SeverityLabel}</td>`;
-            htmlTemp += `<td style="font-size: 16px;color: #36af1d;font-weight: bold"><i class="fa fa-bug" aria-hidden="true" title="${obj.SeverityLabel}"></i></td>`;
-        } else if (obj.Severity == 5) {
-            //htmlTemp += `<td style="color: #2196F3;font-weight: bold">${obj.SeverityLabel}</td>`;
-            htmlTemp += `<td style="font-size: 16px;color: #2196F3;font-weight: bold"><i class="fa fa-bug" aria-hidden="true" title="${obj.SeverityLabel}"></i></td>`;
+        if (obj.severity == 1) {
+            //htmlTemp += `<td style="color: #f44336;font-weight: bold">${obj.severityLabel}</td>`;
+            htmlTemp += `<td style="font-size: 16px;color: #f44336;font-weight: bold"><i class="fa fa-bug" aria-hidden="true" title="${obj.severityLabel}"></i></td>`;
+        } else if (obj.severity == 2) {
+            //htmlTemp += `<td style="color: #ff9800;font-weight: bold">${obj.severityLabel}</td>`;
+            htmlTemp += `<td style="font-size: 16px;color: #ff9800;font-weight: bold"><i class="fa fa-bug" aria-hidden="true" title="${obj.severityLabel}"></i></td>`;
+        } else if (obj.severity == 3) {
+            //htmlTemp += `<td style="color: #fccf05;font-weight: bold">${obj.severityLabel}</td>`;
+            htmlTemp += `<td style="font-size: 16px;color: #fccf05;font-weight: bold"><i class="fa fa-bug" aria-hidden="true" title="${obj.severityLabel}"></i></td>`;
+        } else if (obj.severity == 4) {
+            //htmlTemp += `<td style="color: #36af1d;font-weight: bold">${obj.severityLabel}</td>`;
+            htmlTemp += `<td style="font-size: 16px;color: #36af1d;font-weight: bold"><i class="fa fa-bug" aria-hidden="true" title="${obj.severityLabel}"></i></td>`;
+        } else if (obj.severity == 5) {
+            //htmlTemp += `<td style="color: #2196F3;font-weight: bold">${obj.severityLabel}</td>`;
+            htmlTemp += `<td style="font-size: 16px;color: #2196F3;font-weight: bold"><i class="fa fa-bug" aria-hidden="true" title="${obj.severityLabel}"></i></td>`;
         }
         
         htmlTemp += `<td title="${obj.stato}">${obj.stato}</td>`;
@@ -273,7 +352,7 @@ function renderTable(array) {
         htmlTemp += `<td title="${obj.gitlab}">${obj.gitlab}</td>`;
         htmlTemp += `<td title="${obj.branch}">${obj.branch}</td>`;
         htmlTemp += `<td title="${(obj.hasOwnProperty("fase") ? obj.fase : "")}">${(obj.hasOwnProperty("fase") ? obj.fase : "")}</td>`;
-        htmlTemp += `<td title="${obj["Note"]}">${obj.Note.length > 80 ? obj.Note.substring(0, 77)+"..." : obj.Note}</td>`;
+        htmlTemp += `<td title="${obj.note}">${obj.note.length > 80 ? obj.note.substring(0, 77)+"..." : obj.note}</td>`;
   
         htmlTemp += '</tr>'
         html += htmlTemp;
@@ -294,17 +373,17 @@ function countIssue(array) {
     // conta la severity
     for (let i = 0; i < array.length; i++) {
         const obj = array[i];
-        if (obj.Status == 'Not An Issue') continue;
+        if (obj.status == 'Not An Issue') continue;
 
-        if (obj.Severity == 1) {
+        if (obj.severity == 1) {
             critical++;
-        } else if (obj.Severity == 2) {
+        } else if (obj.severity == 2) {
             high++;
-        } else if (obj.Severity == 3) {
+        } else if (obj.severity == 3) {
             medium++;
-        } else if (obj.Severity == 4) {
+        } else if (obj.severity == 4) {
             low++;
-        } else if (obj.Severity == 5) {
+        } else if (obj.severity == 5) {
             information++;
         }
     }
@@ -357,7 +436,7 @@ function fireFilterButton() {
 
 function setTableHeaderFilter(array) {
     // valorizza l'array arrayFilterTitle facendo una distinct sul campo Rule Description sul parametro array e ordinando i valori 
-    arrayFilterTitle = [...new Set(array.map(item => item["Rule Description"].replace(/</g, "&lt;").replace(/>/g, "&gt;")))].sort();
+    arrayFilterTitle = [...new Set(array.map(item => item.ruleDescription.replace(/</g, "&lt;").replace(/>/g, "&gt;")))].sort();
     // valorizza l'array arrayFilterBranch facendo una distinct sul campo Branch/Tag sul parametro array
     arrayFilterBranch = [...new Set(array.map(item => item.branch))].sort();
 }
@@ -398,7 +477,7 @@ function searchIssue(render) {
     const checkedSeverities = Array.from(document.querySelectorAll('.severity-filter:checked')).map(cb => cb.value);
     // Applica il filtro severity
     if (checkedSeverities.length > 0 && checkedSeverities.length <= 3) {
-        filtered = filtered.filter(issue => checkedSeverities.includes(issue.SeverityLabel));
+        filtered = filtered.filter(issue => checkedSeverities.includes(issue.severityLabel));
     } 
 
     if (key == "") {
@@ -407,7 +486,7 @@ function searchIssue(render) {
 
             // filtra sulla base dei filtri di header
             if (arrayFilterTitleSelected.length > 0) {
-                filtered = filtered.filter(issue => arrayFilterTitleSelected.includes(issue["Rule Description"].replace(/</g, "&lt;").replace(/>/g, "&gt;")));
+                filtered = filtered.filter(issue => arrayFilterTitleSelected.includes(issue.ruleDescription.replace(/</g, "&lt;").replace(/>/g, "&gt;")));
             }   
             if (arrayFilterBranchSelected.length > 0) {
                 filtered = filtered.filter(issue => arrayFilterBranchSelected.includes(issue.branch));
@@ -418,7 +497,7 @@ function searchIssue(render) {
         } else {
             // filtra sulla base dei filtri di header
             if (arrayFilterTitleSelected.length > 0) {
-                filtered = filtered.filter(issue => arrayFilterTitleSelected.includes(issue["Rule Description"].replace(/</g, "&lt;").replace(/>/g, "&gt;")));
+                filtered = filtered.filter(issue => arrayFilterTitleSelected.includes(issue.ruleDescription.replace(/</g, "&lt;").replace(/>/g, "&gt;")));
             }   
             if (arrayFilterBranchSelected.length > 0) {
                 filtered = filtered.filter(issue => arrayFilterBranchSelected.includes(issue.branch));
@@ -432,28 +511,28 @@ function searchIssue(render) {
     if (wholeword) {
         // Filtra solo le corrispondenze esatte
         arrayfiltered = filtered.filter(elemento => elemento.file.toLowerCase() === key ||
-                                            elemento.Path.toLowerCase() === key ||
+                                            elemento.path.toLowerCase() === key ||
                                             elemento.stato.toLowerCase() === key ||
                                             elemento.release.toLowerCase() === key ||
-                                            elemento["Class.Method"].toLowerCase() === key ||
-                                            elemento["Rule Description"].toLowerCase() === key ||
-                                            (elemento.hasOwnProperty("Note") && typeof elemento.Note === 'string' && elemento.Note.toLowerCase() === key) ||
-                                            elemento.SeverityLabel.toLowerCase() === key ||
+                                            elemento.classMethod.toLowerCase() === key ||
+                                            elemento.ruleDescription.toLowerCase() === key ||
+                                            (elemento.hasOwnProperty("note") && typeof elemento.note === 'string' && elemento.note.toLowerCase() === key) ||
+                                            elemento.severityLabel.toLowerCase() === key ||
                                             (elemento.hasOwnProperty("fase") && typeof elemento.fase === 'string' && elemento.fase.toLowerCase() === key) ||
-                                            elemento["@VulnID"].toLowerCase() === key
+                                            elemento.vulnID.toLowerCase() === key
                                         );
     } else {
         key = key.trim();
         arrayfiltered = filtered.filter(elemento => elemento.file.toLowerCase().includes(key) ||
-                                        elemento.Path.toLowerCase().includes(key) ||
+                                        elemento.path.toLowerCase().includes(key) ||
                                         elemento.stato.toLowerCase().includes(key) ||
                                         elemento.release.toLowerCase().includes(key) ||
-                                        elemento["Class.Method"].toLowerCase().includes(key) ||
-                                        elemento["Rule Description"].toLowerCase().includes(key) ||
-                                        (elemento.hasOwnProperty("Note") && typeof elemento.Note === 'string' && elemento.Note.toLowerCase().includes(key)) ||
-                                        elemento.SeverityLabel.toLowerCase().includes(key) ||
+                                        elemento.classMethod.toLowerCase().includes(key) ||
+                                        elemento.ruleDescription.toLowerCase().includes(key) ||
+                                        (elemento.hasOwnProperty("note") && typeof elemento.note === 'string' && elemento.note.toLowerCase().includes(key)) ||
+                                        elemento.severityLabel.toLowerCase().includes(key) ||
                                         (elemento.hasOwnProperty("fase") && typeof elemento.fase === 'string' && elemento.fase.toLowerCase().includes(key)) ||
-                                        elemento["@VulnID"].toLowerCase().includes(key)
+                                        elemento.vulnID.toLowerCase().includes(key)
                                     );
     }
 
@@ -461,7 +540,7 @@ function searchIssue(render) {
         setTableHeaderFilter(arrayfiltered);
         // filtra sulla base dei filtri di header
         if (arrayFilterTitleSelected.length > 0) {
-            arrayfiltered = arrayfiltered.filter(issue => arrayFilterTitleSelected.includes(issue["Rule Description"].replace(/</g, "&lt;").replace(/>/g, "&gt;")));
+            arrayfiltered = arrayfiltered.filter(issue => arrayFilterTitleSelected.includes(issue.ruleDescription.replace(/</g, "&lt;").replace(/>/g, "&gt;")));
         }   
         if (arrayFilterBranchSelected.length > 0) {
             arrayfiltered = arrayfiltered.filter(issue => arrayFilterBranchSelected.includes(issue.branch));
@@ -471,7 +550,7 @@ function searchIssue(render) {
         return;
     } else {
         if (arrayFilterTitleSelected.length > 0) {
-            arrayfiltered = arrayfiltered.filter(issue => arrayFilterTitleSelected.includes(issue["Rule Description"].replace(/</g, "&lt;").replace(/>/g, "&gt;")));
+            arrayfiltered = arrayfiltered.filter(issue => arrayFilterTitleSelected.includes(issue.ruleDescription.replace(/</g, "&lt;").replace(/>/g, "&gt;")));
         }   
         if (arrayFilterBranchSelected.length > 0) {
             arrayfiltered = arrayfiltered.filter(issue => arrayFilterBranchSelected.includes(issue.branch));
@@ -590,16 +669,42 @@ function fireExportExcelButton() {
     // Scorre l'array e rimuove le proprieta' non volute
     selectedIssues.forEach(issue => {
         delete issue.checked;
-        delete issue.SeverityLabel;
+        delete issue.severityLabel;
         delete issue.ID;
     });
+
+
+    // Mappa da campo interno a nome Excel
+    const exportColumnMap = {
+        "vulnID": "@VulnID",
+        "ruleDescription": "Rule Description",
+        "classMethod": "Class.Method",
+        "line": "#Line",
+        "cweID": "CWE ID",
+        "severity": "Severity",
+        "severityLabel": "SeverityLabel",
+        "path": "Path",
+        "hash": "Hash",
+        "status": "Status",
+        "note": "Note",
+        "area": "Area",
+        "componente": "Componente",
+        // ... altri mapping
+    };
+
+    const remappedData = selectedIssues.map(issue => {
+        const newIssue = {};
+        Object.keys(issue).forEach(key => {
+            const exportKey = exportColumnMap[key] || key;
+            newIssue[exportKey] = issue[key];
+        });
+        return newIssue;
+    });
     
-    const worksheet = XLSX.utils.json_to_sheet(selectedIssues);
+    const worksheet = XLSX.utils.json_to_sheet(remappedData );
     const workbook = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(workbook, worksheet, "Issue");
     XLSX.writeFile(workbook, databaseName + ".xlsx");
-
-
 }
 
 function fireDownloadDBButton() {
@@ -789,19 +894,19 @@ function showDetailModal(ID) {
     
     arrayIssue.forEach(obj => {
         if (obj["ID"] === ID) {
-            document.getElementById("detail-vulnId").value = obj["@VulnID"];
-            document.getElementById("detail-title").value = obj["Rule Description"];   
-            document.getElementById("detail-stato").value = obj["stato"] ==null ? "" : obj["stato"];
-            document.getElementById("detail-release").value = obj["release"] == null ? "" : obj["release"];
-            document.getElementById("detail-note").value = obj["Note"];
-            document.getElementById("detail-fase").value = obj["fase"] == null ? "" : obj["fase"];
-            document.getElementById("detail-path").value = obj["Path"];
-            document.getElementById("detail-method").value = obj["Class.Method"];
-            document.getElementById("detail-line").value = obj["#Line"];
-            document.getElementById("detail-id").value = obj["ID"];
-            document.getElementById("detail-gitlab").value = obj["gitlab"] == null ? "" : obj["gitlab"];
-            document.getElementById("detail-branch").value = obj["branch"] == null ? "" : obj["branch"];
-            document.getElementById("detail-component").value = obj["Componente"] == null ? "" : obj["Componente"];
+            document.getElementById("detail-vulnId").value = obj.vulnID;
+            document.getElementById("detail-title").value = obj.ruleDescription;   
+            document.getElementById("detail-stato").value = obj.stato ==null ? "" : obj.stato;
+            document.getElementById("detail-release").value = obj.release == null ? "" : obj.release;
+            document.getElementById("detail-note").value = obj.note;
+            document.getElementById("detail-fase").value = obj.fase == null ? "" : obj.fase;
+            document.getElementById("detail-path").value = obj.path;
+            document.getElementById("detail-method").value = obj.classMethod;
+            document.getElementById("detail-line").value = obj.line;
+            document.getElementById("detail-id").value = obj.ID;
+            document.getElementById("detail-gitlab").value = obj.gitlab == null ? "" : obj.gitlab;
+            document.getElementById("detail-branch").value = obj.branch == null ? "" : obj.branch;
+            document.getElementById("detail-component").value = obj.componente == null ? "" : obj.componente;
             return;
         }
     });
@@ -846,7 +951,7 @@ function fireSaveMultieditButton() {
         if (newGitlab !== "") obj.gitlab = newGitlab.trim();
         if (newBranch !== "") obj.branch = newBranch.trim();
         if (newRelease !== "") obj.release = newRelease.trim();   
-        if (newNote !== "") obj.Note = newNote.trim();
+        if (newNote !== "") obj.note = newNote.trim();
         if (newFase !== "") obj.fase = newFase.trim();
     });
 
@@ -865,10 +970,9 @@ function fireSaveDetailButton() {
    
     const updatedIssue = {
         "ID": document.getElementById("detail-id").value,
-        "@VulnID": document.getElementById("detail-vulnId").value,
         "stato": document.getElementById("detail-stato").value,
         "release": document.getElementById("detail-release").value,
-        "Note": document.getElementById("detail-note").value,
+        "note": document.getElementById("detail-note").value,
         "gitlab": document.getElementById("detail-gitlab").value,
         "branch": document.getElementById("detail-branch").value,
         "fase": document.getElementById("detail-fase").value
@@ -878,7 +982,7 @@ function fireSaveDetailButton() {
     if (index !== -1) {
         arrayIssue[index].stato = updatedIssue.stato;
         arrayIssue[index].release = updatedIssue.release;
-        arrayIssue[index].Note = updatedIssue.Note;
+        arrayIssue[index].note = updatedIssue.note;
         arrayIssue[index].gitlab = updatedIssue.gitlab;
         arrayIssue[index].branch = updatedIssue.branch;
         arrayIssue[index].fase = updatedIssue.fase;
@@ -1015,7 +1119,7 @@ function showInfo(message) {
 
 
 function generateID(obj) {
-    return obj["@VulnID"] + "_" + obj["#Line"];
+    return obj.vulnID + "_" + obj.line;
 }
 
 function saveInLocalStorage() {
@@ -1075,11 +1179,11 @@ function fireMDButton() {
     let highCount = 0;
     let mediumCount = 0;
     arrayChecked.forEach(issue => {
-        if (issue.Severity == 1) {
+        if (issue.severity == 1) {
             criticalCount++;
-        } else if (issue.Severity == 2) {
+        } else if (issue.severity == 2) {
             highCount++;
-        } else if (issue.Severity == 3) {
+        } else if (issue.severity == 3) {
             mediumCount++;
         }    
     }); 
