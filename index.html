@@ -9,20 +9,21 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
     <link rel="icon" type="image/x-icon" href="favicon.ico">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.17.0/xlsx.full.min.js"></script>
+    <script src="script/session-db.js"></script>
     <script src="asset/fasiDB.js"></script>
     <script src="asset/repoDB.js"></script>
     <script src="script/script.js"></script>
 </head>
-<body onload="load()">
+<body onload="load();">
 
     <!-- Menu -->
     <ul class="menu">
         <li><a href="#"><i class="fa fa-bug" aria-hidden="true"> DiSAST</i></a></li>
         <li><a href="#" onclick="fireNewDBButton()" title="Nuovo archivio">Nuovo</a></li>
         <li><a href="#" onclick="fireOpenDBButton()" title="Apri archivio">Apri</a></li>
-        <li><a href="#" onclick="fireDownloadDBButton()" title="Download archivio">Salva</a></li>
+        <li><a href="#" onclick="fireSaveArchiveButton()" title="Salva archivio">Salva</a></li>
+        <li><a href="#" onclick="fireCloseDatabase()" title="Chiudi archivio">Chiudi</a></li>
     </ul>
-    <input id="opendb-input" type="file" accept=".sast" style="display:none" onchange="loadFileDB()" />
     <div class="theme-panel">
         <i class="fa fa-moon-o" aria-hidden="true" title="Dark theme" style="cursor: pointer;" onclick="document.getElementsByTagName('body')[0].classList.add('theme-dark'); return false;"></i>
         | <i class="fa fa-sun-o" aria-hidden="true" title="Light theme" style="cursor: pointer;" onclick="document.getElementsByTagName('body')[0].classList.remove('theme-dark'); return false;"></i>
@@ -109,6 +110,20 @@
             <br />
             <div id="div-issue"></div>
             <br />
+        </div>
+
+
+        <!-- Open Database panel-->
+        <div id="opendb-panel" class="hide">
+            <div class="opendb-content">
+                <h3>Apri archivio</h3>
+                <div id="opendb-list" class="opendb-list" tabindex="0" role="listbox" aria-label="Archivi disponibili"></div>
+                <br />
+                <div style="text-align: center">
+                    <button id="open-db-button" class="primary" onclick="fireOpenSelectedDBButton()" title="Apri archivio"><i class="fa fa-folder-open" aria-hidden="true"></i> Apri</button> 
+                    <button id="cancelopendb-button" class="secondary" onclick="fireHideOpenDBButton()" title="Chiude modale"><i class="fa fa-times" aria-hidden="true"></i> Annulla</button>
+                </div>
+            </div>
         </div>
 
         <!-- filter panel-->
@@ -291,6 +306,9 @@
                         <button id="savedb-button" class="primary" onclick="fireSaveDBButton()" title="Crea nuovo archivio"><i class="fa fa-floppy-o" aria-hidden="true"></i> Crea</button> 
                         <button id="cancel-button" class="secondary" onclick="fireHideNewDBButton()" title="Chiude modale"><i class="fa fa-times" aria-hidden="true"></i> Annulla</button>
                     </div>
+                    <br /><br />
+                    <div id="newdb-status" role="status" aria-live="polite" style="text-align: center"></div>
+                   
                 </form>
             </div>
         </div>

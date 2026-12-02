@@ -124,7 +124,7 @@ select {
 }
 
 
-.newdb-modal, .detail-panel, .multiedit-panel, .filter-panel, .md-panel {
+.newdb-modal, .detail-panel, .multiedit-panel, .filter-panel, .md-panel, .opendb-panel {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -137,12 +137,69 @@ select {
   z-index: 1000; /* Assicurati che sia sopra gli altri elementi */
 }
 
-.newdb-modal-content, .detail-content, .multiedit-content, .filter-content, .md-content {
+.newdb-modal-content, .detail-content, .multiedit-content, .filter-content, .md-content, .opendb-content {
   background: var(--background-panel);
   padding: 15px;
   border-radius: 5px;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
   max-width: 350px;
+}
+
+.opendb-content {
+  max-width: 640px;
+  width: 90vw;
+}
+
+.opendb-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 4px;
+  max-height: 55vh;
+  overflow-y: auto;
+  padding: 6px;
+  background: #ffffff;
+  border: 1px solid #999999;
+  outline: none;
+}
+
+.opendb-list:focus-visible {
+  border-color: #3e8ed0;
+}
+
+.opendb-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 4px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  text-align: center;
+  color: #000000;
+  cursor: default;
+  user-select: none;
+  overflow: hidden;
+}
+
+.opendb-item i {
+  font-size: 36px;
+  color: #104E8B;
+  margin-bottom: 4px;
+}
+
+.opendb-item span {
+  font-size: 13px;
+  line-height: 1.2;
+  word-break: break-all;
+}
+
+.opendb-item:hover {
+  background-color: #e5f3ff;
+  border-color: #99d1ff;
+}
+
+.opendb-item.selected {
+  background-color: #cce8ff;
+  border-color: #3399ff;
 }
 
 .detail-content {

@@ -1,6 +1,8 @@
+const GOOGLE_API = "https://script.google.com/macros/s/AKfycbyfqyK9CZJt-pEEx8um5Pk4t4yPxvMLRPs6Qciuzl_MgpiPiLYgReqlaEDezMtCOybM/exec";
 let arrayIssue = [];     // Array di tutte le segnalazioni caricate dei diversi files
 let arrayFiles = [];     // Array dei files caricati in fase di creazione nuovo DB
-let arrayHeader = ["File","ID Vulnerabilità","Titolo","Path","Severity","Stato","Release di rientro","GitLab","Branch/Tag","Fase","Note"];
+let arrayFilesName = [];
+let arrayTableHeader = ["File","ID Vulnerabilità","Titolo","Path","Severity","Stato","Release di rientro","GitLab","Branch/Tag","Fase","Note"];
 let arrayState = ["Nuova","Pianificata","Falso positivo","Non in carico a NTT", "Risolta"];
 let arrayFilterTitle = [];
 let arrayFilterBranch = [];
@@ -12,6 +14,7 @@ let checkedAll = false;
 
 let filterTypeTitle="T";
 let filterTypeBranch="B";
+let checkedFiles = [];
 
 let excludeStatus = "Not An Issue"; // Stato della segnalazione da escludere dalla visualizzazione
 let critical = 0;
@@ -39,37 +42,55 @@ const columnMap = {
     // ... altri mapping
 };
 
+const sessionDB = new SessionIndexedDB();
 
-function load() {
+// Tenta la pulizia immediata alla chiusura della scheda
+window.addEventListener('pagehide', () => {
+  sessionDB.clearCurrentTab();
+
+  closeDatabase();
+
+});
+
+
+async function closeDatabase() {
+  fetch(GOOGLE_API + "?action=close&name=" + btoa(databaseName + ".sast"), {
+      method: 'GET'
+  });
+}
+
+
+
+async function load() {
     
-    if (localStorage.getItem('arrayIssue')) {
-        arrayIssue = JSON.parse(localStorage.getItem('arrayIssue'));
+    arrayIssue = await sessionDB.getItem('arrayIssue');
+    if (!arrayIssue) {
+        arrayIssue = [];
+    }
+    if (sessionStorage.getItem('critical')) {
+        critical = parseInt(sessionStorage.getItem('critical'));
     }
 
-    if (localStorage.getItem('critical')) {
-        critical = parseInt(localStorage.getItem('critical'));
+    if (sessionStorage.getItem('high')) {     
+        high = parseInt(sessionStorage.getItem('high'));
     }
 
-    if (localStorage.getItem('high')) {     
-        high = parseInt(localStorage.getItem('high'));
-    }
-
-    if (localStorage.getItem('medium')) {
-        medium = parseInt(localStorage.getItem('medium'));
+    if (sessionStorage.getItem('medium')) {
+        medium = parseInt(sessionStorage.getItem('medium'));
     }   
 
-    if (localStorage.getItem('low')) {      
-        low = parseInt(localStorage.getItem('low'));
+    if (sessionStorage.getItem('low')) {      
+        low = parseInt(sessionStorage.getItem('low'));
     }
 
-    if (localStorage.getItem('information')) {
-        information = parseInt(localStorage.getItem('information'));
+    if (sessionStorage.getItem('information')) {
+        information = parseInt(sessionStorage.getItem('information'));
     }
 
     setCruscotto();
 
-    if (localStorage.getItem('databaseName')) {
-        databaseName = localStorage.getItem('databaseName');
+    if (sessionStorage.getItem('databaseName')) {
+        databaseName = sessionStorage.getItem('databaseName');
         setDBName(databaseName);
     }
 
@@ -189,7 +210,7 @@ function mergeExcel(file) {
         // Render la tabella
         renderTable(arrayIssue);
 
-        saveInLocalStorage();   
+        saveInSessionStorage();   
 
         showSuccess("File " + file.name + " caricato con successo.");
     };
@@ -197,87 +218,93 @@ function mergeExcel(file) {
     reader.readAsArrayBuffer(file);
 }
 
-function parseExcel(file) {
-    if (!file) return;
+async function parseExcel(file) {
+    if (!file) {
+        throw new Error("Nessun file da importare.");
+    }
 
-    const reader = new FileReader();
-    reader.onload = function(e) {
-        const data = new Uint8Array(e.target.result);
-        const workbook = XLSX.read(data, { type: 'array' });
-        // Legge la prima pagina
-        const firstSheetName = workbook.SheetNames[0];
-        const worksheet = workbook.Sheets[firstSheetName];
-        
-        // Converte in JSON
-        const arrayIssueTemp = XLSX.utils.sheet_to_json(worksheet, { defval: "", header: 0 });
-        
-        // Rimappa le proprietà
-        arrayIssueTemp.forEach(row => {
-            Object.keys(columnMap).forEach(oldKey => {
-                if (row.hasOwnProperty(oldKey)) {
-                    row[columnMap[oldKey]] = row[oldKey];
-                    delete row[oldKey];
-                }
-            });
-        });
+    const contents = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => reject(new Error("Impossibile leggere il file " + file.name));
+        reader.onabort = () => reject(new Error("Lettura del file " + file.name + " annullata."));
+        reader.readAsArrayBuffer(file);
+    });
 
-
-        // verifica che ci siano le colonne obbligatorie
-        const missingColumns = requiredColumns.filter(col => !arrayIssueTemp[0].hasOwnProperty(col));
-        if (missingColumns.length > 0) {
-            showAlert("Il file " + file.name + " non e' nel formato corretto");
-            return;
-        }
-
-        // Aggiunge nuove segnalazioni   
-        for (let i = 0; i < arrayIssueTemp.length; i++) {
-            
-            // Prende solo le issue confirmed
-            if (arrayIssueTemp[i].status == excludeStatus) {
-                arrayIssueTemp.splice(i, 1);
-                i--;
-                continue;
-            };
-
-            arrayIssueTemp[i].file = file.name;
-
-            // Imposta il testo della severity
-            if (arrayIssueTemp[i].severity == 1) {
-               arrayIssueTemp[i].severityLabel = "Critical";
-            } else if (arrayIssueTemp[i].severity == 2) {
-               arrayIssueTemp[i].severityLabel = "High";
-            } else if (arrayIssueTemp[i].severity == 3) {
-               arrayIssueTemp[i].severityLabel = "Medium";
-            } else if (arrayIssueTemp[i].severity == 4) {
-               arrayIssueTemp[i].severityLabel = "Low";
-            } else if (arrayIssueTemp[i].severity == 5) {
-               arrayIssueTemp[i].severityLabel = "Information";
+    const data = new Uint8Array(contents);
+    const workbook = XLSX.read(data, { type: 'array' });
+    // Legge la prima pagina
+    const firstSheetName = workbook.SheetNames[0];
+    const worksheet = workbook.Sheets[firstSheetName];
+    
+    // Converte in JSON
+    const arrayIssueTemp = XLSX.utils.sheet_to_json(worksheet, { defval: "", header: 0 });
+    
+    // Rimappa le proprietà
+    arrayIssueTemp.forEach(row => {
+        Object.keys(columnMap).forEach(oldKey => {
+            if (row.hasOwnProperty(oldKey)) {
+                row[columnMap[oldKey]] = row[oldKey];
+                delete row[oldKey];
             }
+        });
+    });
 
-            if (!arrayIssueTemp[i].hasOwnProperty("release")) arrayIssueTemp[i].release = "";
-            if (!arrayIssueTemp[i].hasOwnProperty("branch")) arrayIssueTemp[i].branch = "";
-            if (!arrayIssueTemp[i].hasOwnProperty("stato")) arrayIssueTemp[i].stato = "Nuova";
-            if (!arrayIssueTemp[i].hasOwnProperty("ID")) arrayIssueTemp[i].ID = generateID(arrayIssueTemp[i]);
-            if (!arrayIssueTemp[i].hasOwnProperty("gitlab")) arrayIssueTemp[i].gitlab = getGitLabValue(arrayIssueTemp[i].area, arrayIssueTemp[i].componente);
-            if (!arrayIssueTemp[i].hasOwnProperty("fase")) arrayIssueTemp[i].fase = getFaseValue(arrayIssueTemp[i].componente);
 
-            arrayIssueTemp[i].checked = false;
+    // verifica che ci siano le colonne obbligatorie
+    if (arrayIssueTemp.length === 0) {
+        throw new Error("Il file " + file.name + " non contiene dati da importare.");
+    }
+    const missingColumns = requiredColumns.filter(col => !arrayIssueTemp[0].hasOwnProperty(col));
+    if (missingColumns.length > 0) {
+        throw new Error("Il file " + file.name + " non e' nel formato corretto");
+    }
+
+    // Aggiunge nuove segnalazioni   
+    for (let i = 0; i < arrayIssueTemp.length; i++) {
+        
+        // Prende solo le issue confirmed
+        if (arrayIssueTemp[i].status == excludeStatus) {
+            arrayIssueTemp.splice(i, 1);
+            i--;
+            continue;
+        };
+
+        arrayIssueTemp[i].file = file.name;
+
+        // Imposta il testo della severity
+        if (arrayIssueTemp[i].severity == 1) {
+           arrayIssueTemp[i].severityLabel = "Critical";
+        } else if (arrayIssueTemp[i].severity == 2) {
+           arrayIssueTemp[i].severityLabel = "High";
+        } else if (arrayIssueTemp[i].severity == 3) {
+           arrayIssueTemp[i].severityLabel = "Medium";
+        } else if (arrayIssueTemp[i].severity == 4) {
+           arrayIssueTemp[i].severityLabel = "Low";
+        } else if (arrayIssueTemp[i].severity == 5) {
+           arrayIssueTemp[i].severityLabel = "Information";
         }
 
-        arrayIssue = arrayIssue.concat(arrayIssueTemp);
+        if (!arrayIssueTemp[i].hasOwnProperty("release")) arrayIssueTemp[i].release = "";
+        if (!arrayIssueTemp[i].hasOwnProperty("branch")) arrayIssueTemp[i].branch = "";
+        if (!arrayIssueTemp[i].hasOwnProperty("stato")) arrayIssueTemp[i].stato = "Nuova";
+        if (!arrayIssueTemp[i].hasOwnProperty("ID")) arrayIssueTemp[i].ID = generateID(arrayIssueTemp[i]);
+        if (!arrayIssueTemp[i].hasOwnProperty("gitlab")) arrayIssueTemp[i].gitlab = getGitLabValue(arrayIssueTemp[i].area, arrayIssueTemp[i].componente);
+        if (!arrayIssueTemp[i].hasOwnProperty("fase")) arrayIssueTemp[i].fase = getFaseValue(arrayIssueTemp[i].componente);
 
-        // Conta le segnalazioni in base alla severity
-        countIssue(arrayIssueTemp);
+        arrayIssueTemp[i].checked = false;
+    }
 
-        saveInLocalStorage(); 
+    arrayIssue = arrayIssue.concat(arrayIssueTemp);
+
+    // Conta le segnalazioni in base alla severity
+    countIssue(arrayIssueTemp);
+
+    saveInSessionStorage(); 
 
 
-        // Render la tabella
-        renderTable(arrayIssue);
-    };
-
-    reader.readAsArrayBuffer(file);
-
+    // Render la tabella
+    renderTable(arrayIssue);
 }
 
 function renderTable(array) {
@@ -299,13 +326,13 @@ function renderTable(array) {
     html += '<thead>';
     html += '<tr>';
     html += `<th><input type="checkbox" id="ALL" name="ALL" value="true" onclick="checkAllIssues(this.checked)" ${checkedAll === true ? "checked" : ""}></th>`;
-    for (let i=0; i<arrayHeader.length; i++) {
-        if (arrayHeader[i] === "Titolo") {
-             html += `<th>${arrayHeader[i]}<i class="fa fa-filter header-filter" aria-hidden="true" onclick="showFilterModal(arrayFilterTitle,'${filterTypeTitle}')"></i></th>`;
-        } else if (arrayHeader[i] === "Branch/Tag") {
-            html += `<th>${arrayHeader[i]}<i class="fa fa-filter header-filter" aria-hidden="true" onclick="showFilterModal(arrayFilterBranch,'${filterTypeBranch}')"></i></th>`;
+    for (let i=0; i<arrayTableHeader.length; i++) {
+        if (arrayTableHeader[i] === "Titolo") {
+             html += `<th>${arrayTableHeader[i]}<i class="fa fa-filter header-filter" aria-hidden="true" onclick="showFilterModal(arrayFilterTitle,'${filterTypeTitle}')"></i></th>`;
+        } else if (arrayTableHeader[i] === "Branch/Tag") {
+            html += `<th>${arrayTableHeader[i]}<i class="fa fa-filter header-filter" aria-hidden="true" onclick="showFilterModal(arrayFilterBranch,'${filterTypeBranch}')"></i></th>`;
         } else {
-            html += `<th>${arrayHeader[i]}</th>`;
+            html += `<th>${arrayTableHeader[i]}</th>`;
         }
     }
     html += '</tr>';
@@ -357,8 +384,39 @@ function renderTable(array) {
 
     document.getElementById("view-div").style.display = "block";
     document.getElementById("total-reports").innerText = count;
+    renderFilesFilter();
 
     hideLoading();
+}
+
+function renderFilesFilter() {
+
+    // Recupera l'elenco dei files caricati, dal campo 'file' dell'array arrayIssues
+    arrayFilesName = Array.from(new Set(arrayIssue.map(issue => issue.file)));
+    const fileFilterDiv = document.getElementById('files-filter-group');
+    fileFilterDiv.innerHTML = '';
+    arrayFilesName.forEach(fileName => {
+       
+       /*
+       occorre creare questa struttura
+        <div id="files-filter-group" style="margin-bottom:10px;display:inline-block;">
+            <label><input type="checkbox" class="files-filter" value="SDPCLIENT" checked> SDPCLIENT</label>
+            <label><input type="checkbox" class="files-filter" value="SDPSERVER" checked> SDPSERVER</label>
+            <label><input type="checkbox" class="files-filter" value="OCP" checked> OCP</label>
+        </div>
+       */
+        const label = document.createElement('label');
+        const checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.className = 'files-filter';
+        checkbox.value = fileName;
+        // Checked= se il file è presente in checkedFiles
+        checkbox.checked = checkedFiles.includes(fileName);
+        label.appendChild(checkbox);
+        label.appendChild(document.createTextNode(` ${fileName}`));
+        fileFilterDiv.appendChild(label);
+    });
+
 }
 
 
@@ -382,7 +440,7 @@ function countIssue(array) {
         }
     }
     
-    saveInLocalStorage(); 
+    saveInSessionStorage(); 
 
     // Visualizza il numero di severity nel cruscotto
     setCruscotto();
@@ -404,7 +462,7 @@ function resetCruscotto() {
     low = 0;
     information = 0;
 
-    saveInLocalStorage(); 
+    saveInSessionStorage(); 
 }
 
 function fireSearchButton() {
@@ -448,9 +506,9 @@ function searchIssue(render) {
     let filtered = arrayIssue;
 
     // Ottiene i files selezionati
-    const checkedFiles = Array.from(document.querySelectorAll('.files-filter:checked')).map(cb => cb.value);
+    checkedFiles = Array.from(document.querySelectorAll('.files-filter:checked')).map(cb => cb.value);
     // Applica il filtro sui files
-    if (checkedFiles.length > 0 && checkedFiles.length <= 5) {
+    if (checkedFiles.length > 0) {
         filtered = filtered.filter(issue =>
             checkedFiles.some(partialName =>
                 issue.file.toLowerCase().startsWith(partialName.trim().toLowerCase())
@@ -554,16 +612,13 @@ function searchIssue(render) {
     }
 }
 
-function fireNewDBButton() {
-
-    if (arrayIssue.length > 0) {
-        if (!confirm("C'è un archivio già aperto. Continuando verrà chiuso il precedente. Vuoi continuare? ")) {
-            return;
-        }
-    }
-
+function resetForNewDB() {
+    document.getElementById("newdb-status").textContent = "";
     arrayIssue = [];
     arrayFiles = [];
+    checkedFiles = [];
+    arrayFilesName = [];
+
     document.getElementById("div-issue").innerHTML = "";
     document.getElementById("total-reports").innerHTML = "0";
 
@@ -574,14 +629,16 @@ function fireNewDBButton() {
     setDBName(databaseName);
     
     checkedAll = false; 
-    saveInLocalStorage(); 
+    saveInSessionStorage(); 
 
+    /*
     document.getElementById("newdb-modal").classList.add("newdb-modal");
     document.getElementById("newdb-modal").classList.remove("hide");
     document.getElementById("namedb-input").value = "";
     document.getElementById("namedb-input").focus();   
     document.getElementById("search-input").value = "";
-    
+    */
+
     // Reset severity filters
     const severityCheckboxes = document.querySelectorAll('.severity-filter');
     severityCheckboxes.forEach(checkbox => checkbox.checked = true);
@@ -591,6 +648,25 @@ function fireNewDBButton() {
     filesCheckboxes.forEach(checkbox => checkbox.checked = true);
 
     document.getElementById("whole_word").checked = false;
+}
+
+async function fireNewDBButton() {
+
+    if (arrayIssue.length > 0) {
+        if (!confirm("C'è un archivio già aperto. Continuando verrà chiuso il precedente. Vuoi continuare? ")) {
+            return;
+        }
+    }
+
+    await closeDatabase();
+    resetForNewDB();
+
+    document.getElementById("newdb-modal").classList.add("newdb-modal");
+    document.getElementById("newdb-modal").classList.remove("hide");
+    document.getElementById("namedb-input").value = "";
+    document.getElementById("namedb-input").focus();   
+    document.getElementById("search-input").value = "";
+
 }
 
 function fireHideNewDBButton() {
@@ -617,36 +693,187 @@ function addFile() {
     arrayFiles.push(file);
 }
 
-function fireSaveDBButton() {
-    const dbName = document.getElementById("namedb-input").value;
-    if (!dbName) {
-        showWarn("Inserire il nome dell'archivio.");
-        document.getElementById("namedb-input").focus();
+async function fireSaveArchiveButton() {
+    if (!databaseName) {
+        showWarn("Nessun archivio da salvare.");
         return;
     }
 
-    if (arrayFiles == null || arrayFiles.length == 0) {
-        showWarn("Inserire almeno un file da importare.");
+    const archiveName = databaseName;
+    showLoading();
+    try {
+        const response = await fetch(GOOGLE_API, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=UTF-8" },
+            body: JSON.stringify({
+                action: "save",
+                name: btoa(archiveName + ".sast"),
+                dati: arrayIssue
+            })
+        });
+        if (!response.ok) {
+            throw new Error("Errore HTTP " + response.status);
+        }
+
+        let result;
+        try {
+            result = await response.json();
+        } catch (error) {
+            throw new Error("Il server ha restituito una risposta JSON non valida.");
+        }
+
+        if (result && result.status === "error") {
+            throw new Error(typeof result.message === "string" && result.message.trim()
+                ? result.message : "Il server ha segnalato un errore senza dettagli.");
+        }
+
+        if (!result || result.status !== "success") {
+            throw new Error("Formato della risposta del server non valido.");
+        }
+    } catch (error) {
+        hideLoading();
+        showAlert("Errore durante il salvataggio dell'archivio sul server: " + error.message);
         return;
     }
 
-    // Creazione del files.
-    for (let i = 0; i < arrayFiles.length; i++) {
-        parseExcel(arrayFiles[i]);
+    hideLoading();
+    showSuccess("Archivio " + archiveName + " salvato con successo.");
+}
+
+async function fireSaveDBButton() {
+    const saveButton = document.getElementById("savedb-button");
+    const statusLabel = document.getElementById("newdb-status");
+    if (saveButton.disabled) return;
+
+    saveButton.disabled = true;
+    statusLabel.textContent = "";
+    let completed = false;
+    try {
+        const dbName = document.getElementById("namedb-input").value;
+        if (!dbName) {
+            showWarn("Inserire il nome dell'archivio.");
+            document.getElementById("namedb-input").focus();
+            return;
+        }
+
+        if (arrayFiles == null || arrayFiles.length == 0) {
+            showWarn("Inserire almeno un file da importare.");
+            return;
+        }
+
+        statusLabel.textContent = "Verifica degli archivi in corso...";
+        showLoading();
+        // Verificare sul server se esiste già un file avente lo stesso name
+        let existingFiles;
+        try {
+            const response = await fetch(GOOGLE_API + "?action=list");
+            if (!response.ok) {
+                throw new Error("Errore HTTP " + response.status);
+            }
+
+            let result;
+            try {
+                result = await response.json();
+            } catch (error) {
+                throw new Error("Il server ha restituito una risposta JSON non valida.");
+            }
+
+            if (result && result.status === "error") {
+                throw new Error(typeof result.message === "string" && result.message.trim()
+                    ? result.message : "Il server ha segnalato un errore senza dettagli.");
+            }
+
+            if (!result || result.status !== "success" || !Array.isArray(result.data) ||
+                !result.data.every(file => file && typeof file.name === "string")) {
+                throw new Error("Formato della risposta del server non valido.");
+            }
+
+            existingFiles = result.data;
+        } catch (error) {
+            hideLoading();
+            showAlert("Errore durante la verifica degli archivi sul server: " + error.message);
+            return;
+        }
+
+        hideLoading();
+        if (existingFiles.some(file => file.name === dbName + ".sast")) {
+            showAlert("Esiste già un archivio con lo stesso nome sul server.");
+            return;
+        }
+
+        statusLabel.textContent = "Importazione dei file in corso...";
+        try {
+            for (let i = 0; i < arrayFiles.length; i++) {
+                checkedFiles.push(arrayFiles[i].name);
+            }
+          
+            for (let i = 0; i < arrayFiles.length; i++) {
+                await parseExcel(arrayFiles[i]);
+            }
+        } catch (error) {
+            showAlert("Errore durante l'importazione dei file: " + error.message);
+            resetForNewDB();
+            return;
+        }
+
+        statusLabel.textContent = "Salvataggio in corso...";
+        showLoading();
+        // Salva il file sul server
+        try {
+            const response = await fetch(GOOGLE_API, {
+                method: "POST",
+                headers: { "Content-Type": "text/plain;charset=UTF-8" },
+                body: JSON.stringify({
+                    action: "create",
+                    name: btoa(dbName + ".sast"),
+                    dati: arrayIssue
+                })
+            });
+            if (!response.ok) {
+                throw new Error("Errore HTTP " + response.status);
+            }
+
+            let result;
+            try {
+                result = await response.json();
+            } catch (error) {
+                throw new Error("Il server ha restituito una risposta JSON non valida.");
+            }
+
+            if (result && result.status === "error") {
+                throw new Error(typeof result.message === "string" && result.message.trim()
+                    ? result.message : "Il server ha segnalato un errore senza dettagli.");
+            }
+
+            if (!result || result.status !== "success") {
+                throw new Error("Formato della risposta del server non valido.");
+            }
+        } catch (error) {
+            hideLoading();
+            showAlert("Errore durante il salvataggio dell'archivio sul server: " + error.message);
+            resetForNewDB();
+            return;
+        }
+        hideLoading();
+
+        arrayFiles = [];
+        databaseName = dbName;
+
+        statusLabel.textContent = "Salvataggio completato.";
+
+        // Chiude il pannello
+        fireHideNewDBButton();
+
+        // Visualizza il nome del DB
+        setDBName(databaseName);
+        document.getElementById('file-input').value = ""; // Reset del file input
+
+        showSuccess("Archivio " + databaseName + " creato con successo.");
+        completed = true;
+    } finally {
+        saveButton.disabled = false;
+        if (!completed) statusLabel.textContent = "";
     }
-
-    arrayFiles = [];
-    databaseName = dbName;
-
-
-    // Chiude il pannello
-    fireHideNewDBButton();
-
-    // Visualizza il nome del DB
-    setDBName(databaseName);
-    document.getElementById('file-input').value = ""; // Reset del file input
-
-    showSuccess("Archivio " + databaseName + " creato con successo.");
 }
 
 
@@ -701,41 +928,185 @@ function fireExportExcelButton() {
     XLSX.writeFile(workbook, databaseName + ".xlsx");
 }
 
-function fireDownloadDBButton() {
-    if (arrayIssue.length == 0 ) {
-        showWarn("Nessun archivio da salvare.");
-        return;        
+function fireCloseDatabase() {
+     if (!databaseName) {
+        showWarn("Nessun archivio da chiudere.");
+        return;
     }
-    const databaseJsonString = JSON.stringify(arrayIssue);
-    const blob = new Blob([databaseJsonString], { type: 'application/json' });
-    const link = document.createElement('a');
-    link.href = URL.createObjectURL(blob);
-    link.download = databaseName + ".sast";
-    link.click();
-    URL.revokeObjectURL(link.href);
+
+    resetForNewDB();
+    closeDatabase();
 }
 
-function fireOpenDBButton() {
+
+
+async function fireOpenDBButton() {
     if (arrayIssue.length > 0 ) {
         if (!confirm("C'è un archivio già aperto. Continuando verrà chiuso il precedente. Vuoi continuare? ")) {
             return;
         }
     }
 
-    arrayIssue = [];
-    arrayFiles = [];
-    document.getElementById("div-issue").innerHTML = "";
-    document.getElementById("total-reports").innerHTML = "0";
+    if (databaseName) {
+        fireCloseDatabase();
+    }
 
-    resetCruscotto();  
-    setCruscotto();
-    databaseName = "";
+    let archiveNames;
+    showLoading();
+    try {
+        archiveNames = await fetchArchiveList();
+    } catch (error) {
+        showAlert("Errore durante il recupero degli archivi sul server: " + error.message);
+        return;
+    } finally {
+        hideLoading();
+    }
+
+    if (archiveNames.length === 0) {
+        showWarn("Nessun archivio disponibile sul server.");
+        return;
+    }
+
+    renderOpenDBList(archiveNames);
+    const openPanel = document.getElementById("opendb-panel");
+    openPanel.classList.remove("hide");
+    openPanel.classList.add("opendb-panel");
+
+}
+
+
+
+
+async function fetchArchiveList() {
+    const response = await fetch(GOOGLE_API + "?action=list");
+    if (!response.ok) {
+        throw new Error("Errore HTTP " + response.status);
+    }
+
+    let result;
+    try {
+        result = await response.json();
+    } catch (error) {
+        throw new Error("Il server ha restituito una risposta JSON non valida.");
+    }
+
+    if (result && result.status === "error") {
+        throw new Error(typeof result.message === "string" && result.message.trim()
+            ? result.message : "Il server ha segnalato un errore senza dettagli.");
+    }
+
+    if (!result || result.status !== "success" || !Array.isArray(result.data) ||
+        !result.data.every(file => file && typeof file.name === "string")) {
+        throw new Error("Formato della risposta del server non valido.");
+    }
+
+    return result.data.map(file => file.name);
+}
+
+function renderOpenDBList(names) {
+    const list = document.getElementById("opendb-list");
+    list.innerHTML = "";
+    [...names].sort((a, b) => a.localeCompare(b, "it", { sensitivity: "base", numeric: true })).forEach(name => {
+        const item = document.createElement("div");
+        item.className = "opendb-item";
+        item.setAttribute("role", "option");
+        item.dataset.name = name;
+        item.title = name;
+
+        const icon = document.createElement("i");
+        icon.className = "fa fa-database";
+        icon.setAttribute("aria-hidden", "true");
+
+        const label = document.createElement("span");
+        label.textContent = name.replace(/\.sast$/i, "");
+
+        item.append(icon, label);
+        item.addEventListener("click", () => selectOpenDBItem(item));
+        item.addEventListener("dblclick", fireOpenSelectedDBButton);
+        list.appendChild(item);
+    });
+
+    list.onkeydown = event => {
+        if (event.key === "Enter") {
+            event.preventDefault();
+            fireOpenSelectedDBButton();
+            return;
+        }
+
+        const items = [...list.querySelectorAll(".opendb-item")];
+        if (items.length === 0) return;
+
+        const steps = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: "row", ArrowUp: "row-up" };
+        const move = steps[event.key];
+        if (move === undefined) return;
+        event.preventDefault();
+
+        // Numero di tile per riga, ricavato dalla posizione verticale
+        const perRow = items.findIndex((el, i) => i > 0 && el.offsetTop !== items[0].offsetTop);
+        const columns = perRow === -1 ? items.length : perRow;
+        const current = items.indexOf(list.querySelector(".opendb-item.selected"));
+        const from = current < 0 ? 0 : current;
+        let target;
+        if (move === "row") target = from + columns;
+        else if (move === "row-up") target = from - columns;
+        else target = from + move;
+
+        target = Math.min(Math.max(target, 0), items.length - 1);
+        selectOpenDBItem(items[target]);
+    };
+}
+
+function selectOpenDBItem(item) {
+    document.querySelectorAll("#opendb-list .opendb-item.selected").forEach(el => el.classList.remove("selected"));
+    item.classList.add("selected");
+    item.scrollIntoView({ block: "nearest" });
+}
+
+async function fireOpenSelectedDBButton() {
+    const selected = document.querySelector("#opendb-list .opendb-item.selected");
+    if (!selected) {
+        showWarn("Selezionare un archivio da aprire.");
+        return;
+    }
+
+    const fileName = selected.dataset.name;
+    let issues;
+    showLoading();
+    try {
+        const response = await fetch(GOOGLE_API + "?action=open&name=" + encodeURIComponent(btoa(fileName)));
+        if (!response.ok) {
+            throw new Error("Errore HTTP " + response.status);
+        }
+
+        let result;
+        try {
+            result = await response.json();
+        } catch (error) {
+            throw new Error("Il server ha restituito una risposta JSON non valida.");
+        }
+
+        if (!Array.isArray(result)) {
+            throw new Error(result && typeof result.message === "string" && result.message.trim()
+                ? result.message : "Formato della risposta del server non valido.");
+        }
+        issues = result;
+    } catch (error) {
+        showAlert("Errore durante l'apertura dell'archivio: " + error.message);
+        return;
+    } finally {
+        hideLoading();
+    }
+
+    databaseName = fileName.replace(/\.sast$/i, "");
+    arrayIssue = issues;
+    countIssue(arrayIssue);
     setDBName(databaseName);
-    checkedAll = false
-    saveInLocalStorage(); 
+    setTableHeaderFilter(arrayIssue);
+    renderTable(arrayIssue);
+    saveInSessionStorage();
 
-    document.getElementById('opendb-input').click();
-
+    fireHideOpenDBButton();
+    showSuccess("Archivio " + databaseName + " aperto con successo.");
 }
 
 function loadFileDB() {
@@ -759,7 +1130,7 @@ function loadFileDB() {
             // Render la tabella
             renderTable(arrayIssue);
 
-            saveInLocalStorage(); 
+            saveInSessionStorage(); 
             showSuccess("Archivio " + file.name + " caricato con successo.");
 
         } catch (e) {
@@ -774,7 +1145,7 @@ function loadFileDB() {
 
 function setDBName(name) {
     document.getElementById("current-db-name").innerText = name;
-    saveInLocalStorage(); 
+    saveInSessionStorage(); 
 }
 
 
@@ -835,7 +1206,7 @@ function fireDeleteButton() {
 
     // Render la tabella
     renderTable(arrayIssue);
-    saveInLocalStorage(); 
+    saveInSessionStorage(); 
 
     showSuccess("Segnalazioni eliminate con successo.");
 }
@@ -922,6 +1293,13 @@ function fireHideDetailButton() {
     detailPanel.classList.add("hide");
 }
 
+function fireHideOpenDBButton() {
+    const openPanel = document.getElementById('opendb-panel');
+    openPanel.classList.remove('opendb-panel');
+    openPanel.classList.add('hide');
+}
+
+
 function fireHideMultieditButton() {
     const detailPanel = document.getElementById("multiedit-panel");
     detailPanel.classList.remove("multiedit-panel");
@@ -950,7 +1328,7 @@ function fireSaveMultieditButton() {
     });
 
     showSuccess("Dettagli segnalazioni aggiornati con successo.");
-    saveInLocalStorage();
+    saveInSessionStorage();
 
     fireHideMultieditButton();
     
@@ -982,7 +1360,7 @@ function fireSaveDetailButton() {
         arrayIssue[index].fase = updatedIssue.fase;
 
         showSuccess("Dettagli segnalazione aggiornati con successo.");
-        saveInLocalStorage();
+        saveInSessionStorage();
     } else {
         showWarn("Segnalazione non trovata.");
     }
@@ -1011,7 +1389,7 @@ function fireMergeExcelButton() {
 
 
 
-function fireImportNewExcelButton() {
+async function fireImportNewExcelButton() {
 
     const fileInput = document.getElementById('importexcel-input');
     const file = fileInput.files[0];
@@ -1028,7 +1406,16 @@ function fireImportNewExcelButton() {
     });
     checkedAll = false;
 
-    parseExcel(file);
+    // Aggiunge file.name all'array checked dei file caricati
+    checkedFiles.push(file.name);
+    try {
+        await parseExcel(file);
+    } catch (error) {
+        showAlert("Errore durante l'importazione del file: " + error.message);
+        return;
+    }
+
+    arrayFiles = [];
 
     document.getElementById('importexcel-input').value = ""; // Reset del file input
 
@@ -1056,6 +1443,7 @@ function checkAllIssues(checked) {
 
 
 function showAlert(message) {
+    console.error(message);
     const alertDiv = document.getElementById("alert");
     alertDiv.classList.remove("success");
     alertDiv.classList.remove("info");
@@ -1116,16 +1504,19 @@ function generateID(obj) {
     return obj.vulnID + "_" + obj.line;
 }
 
-function saveInLocalStorage() {
-    localStorage.setItem('arrayIssue', JSON.stringify(arrayIssue));
-    localStorage.setItem('databaseName', databaseName);
 
-    localStorage.setItem('critical', critical);
-    localStorage.setItem('high', high);     
-    localStorage.setItem('medium', medium);
-    localStorage.setItem('low', low);
-    localStorage.setItem('information', information);
+async function saveInSessionStorage() {
+    await sessionDB.setItem('arrayIssue', arrayIssue);
+
+    sessionStorage.setItem('databaseName', databaseName);
+
+    sessionStorage.setItem('critical', critical);
+    sessionStorage.setItem('high', high);     
+    sessionStorage.setItem('medium', medium);
+    sessionStorage.setItem('low', low);
+    sessionStorage.setItem('information', information);
 }
+
 
 function showLoading() {
     document.getElementById('loading-overlay').classList.remove('hide');
