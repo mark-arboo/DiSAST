@@ -132,8 +132,30 @@ function open(e) {
 
   folder.createFile(markerName, '');
 
-  return ContentService.createTextOutput(JSON.stringify(jsonContent))
-    .setMimeType(ContentService.MimeType.JSON);
+  return ContentService.createTextOutput(JSON.stringify({
+    status: "success",
+    compressed: true,
+    dati: compressToBase64(JSON.stringify(jsonContent))
+  })).setMimeType(ContentService.MimeType.JSON);
+}
+
+function compressToBase64(text) {
+  const gzipped = Utilities.gzip(Utilities.newBlob(text, 'application/json', 'dati.json'));
+  return Utilities.base64Encode(gzipped.getBytes());
+}
+
+// Restituisce il contenuto JSON (stringa) di body.dati, decomprimendolo se body.compressed e' true
+function getDatiAsJsonString(body) {
+  if (body.compressed === true) {
+    if (typeof body.dati !== 'string') {
+      throw new Error("dati compressi non validi");
+    }
+    const blob = Utilities.newBlob(Utilities.base64Decode(body.dati), 'application/x-gzip', 'dati.gz');
+    const text = Utilities.ungzip(blob).getDataAsString('UTF-8');
+    JSON.parse(text);
+    return text;
+  }
+  return JSON.stringify(body.dati);
 }
 
 
@@ -182,7 +204,17 @@ function create(e) {
     })).setMimeType(ContentService.MimeType.JSON);
   }
 
-  folder.createFile(fileName, JSON.stringify(body.dati));
+  let datiJson;
+  try {
+    datiJson = getDatiAsJsonString(body);
+  } catch (error) {
+    return ContentService.createTextOutput(JSON.stringify({
+      status: "error",
+      message: "Dati non validi o non decomprimibili"
+    })).setMimeType(ContentService.MimeType.JSON);
+  }
+
+  folder.createFile(fileName, datiJson);
   folder.createFile(fileName + ".open", "");
 
   return ContentService.createTextOutput(JSON.stringify({
@@ -245,7 +277,17 @@ function save(e) {
     })).setMimeType(ContentService.MimeType.JSON);
   }
 
-  files.next().setContent(JSON.stringify(body.dati));
+  let datiJson;
+  try {
+    datiJson = getDatiAsJsonString(body);
+  } catch (error) {
+    return ContentService.createTextOutput(JSON.stringify({
+      status: "error",
+      message: "Dati non validi o non decomprimibili"
+    })).setMimeType(ContentService.MimeType.JSON);
+  }
+
+  files.next().setContent(datiJson);
 
   return ContentService.createTextOutput(JSON.stringify({
     status: "success",

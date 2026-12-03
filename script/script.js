@@ -1,4 +1,4 @@
-const GOOGLE_API = "https://script.google.com/macros/s/AKfycbyfqyK9CZJt-pEEx8um5Pk4t4yPxvMLRPs6Qciuzl_MgpiPiLYgReqlaEDezMtCOybM/exec";
+const GOOGLE_API = "https://script.google.com/macros/s/AKfycbxMQnEBHUDS3Ds09Hvyi0Pjota3AKdHQip1L1VrKDn9X7PITyNjd0rJHOkhGIN3F9yy/exec";
 let arrayIssue = [];     // Array di tutte le segnalazioni caricate dei diversi files
 let arrayFiles = [];     // Array dei files caricati in fase di creazione nuovo DB
 let arrayFilesName = [];
@@ -694,6 +694,26 @@ function addFile() {
     arrayFiles.push(file);
 }
 
+async function gzipToBase64(text) {
+    const stream = new Blob([text]).stream().pipeThrough(new CompressionStream("gzip"));
+    const bytes = new Uint8Array(await new Response(stream).arrayBuffer());
+    let binary = "";
+    for (let i = 0; i < bytes.length; i += 0x8000) {
+        binary += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+    }
+    return btoa(binary);
+}
+
+async function gunzipFromBase64(base64) {
+    const binary = atob(base64);
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) {
+        bytes[i] = binary.charCodeAt(i);
+    }
+    const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
+    return await new Response(stream).text();
+}
+
 async function fireSaveArchiveButton() {
     if (!databaseName) {
         showWarn("Nessun archivio da salvare.");
@@ -709,7 +729,8 @@ async function fireSaveArchiveButton() {
             body: JSON.stringify({
                 action: "save",
                 name: btoa(archiveName + ".sast"),
-                dati: arrayIssue
+                compressed: true,
+                dati: await gzipToBase64(JSON.stringify(arrayIssue))
             })
         });
         if (!response.ok) {
@@ -827,7 +848,8 @@ async function fireSaveDBButton() {
                 body: JSON.stringify({
                     action: "create",
                     name: btoa(dbName + ".sast"),
-                    dati: arrayIssue
+                    compressed: true,
+                    dati: await gzipToBase64(JSON.stringify(arrayIssue))
                 })
             });
             if (!response.ok) {
@@ -1085,6 +1107,14 @@ async function fireOpenSelectedDBButton() {
             result = await response.json();
         } catch (error) {
             throw new Error("Il server ha restituito una risposta JSON non valida.");
+        }
+
+        if (result && result.status === "success" && result.compressed === true && typeof result.dati === "string") {
+            try {
+                result = JSON.parse(await gunzipFromBase64(result.dati));
+            } catch (error) {
+                throw new Error("Impossibile decomprimere i dati ricevuti dal server.");
+            }
         }
 
         if (!Array.isArray(result)) {
@@ -1689,4 +1719,13 @@ function getFaseValue(component) {
         showAlert("Errore nella lettura di fasiDB:", error.message);
         return "";
     }
+}
+
+
+async function gzipBase64(text) {
+    const stream = new Blob([text]).stream().pipeThrough(new CompressionStream("gzip"));
+    const buf = new Uint8Array(await new Response(stream).arrayBuffer());
+    let bin = "";
+    for (let i = 0; i < buf.length; i += 0x8000) bin += String.fromCharCode.apply(null, buf.subarray(i, i + 0x8000));
+    return btoa(bin);
 }
