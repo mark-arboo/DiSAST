@@ -48,15 +48,43 @@ const sessionDB = new SessionIndexedDB();
 window.addEventListener('pagehide', () => {
   sessionDB.clearCurrentTab();
 
-  closeDatabase();
-
+  closeDatabase(false);
 });
 
 
-async function closeDatabase() {
-  fetch(GOOGLE_API + "?action=close&name=" + btoa(databaseName + ".sast"), {
-      method: 'GET'
-  });
+async function closeDatabase(showErrors = true) {
+    if (!databaseName) return;
+
+    try {
+        const response = await fetch(GOOGLE_API + "?action=close&name=" + encodeURIComponent(btoa(databaseName + ".sast")), {
+            method: 'GET',
+            keepalive: true
+        });
+        if (!response.ok) {
+            throw new Error("Errore HTTP " + response.status);
+        }
+
+        let result;
+        try {
+            result = await response.json();
+        } catch (error) {
+            throw new Error("Il server ha restituito una risposta JSON non valida.");
+        }
+
+        if (result && result.status === "error") {
+            throw new Error(typeof result.message === "string" && result.message.trim()
+                ? result.message : "Il server ha segnalato un errore senza dettagli.");
+        }
+
+        if (!result || result.status !== "success") {
+            throw new Error("Formato della risposta del server non valido.");
+        }
+    } catch (error) {
+        // Durante la chiusura della pagina gli alert non possono essere mostrati
+        if (showErrors) {
+            showAlert("Errore durante la chiusura dell'archivio: " + error.message);
+        }
+    }
 }
 
 
@@ -958,8 +986,10 @@ function fireCloseDatabase() {
         return;
     }
 
+    // Chiude prima sul server, perché resetForNewDB azzera databaseName
+    const closing = closeDatabase();
     resetForNewDB();
-    closeDatabase();
+    return closing;
 }
 
 
