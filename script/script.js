@@ -630,6 +630,7 @@ function resetForNewDB() {
     
     checkedAll = false; 
     saveInSessionStorage(); 
+    renderFilesFilter();
 
     /*
     document.getElementById("newdb-modal").classList.add("newdb-modal");
@@ -858,6 +859,7 @@ async function fireSaveDBButton() {
 
         arrayFiles = [];
         databaseName = dbName;
+        setTableHeaderFilter(arrayIssue);
 
         statusLabel.textContent = "Salvataggio completato.";
 
@@ -1099,6 +1101,7 @@ async function fireOpenSelectedDBButton() {
 
     databaseName = fileName.replace(/\.sast$/i, "");
     arrayIssue = issues;
+    checkedFiles = Array.from(new Set(arrayIssue.map(issue => issue.file)));
     countIssue(arrayIssue);
     setDBName(databaseName);
     setTableHeaderFilter(arrayIssue);
