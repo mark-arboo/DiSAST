@@ -1,4 +1,4 @@
-const GOOGLE_API = "https://script.google.com/macros/s/AKfycbxMQnEBHUDS3Ds09Hvyi0Pjota3AKdHQip1L1VrKDn9X7PITyNjd0rJHOkhGIN3F9yy/exec";
+const GOOGLE_API = "https://script.google.com/macros/s/AKfycbzmz9AcCwN68KE6hMOxW7hq346Go_z9SuHI2ZvCHspyS08mnRnuS9iO6uXeM1Dd5x2_/exec";
 let arrayIssue = [];     // Array di tutte le segnalazioni caricate dei diversi files
 let arrayFiles = [];     // Array dei files caricati in fase di creazione nuovo DB
 let arrayFilesName = [];

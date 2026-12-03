@@ -120,42 +120,30 @@ function open(e) {
   }
 
   const content = files.next().getBlob().getDataAsString('UTF-8');
-  let jsonContent;
-  try {
-    jsonContent = JSON.parse(content);
-  } catch (error) {
+  if (!content) {
     return ContentService.createTextOutput(JSON.stringify({
       status: "error",
-      message: "Il file non contiene JSON valido"
+      message: "Il file non contiene dati validi"
     })).setMimeType(ContentService.MimeType.JSON);
   }
 
   folder.createFile(markerName, '');
 
+  // Il file e' salvato su Drive come gzip in Base64: viene restituito senza decomprimerlo
   return ContentService.createTextOutput(JSON.stringify({
     status: "success",
     compressed: true,
-    dati: compressToBase64(JSON.stringify(jsonContent))
+    dati: content
   })).setMimeType(ContentService.MimeType.JSON);
 }
 
-function compressToBase64(text) {
-  const gzipped = Utilities.gzip(Utilities.newBlob(text, 'application/json', 'dati.json'));
-  return Utilities.base64Encode(gzipped.getBytes());
-}
-
-// Restituisce il contenuto JSON (stringa) di body.dati, decomprimendolo se body.compressed e' true
-function getDatiAsJsonString(body) {
-  if (body.compressed === true) {
-    if (typeof body.dati !== 'string') {
-      throw new Error("dati compressi non validi");
-    }
-    const blob = Utilities.newBlob(Utilities.base64Decode(body.dati), 'application/x-gzip', 'dati.gz');
-    const text = Utilities.ungzip(blob).getDataAsString('UTF-8');
-    JSON.parse(text);
-    return text;
+// Restituisce body.dati (gzip in Base64) cosi' com'e', dopo aver verificato che sia valido
+function getCompressedDati(body) {
+  if (body.compressed !== true || typeof body.dati !== 'string' || !body.dati) {
+    throw new Error("dati compressi non validi");
   }
-  return JSON.stringify(body.dati);
+  Utilities.base64Decode(body.dati);
+  return body.dati;
 }
 
 
@@ -206,11 +194,11 @@ function create(e) {
 
   let datiJson;
   try {
-    datiJson = getDatiAsJsonString(body);
+    datiJson = getCompressedDati(body);
   } catch (error) {
     return ContentService.createTextOutput(JSON.stringify({
       status: "error",
-      message: "Dati non validi o non decomprimibili"
+      message: "Dati non validi: attesi dati compressi (gzip Base64)"
     })).setMimeType(ContentService.MimeType.JSON);
   }
 
@@ -279,11 +267,11 @@ function save(e) {
 
   let datiJson;
   try {
-    datiJson = getDatiAsJsonString(body);
+    datiJson = getCompressedDati(body);
   } catch (error) {
     return ContentService.createTextOutput(JSON.stringify({
       status: "error",
-      message: "Dati non validi o non decomprimibili"
+      message: "Dati non validi: attesi dati compressi (gzip Base64)"
     })).setMimeType(ContentService.MimeType.JSON);
   }
 
