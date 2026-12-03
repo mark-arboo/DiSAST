@@ -1297,18 +1297,23 @@ function showFilterModal(arrayFilter, type) {
     const filterList = document.getElementById("filter-list");
     filterList.innerHTML = "";  
     arrayFilter.forEach(value => {
-        // Se value è compreso in arrayFilterTitleSelected o arrayFilterBranchSelected, la checkbox deve essere selezionata
-        if (type === 'T' && arrayFilterTitleSelected.includes(value)) {
-            filterList.innerHTML += `<li><label><input type="checkbox" class="header-filter-checkbox" value="${value}" checked> ${value}</label></li>`;
-        } else if (type === 'T' && !arrayFilterTitleSelected.includes(value)) {
-            filterList.innerHTML += `<li><label><input type="checkbox" class="header-filter-checkbox" value="${value}"> ${value}</label></li>`;
-        }
+        const isTitleFilter = type === 'T';
+        const isBranchFilter = type === 'B';
+        if (!isTitleFilter && !isBranchFilter) return;
 
-        if (type === 'B' && arrayFilterBranchSelected.includes(value)) {
-            filterList.innerHTML += `<li><label><input type="checkbox" class="header-filter-checkbox" value="${value}" checked> ${value}</label></li>`;
-        } else if (type === 'B' && !arrayFilterBranchSelected.includes(value)) {
-            filterList.innerHTML += `<li><label><input type="checkbox" class="header-filter-checkbox" value="${value}"> ${value}</label></li>`;
-        }
+        const selectedFilters = isTitleFilter ? arrayFilterTitleSelected : arrayFilterBranchSelected;
+        const listItem = document.createElement('li');
+        const label = document.createElement('label');
+        const checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.className = 'header-filter-checkbox';
+        checkbox.value = value;
+        checkbox.checked = selectedFilters.includes(value);
+
+        label.appendChild(checkbox);
+        label.appendChild(document.createTextNode(` ${value}`));
+        listItem.appendChild(label);
+        filterList.appendChild(listItem);
     }); 
     
     const filterPanel = document.getElementById("filter-panel");
