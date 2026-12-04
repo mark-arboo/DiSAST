@@ -10,6 +10,8 @@ function doGet(e) {
       return open(e);
     case 'close':
       return close(e);
+    case 'reopen':
+      return reopen(e);
     default:
       return ContentService.createTextOutput(JSON.stringify({
         status: "error",
@@ -318,13 +320,68 @@ function close(e) {
   }
 
   const folder = DriveApp.getFolderById(FOLDER_ID);
+  const closeTs = Number(e.parameter.ts);
   const markers = folder.getFilesByName(fileName + '.open');
   while (markers.hasNext()) {
-    markers.next().setTrashed(true);
+    const marker = markers.next();
+    // Una chiusura precedente all'ultima riapertura (refresh della pagina) va ignorata
+    const reopenTs = Number(marker.getBlob().getDataAsString());
+    if (closeTs && reopenTs && reopenTs > closeTs) {
+      continue;
+    }
+    marker.setTrashed(true);
   }
 
   return ContentService.createTextOutput(JSON.stringify({
     status: "success",
     message: "File chiuso"
+  })).setMimeType(ContentService.MimeType.JSON);
+}
+
+function reopen(e) {
+  const encodedName = e && e.parameter ? e.parameter.name : null;
+  const ts = e && e.parameter ? e.parameter.ts : null;
+  if (!encodedName || !Number(ts)) {
+    return ContentService.createTextOutput(JSON.stringify({
+      status: "error",
+      message: "Parametri name o ts mancanti"
+    })).setMimeType(ContentService.MimeType.JSON);
+  }
+
+  let fileName;
+  try {
+    fileName = decodeFileName(encodedName);
+  } catch (error) {
+    return ContentService.createTextOutput(JSON.stringify({
+      status: "error",
+      message: "Parametro name non valido"
+    })).setMimeType(ContentService.MimeType.JSON);
+  }
+
+  if (!fileName.toLowerCase().endsWith('.sast')) {
+    return ContentService.createTextOutput(JSON.stringify({
+      status: "error",
+      message: "Il file richiesto deve avere estensione .sast"
+    })).setMimeType(ContentService.MimeType.JSON);
+  }
+
+  const folder = DriveApp.getFolderById(FOLDER_ID);
+  if (!folder.getFilesByName(fileName).hasNext()) {
+    return ContentService.createTextOutput(JSON.stringify({
+      status: "error",
+      message: "File non trovato"
+    })).setMimeType(ContentService.MimeType.JSON);
+  }
+
+  const markers = folder.getFilesByName(fileName + '.open');
+  if (markers.hasNext()) {
+    markers.next().setContent(String(ts));
+  } else {
+    folder.createFile(fileName + '.open', String(ts));
+  }
+
+  return ContentService.createTextOutput(JSON.stringify({
+    status: "success",
+    message: "File riaperto"
   })).setMimeType(ContentService.MimeType.JSON);
 }

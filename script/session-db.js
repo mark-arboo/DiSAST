@@ -4,6 +4,40 @@ class SessionIndexedDB {
     this.storeName = storeName;
     this.tabId = this._getOrCreateTabId();
     this.dbPromise = this._initDB();
+    this._holdTabLock();
+  }
+
+  // Il lock resta acquisito finche' la scheda e' viva (si rilascia con refresh o chiusura)
+  _holdTabLock() {
+    if (navigator.locks) {
+      navigator.locks.request(`disast-tab-${this.tabId}`, () => new Promise(() => {}));
+    }
+  }
+
+  // Elimina i dati delle schede chiuse: il loro lock risulta libero
+  async clearOrphanTabs() {
+    if (!navigator.locks) return;
+    const db = await this.dbPromise;
+    const keys = await new Promise((resolve, reject) => {
+      const req = db.transaction(this.storeName, 'readonly').objectStore(this.storeName).getAllKeys();
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+
+    const tabIds = new Set(keys.map(k => String(k).split(':')[0]));
+    tabIds.delete(this.tabId);
+    for (const tabId of tabIds) {
+      await navigator.locks.request(`disast-tab-${tabId}`, { ifAvailable: true }, async (lock) => {
+        if (!lock) return;
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(this.storeName, 'readwrite');
+          const store = tx.objectStore(this.storeName);
+          keys.filter(k => String(k).startsWith(`${tabId}:`)).forEach(k => store.delete(k));
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      });
+    }
   }
 
   // Genera o recupera un ID univoco per la scheda corrente

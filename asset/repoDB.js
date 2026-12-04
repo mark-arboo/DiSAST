@@ -67,6 +67,16 @@ const repoDB =
         "gitlab":  "https://gitlab.alm.poste.it/sdp/ack_carrello/ackdashboard.git"
     },
     {
+        "area":  "ackproducer",
+        "componente":  "",
+        "gitlab":  "https://gitlab.alm.poste.it/sdp/ack_carrello/ackproducer.git"
+    },
+    {
+        "area":  "acknotifier",
+        "componente":  "",
+        "gitlab":  "https://gitlab.alm.poste.it/sdp/ack_carrello/acknotifier.git"
+    },
+    {
         "area":  "apcl",
         "componente":  "",
         "gitlab":  "https://gitlab.alm.poste.it/sdp/apcl.git"

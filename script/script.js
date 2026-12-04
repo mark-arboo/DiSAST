@@ -1,4 +1,4 @@
-const GOOGLE_API = "https://script.google.com/macros/s/AKfycbzmz9AcCwN68KE6hMOxW7hq346Go_z9SuHI2ZvCHspyS08mnRnuS9iO6uXeM1Dd5x2_/exec";
+const GOOGLE_API = "https://script.google.com/macros/s/AKfycbz_ep1z9qcpFzoEzgXtqxlbW7GtpVC3AuRvpiChd8e2q7L8MLtjaoyk5qnMKOWATyLF/exec";
 let arrayIssue = [];     // Array di tutte le segnalazioni caricate dei diversi files
 let arrayFiles = [];     // Array dei files caricati in fase di creazione nuovo DB
 let arrayFilesName = [];
@@ -44,19 +44,18 @@ const columnMap = {
 
 const sessionDB = new SessionIndexedDB();
 
-// Tenta la pulizia immediata alla chiusura della scheda
+// Refresh e chiusura scheda non sono distinguibili qui: il lock viene sempre rilasciato e,
+// dopo un refresh, riacquisito da load(). I dati locali restano e le schede chiuse vengono ripulite al caricamento successivo.
 window.addEventListener('pagehide', () => {
-  sessionDB.clearCurrentTab();
-
   closeDatabase(false);
 });
 
 
 async function closeDatabase(showErrors = true) {
-    if (!databaseName) return;
+    if (!databaseName) return true;
 
     try {
-        const response = await fetch(GOOGLE_API + "?action=close&name=" + encodeURIComponent(btoa(databaseName + ".sast")), {
+        const response = await fetch(GOOGLE_API + "?action=close&name=" + encodeURIComponent(btoa(databaseName + ".sast")) + "&ts=" + Date.now(), {
             method: 'GET',
             keepalive: true
         });
@@ -79,18 +78,37 @@ async function closeDatabase(showErrors = true) {
         if (!result || result.status !== "success") {
             throw new Error("Formato della risposta del server non valido.");
         }
+        return true;
     } catch (error) {
         // Durante la chiusura della pagina gli alert non possono essere mostrati
         if (showErrors) {
             showAlert("Errore durante la chiusura dell'archivio: " + error.message);
         }
+        return false;
     }
 }
 
 
 
+async function reacquireDatabase() {
+    try {
+        const response = await fetch(GOOGLE_API + "?action=reopen&name=" + encodeURIComponent(btoa(databaseName + ".sast")) + "&ts=" + Date.now());
+        if (!response.ok) {
+            throw new Error("Errore HTTP " + response.status);
+        }
+        const result = await response.json();
+        if (!result || result.status !== "success") {
+            throw new Error(result && result.message ? result.message : "Formato della risposta del server non valido.");
+        }
+    } catch (error) {
+        showAlert("Impossibile riacquisire l'archivio " + databaseName + ": " + error.message);
+    }
+}
+
 async function load() {
-    
+
+    sessionDB.clearOrphanTabs().catch(error => console.error(error));
+
     arrayIssue = await sessionDB.getItem('arrayIssue');
     if (!arrayIssue) {
         arrayIssue = [];
@@ -120,6 +138,7 @@ async function load() {
     if (sessionStorage.getItem('databaseName')) {
         databaseName = sessionStorage.getItem('databaseName');
         setDBName(databaseName);
+        await reacquireDatabase();
     }
 
     // uncheck all issues
@@ -556,7 +575,7 @@ function searchIssue(render) {
     // Ottieni le severità selezionate
     const checkedSeverities = Array.from(document.querySelectorAll('.severity-filter:checked')).map(cb => cb.value);
     // Applica il filtro severity
-    if (checkedSeverities.length > 0 && checkedSeverities.length <= 3) {
+    if (checkedSeverities.length > 0 && checkedSeverities.length <= 5) {
         filtered = filtered.filter(issue => checkedSeverities.includes(issue.severityLabel));
     } 
 
@@ -687,7 +706,9 @@ async function fireNewDBButton() {
         }
     }
 
-    await closeDatabase();
+    if (!await closeDatabase()) {
+        return;
+    }
     resetForNewDB();
 
     document.getElementById("newdb-modal").classList.add("newdb-modal");
@@ -980,16 +1001,19 @@ function fireExportExcelButton() {
     XLSX.writeFile(workbook, databaseName + ".xlsx");
 }
 
-function fireCloseDatabase() {
+async function fireCloseDatabase() {
      if (!databaseName) {
         showWarn("Nessun archivio da chiudere.");
-        return;
+        return false;
     }
 
-    // Chiude prima sul server, perché resetForNewDB azzera databaseName
-    const closing = closeDatabase();
+    // Chiude prima sul server, perché resetForNewDB azzera databaseName;
+    // se la chiusura fallisce lo stato locale resta, così si può riprovare
+    if (!await closeDatabase()) {
+        return false;
+    }
     resetForNewDB();
-    return closing;
+    return true;
 }
 
 
@@ -1002,7 +1026,9 @@ async function fireOpenDBButton() {
     }
 
     if (databaseName) {
-        fireCloseDatabase();
+        if (!await fireCloseDatabase()) {
+            return;
+        }
     }
 
     let archiveNames;
@@ -1154,6 +1180,8 @@ async function fireOpenSelectedDBButton() {
         issues = result;
     } catch (error) {
         showAlert("Errore durante l'apertura dell'archivio: " + error.message);
+        // In caso di errore durante l'apertura dell'archivio invocare l'API di chiusura  
+        await fetch(GOOGLE_API + "?action=close&name=" + encodeURIComponent(btoa(databaseName + ".sast")));
         return;
     } finally {
         hideLoading();
@@ -1385,7 +1413,8 @@ function fireSaveMultieditButton() {
     const newFase = document.getElementById("multiedit-fase").value;
     
     // Cerca e aggiorna gli oggetti corrispondenti solo se i nuovi valori non sono vuoti
-    const toEdit = arrayIssue.filter(obj => arrayIds.includes(obj.ID));
+    const ids = new Set(arrayIds.split("|"));
+    const toEdit = arrayIssue.filter(obj => ids.has(obj.ID));
     toEdit.forEach(obj => {
         if (newStato !== "") obj.stato = newStato.trim();
         if (newGitlab !== "") obj.gitlab = newGitlab.trim();
